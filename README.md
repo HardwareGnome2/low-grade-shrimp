@@ -16,12 +16,13 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | Space | Jump, then two swim kicks |
 | J or X | Pinch |
 | K or Shift | Tail-flick, once learned |
+| L | Secret art, once learned and the spirit gauge is full |
 | E | Talk, rest, molt |
 | Q | Wear your old shell, once found |
 | Esc or P | Pause |
 | M | Sound on, music off, sound off |
 
-Old Takeshi, up in the moss canopy, teaches new claw techniques each time you molt. The pause menu lists the ones you know.
+Old Takeshi, up in the moss canopy, teaches new claw techniques each time you molt. Combos grow to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know.
 
 Touch screens get on-screen buttons. Progress is saved in the browser.
 
@@ -38,6 +39,7 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Sizes, food needed, movement, enemy health | `SIZE`, `NEED`, `MOVE`, `FOES` |
 | Enemy species and how long they stay dead | `SPECIES`, `BACK` |
 | Combat techniques | `LESSONS`, `attack()` |
+| Secret arts and claws | `ARTS`, `claw()` |
 | Level layout | `solids`, `SPAWNS`, `FILM`, `CRUMB` |
 | Dialogue | `SNOB`, `PEOPLE`, `WARES`, `EPITAPH` |
 | Exploration music | `SONGS` |
