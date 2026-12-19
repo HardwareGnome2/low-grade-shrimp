@@ -17,6 +17,7 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | J or X | Pinch |
 | K or Shift | Tail-flick, once learned |
 | L | Secret art, once learned and the spirit gauge is full |
+| Hold L | Net Loss at SS grade: the Keeper's net, two-minute cooldown |
 | E | Talk, rest, molt |
 | Q | Wear your old shell, once found |
 | Esc or P | Pause |
