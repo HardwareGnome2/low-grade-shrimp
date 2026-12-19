@@ -1,0 +1,40 @@
+# Low-Grade Shrimp
+
+A darkly comic exploration platformer with RPG levelling, set in a neglected aquarium. You start as a see-through C-grade crystal shrimp. Eat, pinch, molt and rise until somebody finally gives a shit.
+
+Contains strong language and dead siblings.
+
+**Live:** https://hardwaregnome2.github.io/low-grade-shrimp/
+
+## Play
+
+Use the link above, or open `index.html` in a browser. There is nothing to install or build. The title fonts come from Google Fonts; without a connection the game uses a system font.
+
+| Key | Action |
+|---|---|
+| Arrows or A / D | Walk. Push into a wall and press up or down to climb |
+| Space | Jump, then two swim kicks |
+| J or X | Pinch |
+| K or Shift | Tail-flick, once learned |
+| E | Talk, rest, molt |
+| Q | Wear your old shell, once found |
+| Esc or P | Pause |
+| M | Sound on, music off, sound off |
+
+Touch screens get on-screen buttons. Progress is saved in the browser.
+
+## Test arena
+
+Choose **Test arena** in the main menu to try combat at any grade, against any enemy level or the boss. It has a practice dummy, a damage readout, hitboxes, slow motion and an immortal mode. Nothing in it touches your saved game.
+
+## Changing things
+
+Everything is in `index.html`: drawing, sound and game rules, with no libraries.
+
+| What | Where |
+|---|---|
+| Sizes, food needed, movement, enemy health | `SIZE`, `NEED`, `MOVE`, `FOES` |
+| Level layout | `solids`, `SPAWNS`, `FILM`, `CRUMB` |
+| Dialogue | `SNOB`, `PEOPLE`, `WARES`, `EPITAPH` |
+| Exploration music | `SONGS` |
+| Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` and `score()` |
