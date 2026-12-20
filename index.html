@@ -105,6 +105,25 @@ dt{font-weight:600;color:var(--leaf)}dd{margin:0}
  #title{background:linear-gradient(0deg,#0c3230f5 0%,#0c3230dd 55%,#0c323000 90%);justify-content:flex-end}
  #title p,#end p{font-size:18px}#goal{top:92px;max-width:60vw;font-size:15px}.touch #mute{top:150px}#toast{top:27%}
 }
+#album{position:absolute;inset:0;z-index:6;background:#0b2b29;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);gap:0 26px;padding:20px 28px 0;touch-action:auto}
+#album header{grid-column:1/3;display:flex;align-items:center;gap:18px;padding-bottom:12px}#album h1{font-size:clamp(32px,5vw,52px);flex:1}#album header p{margin:0;color:var(--soft);font-size:17px}
+#stock{overflow:auto;padding:4px 10px 30px 4px}#stock h2{font-size:27px;margin:14px 0 0}#stock h2:first-child{margin-top:0}#stock h2+p{margin:0 0 10px;color:var(--soft);font-size:16px}#stock h2+p.done{color:#ffd45c}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.card{--c:#8fa39a;position:relative;display:flex;flex-direction:column;padding:6px;min-height:0;border-radius:10px;background:var(--c);color:#12211f;text-align:left;overflow:hidden;font-size:15px;line-height:1.1}
+.card:hover{background:var(--c);filter:brightness(1.1)}.card:focus{outline:3px solid #fff;outline-offset:2px}
+.card .art{display:block;width:100%;aspect-ratio:8/5;border-radius:6px;background:#123c38 center/cover}
+.card b{padding:6px 2px 2px;min-height:2.75em;font-weight:600}.card .gr{position:absolute;left:0;top:0;min-width:27px;padding:4px 7px;border-radius:0 0 9px 0;background:var(--c);font:700 18px/1 "Grenze Gotisch",Georgia,serif;text-align:center}
+.card .n{position:absolute;right:8px;bottom:6px;font-weight:600;background:var(--c);padding-left:4px}
+.card.new::before{content:"New";position:absolute;right:0;top:0;z-index:2;background:var(--red);color:#fff;padding:4px 8px;border-radius:0 0 0 9px;font-size:13px}
+.gB{--c:#7cc0e6}.gA{--c:#a9cf4f}.gS{--c:#ffcf3a}.gSS{--c:#ff8577}
+.card.no{--c:#1c4b45;color:#8fb3a6}.card.no .art{background:repeating-linear-gradient(45deg,#14403b 0 8px,#17463f 8px 16px);display:grid;place-items:center;font:700 34px/1 "Grenze Gotisch",Georgia,serif;color:#2f6a60}
+.card.foil::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#fff0 30%,#fff9 42%,#8ff0ff66 48%,#ffd45c77 54%,#fff0 66%) 0 0/260% 100%;mix-blend-mode:screen;animation:foil 3.6s linear infinite}
+@keyframes foil{from{background-position:130% 0}to{background-position:-60% 0}}
+#cardBig{align-self:start;overflow:auto;max-height:100%;padding:4px 4px 24px}#cardBig .card{font-size:22px;padding:11px;cursor:default;border-radius:16px}#cardBig .card b{min-height:0;padding:9px 2px 0}#cardBig .gr{font-size:32px;padding:7px 12px}#cardBig .n{display:none}#cardBig .card p{margin:5px 2px 4px;font-size:17px;line-height:1.25;font-weight:500}#cardBig .card p.rule{border-top:2px solid #0003;padding-top:7px;font-weight:600}
+#cardBig>p{color:var(--soft);font-size:16px;margin:10px 4px}
+#got{position:absolute;right:18px;bottom:78px;width:132px;z-index:7;pointer-events:none;text-align:center;font-weight:600;text-shadow:0 1px 5px #06201e;transition:transform .35s,opacity .35s;transform:translateX(170px);opacity:0}#got.on{transform:none;opacity:1}#got .card{margin-bottom:5px;box-shadow:0 5px 22px #0009}
+body:has(#album:not([hidden])) :is(#mute,#got){display:none}
+@media(max-width:760px){#album{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:14px 14px 0}#album header{grid-column:1;flex-wrap:wrap;gap:4px 12px}#album header p{order:3;width:100%}.cards{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}#cardBig{max-height:38vh;padding:10px 0 14px}#cardBig .card{font-size:19px;display:block;padding:8px}#cardBig .art{float:left;width:38%;margin:0 10px 4px 0}#cardBig .card p{font-size:15px}#cardBig .card p.rule{clear:left}#cardBig>p{margin:6px 2px 0;font-size:14px}#got{bottom:auto;top:250px;width:104px;right:12px}}
 #title:has(#keys:not([hidden])){background:#0c3230eb;justify-content:flex-start}
 #map{position:absolute;inset:0;z-index:5;touch-action:auto}
 body:has(#map:not([hidden])) #mute{display:none}
@@ -114,6 +133,7 @@ body:has(#map:not([hidden])) #mute{display:none}
 @media(max-width:640px){#mapCard{grid-template-columns:1fr}#mapCard .row{grid-row:auto;grid-column:1;grid-template-columns:1fr 1fr}}
 .padded #pad{display:none}.padded button:focus,.padded input:focus{outline:3px solid var(--leaf);outline-offset:2px}
 #setup{background:#0c3230f7;z-index:6;align-items:center;text-align:center}#setup h1{font-size:clamp(34px,5vw,56px)}#setup p{margin:0;max-width:30em;font-size:20px}#setup #padAsk{font-size:30px;font-weight:600;color:var(--leaf)}#setup .row{justify-content:center}
+:root{--cards:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 3l11 2.500-3 14.500' /%3E%3Crect x='3' y='5' width='11' height='16' rx='2' fill='%23000'/%3E%3C/svg%3E")}
 /* Icons: each is one small drawing above, tinted with the text colour around it */
 #money::before,#net::before,#menuBtn::before,#mute::before,.menu button::before,#pad button::before,#boss::before,.bar::before,.cost::before{content:"";display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 #hp{display:flex;gap:2px;flex-wrap:wrap;max-width:250px}
@@ -127,14 +147,14 @@ body:has(#map:not([hidden])) #mute{display:none}
 #money,.cost{--i:var(--crumb)}#money::before,.cost::before{background:var(--crumb) center/contain no-repeat;-webkit-mask:none;mask:none}
 #net{--i:var(--net)}#boss{--i:var(--skull)}
 #menuBtn{--i:var(--menu)}#mute{--i:var(--sound)}#mute[data-s="1"]{--i:var(--fx)}#mute[data-s="2"]{--i:var(--mute)}
-#go,#resume{--i:var(--play)}#again{--i:var(--again)}#labBtn{--i:var(--flask)}#how{--i:var(--sliders)}.padSet{--i:var(--pad)}.padRum{--i:var(--buzz)}#mapBtn{--i:var(--map)}#quit{--i:var(--home)}
+#go,#resume{--i:var(--play)}#again{--i:var(--again)}#labBtn{--i:var(--flask)}#how{--i:var(--sliders)}.padSet{--i:var(--pad)}.padRum{--i:var(--buzz)}#mapBtn{--i:var(--map)}.albumBtn{--i:var(--cards)}#quit{--i:var(--home)}
 #pad button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1}#pad button[hidden]{display:none}
 #pad button::before{width:24px;height:24px;margin:0 0 3px}
 #pad [data-k=left],#pad [data-k=right],#pad [data-k=up],#pad [data-k=down],#pad [data-k=jump]{--i:var(--arrow)}
 #pad [data-k=left]::before{transform:rotate(-90deg)}#pad [data-k=right]::before{transform:rotate(90deg)}#pad [data-k=down]::before{transform:rotate(180deg)}
 #pad [data-k=jump]{--i:var(--husk)}#pad [data-k=pinch]{--i:var(--claw)}#pad [data-k=dash]{--i:var(--flick)}#pad [data-k=act]{--i:var(--talk)}#pad [data-k=art]{--i:var(--spark)}#pad [data-k=shell]{--i:var(--shrimp)}
 @media(max-width:640px){#hp i{width:22px;height:22px}#goal{top:140px}.touch #goal{top:204px}#toast{top:33%}#pause dl{grid-template-columns:1fr}#pause dd{margin-bottom:6px}}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}#hp.low i.on{animation:none}}
+@media(prefers-reduced-motion:reduce){#toast,#got{transition:none}#hp.low i.on,.card.foil::after{animation:none}}
 </style>
 </head>
 <body>
@@ -173,7 +193,7 @@ body:has(#map:not([hidden])) #mute{display:none}
 <section id="title" class="veil">
  <h1>Grade Expectations</h1>
  <p>You are a C-grade crystal shrimp in a neglected tank. Eat, pinch, molt and rise, until somebody finally notices. Contains dark humour and dead siblings.</p>
- <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button id="labBtn">Test arena</button><button id="how" aria-expanded="false">Controls and sound</button><button class="padSet" hidden>Set up gamepad</button><button class="padRum" hidden></button></div>
+ <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button class="albumBtn">The Stock List</button><button id="labBtn">Test arena</button><button id="how" aria-expanded="false">Controls and sound</button><button class="padSet" hidden>Set up gamepad</button><button class="padRum" hidden></button></div>
  <div class="vol" id="volTitle" hidden></div>
  <dl id="keys" hidden>
   <dt>Arrows or A D</dt><dd>Walk. Push into a wall and press up or down to climb</dd>
@@ -192,13 +212,19 @@ body:has(#map:not([hidden])) #mute{display:none}
 <section id="pause" class="veil" hidden>
  <h1>Paused</h1><p>The tank holds its breath. It mostly does that anyway.</p>
  <dl id="moves"></dl><div class="vol"></div>
- <div class="menu"><button class="main" id="resume">Resume</button><button id="mapBtn">World map</button><button class="padSet" hidden>Set up gamepad</button><button class="padRum" hidden></button><button id="quit">Main menu</button></div>
+ <div class="menu"><button class="main" id="resume">Resume</button><button id="mapBtn">World map</button><button class="albumBtn">The Stock List</button><button class="padSet" hidden>Set up gamepad</button><button class="padRum" hidden></button><button id="quit">Main menu</button></div>
 </section>
 
 <section id="map" aria-label="World map" hidden>
  <div id="mapNodes"></div>
  <div id="mapCard"><h2 aria-live="polite"></h2><p></p><div class="row"><button class="main" id="mapGo">Enter</button><button id="mapBack">Main menu</button></div></div>
 </section>
+
+<section id="album" aria-label="The Stock List, your card collection" hidden>
+ <header><h1>The Stock List</h1><p id="stockSum"></p><button id="albumBack">Back</button></header>
+ <div id="stock"></div><div id="cardBig" aria-live="polite"></div>
+</section>
+<div id="got" aria-live="polite"></div>
 
 <section id="setup" class="veil" hidden>
  <h1>Teach the shrimp your gamepad</h1><p id="padAsk" aria-live="polite"></p><p id="padSay"></p>
@@ -212,7 +238,8 @@ body:has(#map:not([hidden])) #mute{display:none}
 <script>
 {
 'use strict';
-const $=s=>document.querySelector(s), cv=$('#c'), g=cv.getContext('2d');
+const $=s=>document.querySelector(s), cv=$('#c');
+let g=cv.getContext('2d'); // everything paints to g; card pictures borrow it for a moment
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TAU=Math.PI*2, clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, sgn=v=>v<0?-1:1;
 const rng=s=>()=>((s=Math.imul(s^(s>>>15),s|1),s^=s+Math.imul(s^(s>>>7),s|61),(s^(s>>>14))>>>0)/4294967296);
@@ -306,7 +333,7 @@ const BX=()=>lab?2000:0; // the Baron's arena, shifted into the quarantine tank
 let mode='title',time=0,play=0,foes=[],film=[],crumbs=[],shots=[],bits=[],words=[],flakes=[],baron=null,gateShut=false;
 let S,P,cam={x:90,y:1200,z:1.5},shake=0,stop=0,areaIx=-1,feedAt=50,hintAt=0;
 const fresh=()=>({stage:0,xp:0,crumbs:0,hpUp:0,atk:0,dash:false,shell:false,shells:[],rest:{x:170,y:1300},met:{},relic:false,won:false,imp:false,ken:false,deaths:0,play:0,took:{},leaf:false,hpBought:0,moves:{},dead:{},eaten:{}});
-const maxHp=()=>4+S.stage+S.hpUp, worn=()=>P.tiny?0:S.stage, power=()=>1+worn()+S.atk;
+const maxHp=()=>4+S.stage+S.hpUp+perk('residents'), worn=()=>P.tiny?0:S.stage, power=()=>1+worn()+S.atk+perk('vermin');
 const KEY='low-grade-shrimp-1'; // the game's first name, kept so old saves still load
 const save=()=>{if(lab)return;try{S.play=play;localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
@@ -318,6 +345,7 @@ function populate(){
  foes=SPAWNS.flatMap((_,i)=>play<(S.dead[i]||0)?[]:[hatch(i)]);
  film=FILM.map(([x,y],id)=>({x,y,id,gone:play<(S.eaten[id]||0)}));fx=[];mine=[];
  crumbs=CRUMB.filter((_,i)=>!S.took[i]).map(([x,y])=>({x,y:y-8,id:CRUMB.findIndex(c=>c[0]===x&&c[1]===y)}));
+ for(const[id,x,y]of STASH)if(!own[id])crumbs.push({x,y:y-14,id:-1,card:id});
  shots=[];baron=null;gateShut=false;$('#boss').hidden=true;
 }
 // Enemies keep pace with your grade, so old haunts fill with new species
@@ -512,7 +540,7 @@ for(const b of document.querySelectorAll('.vol')){
 }
 let band=null,quiet=0; // quiet: 0 all sound, 1 effects only, 2 silent
 function score(){ // which piece fits the moment
- if(mode==='title')return'menu';
+ if(mode==='title'||mode==='album'&&albumFrom==='title')return'menu';
  if(mode==='map')return'nursery';
  if(baron&&baron.hp<=0||(mode==='end'&&P.hp>0))return'triumph';
  if(mode==='end')return null;
@@ -536,6 +564,10 @@ addEventListener('keydown',e=>{
  padUsed(false);if(wiz){if(e.code==='Escape')endSetup();return}
  if(e.code==='KeyM'&&!e.repeat)return $('#mute').click();
  if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat&&(mode==='play'||mode==='pause'))return pause(mode==='play');
+ if(mode==='album'){
+  const d={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'}[e.code];
+  if(d){e.preventDefault();cardNav(d)}else if((e.code==='Escape'||e.code==='KeyE')&&!e.repeat)closeAlbum();return;
+ }
  if(mode==='map'){
   const d={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'}[e.code];
   if(d){e.preventDefault();mapMove(d)}else if(e.code==='Escape')mapBack();else if((e.code==='Enter'||e.code==='Space'||e.code==='KeyE')&&!e.repeat&&document.activeElement.id!=='mapBack'){e.preventDefault();mapEnter()}return;
@@ -604,7 +636,7 @@ function padHelp(p){
  const nm=b=>isSony(p)?sonyName(p,b):b[0]!=='b'?'stick or pad':std&&+b.slice(1)<4?pos[+b.slice(1)]+' button':std&&{4:1,5:1,8:1,9:1}[b.slice(1)]?{4:'left shoulder',5:'right shoulder',8:'Select',9:'Start'}[b.slice(1)]:'button '+(+b.slice(1)+1);
  $('#padHelp').textContent=(isSense(p)?'DualSense. ':'')+[['jump','Swim'],['pinch','Pinch'],['dash','Flick'],['act','Act'],['art','Art'],['shell','Shell'],['pause','Menu'],['map','World map']].filter(([k])=>m[k]?.length&&(k!=='map'||isSony(p))).map(([k,n])=>`${n}: ${nm(m[k][0])}`).join('. ')+'.';
 }
-function padItems(){const r=mode==='title'?'#title':mode==='pause'?'#pause':mode==='end'?'#end':'#shop';return[...document.querySelectorAll(`${r} button,${r} input`)].filter(e=>!e.disabled&&e.offsetParent)}
+function padItems(){const r=mode==='album'?'#album':mode==='title'?'#title':mode==='pause'?'#pause':mode==='end'?'#end':'#shop';return[...document.querySelectorAll(`${r} button,${r} input`)].filter(e=>!e.disabled&&e.offsetParent)}
 function padFirst(){const a=padItems();(a.find(e=>e.matches('.main'))||a[0])?.focus()}
 function padNav(k){
  const a=padItems(),at=a.indexOf(document.activeElement),el=a[at];
@@ -615,6 +647,7 @@ function padPress(k){
  if(k==='sound')return $('#mute').click();
  if(k==='map'){if(mode==='map')mapBack();else if(!lab&&(mode==='play'||mode==='pause')){if(mode==='play')pause(true);$('#mapBtn').click()}return}
  if(mode==='play'){if(k==='pause')pause(true);else if(k==='up')held.up=true;else press(k);return} // up never jumps here: there is a button for that
+ if(mode==='album'){if(WAYS.includes(k))cardNav(k);else if(k==='act'||k==='pause')closeAlbum();else if(k==='jump'||k==='pinch')document.activeElement?.click();return}
  if(mode==='map'){if(WAYS.includes(k))mapMove(k);else if(k==='act')mapBack();else if(k==='jump'||k==='pinch'||k==='pause')mapEnter();return}
  if(k==='pause'&&mode==='pause')return pause(false);
  if(mode==='talk'&&!shopOpen){if(['act','jump','pinch'].includes(k))nextLine();return}
@@ -675,23 +708,25 @@ let lines=[],after=null,shopOpen=false,shopAt=0;
 function talk(list,done){lines=list.slice();after=done||null;mode='talk';Object.keys(held).forEach(release);$('#talk').hidden=false;$('#pad').style.visibility='hidden';showLine()}
 function showLine(){const[w,t]=lines[0];$('#talk h2').textContent=w;$('#talk p').textContent=tip(t);$('#shop').hidden=true;$('#talk small').textContent=padOn?padName('act','Act')+' to continue':document.body.classList.contains('touch')?'Tap to continue':'E to continue';sfx.talk()}
 function nextLine(){lines.shift();if(lines.length)showLine();else{const f=after;closeTalk();f&&f()}}
-function closeTalk(){$('#talk').hidden=true;shopOpen=false;mode='play';$('#pad').style.visibility='';for(const k in edge)delete edge[k];hud()}
+function closeTalk(){$('#talk').hidden=true;shopOpen=false;mode='play';$('#pad').style.visibility='';for(const k in edge)delete edge[k];hud();if(gift){const id=gift;gift=null;give(id)}}
 $('#talk').addEventListener('click',e=>{if(!shopOpen)nextLine()});
 const WARES=[
- {n:'Chip of cuttlebone',d:'One more heart, for ever. The donor no longer needed it.',c:()=>6+S.hpBought*5,can:()=>S.hpBought<3,f(){S.hpUp++;S.hpBought++;P.hp++}},
+ {n:'Chip of cuttlebone',d:'One more health shrimp, for ever. The donor no longer needed it.',c:()=>6+S.hpBought*5,can:()=>S.hpBought<3,f(){S.hpUp++;S.hpBought++;P.hp++}},
  {n:'Indian almond leaf',d:'Stronger pinch. Also treats fungus, grief and mercy.',c:()=>10,can:()=>!S.leaf,f(){S.atk++;S.leaf=true}},
- {n:'Algae wafer',d:'Heals fully and feeds you. Blessed by nobody, nibbled by everybody.',c:()=>4,can:()=>true,f(){P.hp=maxHp();feed(8)}}
+ {n:'Algae wafer',d:'Heals fully and feeds you. Blessed by nobody, nibbled by everybody.',c:()=>4,can:()=>true,f(){P.hp=maxHp();feed(8)}},
+ {n:'Card in a plain sleeve',d:'Could be anybody. Could be a relative.',c:()=>8,can:()=>true,f(){give(sleeve())}},
+ {n:'Sell your spare cards',d:'Two crumbs each. Gary knows a man. The man is Gary.',c:()=>-2*spares(),can:()=>spares()>0,f(){for(const id in own){const c=own[id];c[0]-=extra(c);c[1]=Math.min(1,c[1])}keepCards()}}
 ];
 function shop(){
  shopOpen=true;mode='talk';$('#talk').hidden=false;$('#pad').style.visibility='hidden';$('#talk h2').textContent='Gary, bladder snail';
  $('#talk p').textContent=`You have ${S.crumbs} crumbs. No refunds. The last complaint is now part of the decor.`;
- $('#talk small').textContent=padOn?`Up and down to choose, ${padName('jump','Swim')} to buy, ${padName('act','Act')} to leave`:document.body.classList.contains('touch')?'':'1 to 3 to buy, E to leave';
+ $('#talk small').textContent=padOn?`Up and down to choose, ${padName('jump','Swim')} to buy, ${padName('act','Act')} to leave`:document.body.classList.contains('touch')?'':`1 to ${WARES.length} to buy, E to leave`;
  const box=$('#shop');box.hidden=false;
- box.innerHTML=WARES.map((w,i)=>`<button data-i="${i}" ${w.can()&&S.crumbs>=w.c()?'':'disabled'}><span>${w.n}<em>${w.d}</em></span><span${w.can()?' class="cost"':''}>${w.can()?w.c()+' crumbs':'Sold out'}</span></button>`).join('')+'<button data-i="x">Leave politely</button>';
+ box.innerHTML=WARES.map((w,i)=>`<button data-i="${i}" ${w.can()&&S.crumbs>=w.c()?'':'disabled'}><span>${w.n}<em>${w.d}</em></span><span${w.can()?' class="cost"':''}>${w.can()?(w.c()<0?'+'+-w.c():w.c())+' crumbs':w.c()>0?'Sold out':'No spares'}</span></button>`).join('')+'<button data-i="x">Leave politely</button>';
  if(padOn)(box.querySelector(`[data-i="${shopAt}"]:enabled`)||box.querySelector('button:enabled')).focus();
 }
 $('#shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();b.dataset.i==='x'?closeTalk():buy(+b.dataset.i)});
-function buy(i){shopAt=i;const w=WARES[i];if(!w.can()||S.crumbs<w.c())return;S.crumbs-=w.c();w.f();sfx.crumb();save();hud();shop()}
+function buy(i){shopAt=i;const w=WARES[i];if(!w.can()||S.crumbs<w.c())return;S.crumbs-=w.c();w.f();sfx.crumb();save();hud();if(!own.gary)give('gary');shop()}
 
 /* ---------- Techniques: what Takeshi teaches, and at which grade ---------- */
 const LESSONS=[
@@ -742,11 +777,11 @@ function things(){
  if(lab)return[];
  const a=PEOPLE.filter(p=>!p.when||p.when());
  for(const h of hides)if(S.xp>=NEED[S.stage]&&!P.tiny)a.push({x:h.x,y:h.y,verb:'Molt',top:1,go(){P.molt=2.4;P.x=h.x;P.vx=0;sfx.molt()}});
- if(!S.shell)for(const s of S.shells)a.push({x:s.x,y:s.y,verb:'Inspect yourself',go(){S.shell=true;save();hud();talk([['Your old shell','It is you, but smaller, emptier and better at parties. The mourners left a kind note, and bite marks.'],['Your old shell','It still fits. Press Q (or Shell) to wear your younger self and squeeze through tiny gaps. Press again to be important.']])}});
+ if(!S.shell)for(const s of S.shells)a.push({x:s.x,y:s.y,verb:'Inspect yourself',go(){S.shell=true;save();hud();gift='shell';talk([['Your old shell','It is you, but smaller, emptier and better at parties. The mourners left a kind note, and bite marks.'],['Your old shell','It still fits. Press Q (or Shell) to wear your younger self and squeeze through tiny gaps. Press again to be important.']])}});
  if(S.won)a.push({x:5860,y:1300,verb:'Enter the filter',go(){if(S.met.hum)return warp(9060,1300);S.met.hum=1;save();talk(HUM,()=>warp(9060,1300))}});
  a.push({x:9045,y:1300,verb:'Back to the parlour',go(){warp(5800,1300)}});
  if(S.imp&&!S.ken)a.push({x:12700,y:1300,verb:'Follow the hose',go:toBucket});
- if(!S.relic)a.push({x:4600,y:1010,verb:'Claim',go(){S.relic=true;S.hpUp+=2;P.hp=maxHp();save();sfx.molt();talk([['The Legendary Pea','Four times the size of a shrimp, and hidden with great care. Takeshi was telling the truth. This raises questions about Hiroshi.'],['The Legendary Pea','You gain two hearts, and a secret you must now carry at social events.']])}});
+ if(!S.relic)a.push({x:4600,y:1010,verb:'Claim',go(){S.relic=true;S.hpUp+=2;P.hp=maxHp();save();sfx.molt();gift='pea';talk([['The Legendary Pea','Four times the size of a shrimp, and hidden with great care. Takeshi was telling the truth. This raises questions about Hiroshi.'],['The Legendary Pea','You gain two health shrimps, and a secret you must now carry at social events.']])}});
  return a;
 }
 let near=null,fx=[],mine=[],flash=0,stockAt=0;
@@ -781,7 +816,7 @@ function hurt(n,fx){
  if(P.hp<=0)die();return true;
 }
 const EPITAPH=['The Keeper did not notice.','Your family gathered at once. With cutlery.','You are survived by four hundred siblings. Correction: three hundred and twelve.','The Keeper will blame the water. The water declined to comment.','You have gone to a better place. It is the filter.','No toilet funeral. There was not enough of you to flush.','Cressida says you moved to a larger tank. She is wearing your antennae.','Cause of death: prawn to be wild.','Rest in pieces. Gary has priced them individually.'];
-function die(){mode='end';S.deaths++;const lost=Math.floor(S.crumbs/2);S.crumbs-=lost;save();sfx.die();endCard('You have perished',S.deaths===1?EPITAPH[0]:pick(EPITAPH),lost?`You dropped ${lost} crumbs. The will was read before you hit the gravel.`:'You left nothing to your heirs. They ate you anyway.','Hatch again',()=>{spawnPlayer();populate();areaIx=-1})}
+function die(){mode='end';S.deaths++;const lost=perk('paperwork')?0:Math.floor(S.crumbs/2);S.crumbs-=lost;save();sfx.die();endCard('You have perished',S.deaths===1?EPITAPH[0]:pick(EPITAPH),lost?`You dropped ${lost} crumbs. The will was read before you hit the gravel.`:'You left nothing to your heirs. They ate you anyway.','Hatch again',()=>{spawnPlayer();populate();areaIx=-1})}
 function endCard(h,a,b,btn,fn){$('#end h1').textContent=h;const p=document.querySelectorAll('#end p');p[0].textContent=a;p[1].textContent=b;$('#endBtn').textContent=btn;$('#end').hidden=false;$('#endBtn').onclick=()=>{$('#end').hidden=true;$('#endBtn').blur();if(fn()!=='map'){mode='play';hud()}};setTimeout(()=>$('#endBtn').focus(),400)}
 
 /* ---------- Simulation ---------- */
@@ -860,9 +895,9 @@ function stepPlayer(dt){
  if(P.ground)P.kicks=MOVE.kicks;
  P.walk+=Math.abs(P.vx)*dt*.12;
  for(const f of film)if(!f.gone&&hit(P.x-w/2-5,P.y-h-4,w+10,h+10,f.x-10,f.y-12,20,14)){f.gone=true;S.eaten[f.id]=play+BACK.film;feed(1);sfx.nib();puff(f.x,f.y-5,5,'#a9cf4f',40)}
- for(const c of crumbs)if(!c.gone&&hit(P.x-w/2-5,P.y-h-6,w+10,h+12,c.x-8,c.y-8,16,16)){c.gone=true;S.crumbs++;if(c.id>=0)S.took[c.id]=1;sfx.crumb();word(c.x,c.y-14,'+1 crumb','#ffd98a');hud()}
+ for(const c of crumbs)if(!c.gone&&hit(P.x-w/2-5,P.y-h-6,w+10,h+12,c.x-8,c.y-8,16,16)){c.gone=true;if(c.card){give(c.card,c.foil);continue}S.crumbs++;if(c.id>=0)S.took[c.id]=1;sfx.crumb();word(c.x,c.y-14,'+1 crumb','#ffd98a');hud()}
  near=null;let best=52;for(const t of things()){const d=Math.abs(t.x-P.x)-(t.top?20:0);if(d<best&&Math.abs(t.y-P.y)<60){best=d;near=t}}
- if(edge.act&&near)near.go();
+ if(edge.act&&near){const id=near.oto?'otto':near.id==='cress'&&S.stage>1?'cress':near.id==='amano'&&S.stage>0?'amano':near.id==='mourn'?'mourn':null;if(id&&!own[id]&&!lab)gift=id;near.go()}
 }
 /* ---------- Secret arts: one skit per grade, with a cut-in, because dignity is for other genres ---------- */
 const ARTS=[
@@ -900,7 +935,8 @@ function stepNet(a){
  for(let i=0;i<a.bag.length;i++){const b=a.bag[i],lx=-62-(i%4)*30,ly=((i*47+20)%100-50)/50*a.R*.5,c=Math.cos(a.r),s=Math.sin(a.r);b.f.x=lerp(b.f.x,a.X+lx*c-ly*s,.35);b.f.y=lerp(b.f.y,a.Y+lx*s+ly*c+(b.f.kind==='guppy'?0:b.f.h/2),.35);b.f.hurt=0}
  if(up>.25&&!aside?.on){const n=a.bag.length,own=a.hit.has(baron)&&baron;aside={on:true,until:time+4.6,t:own&&own.kind==='imp'?'Why is the filter eating my net?':own&&own.kind==='ken'?'Kenneth? I flushed you. I said a few words.':own?pick(['Sorry, your lordship. From up here you looked like litter.','The fancy one is too heavy. Maybe next bin day.']):!n?(a.hit.size?'Big one will not budge. I will pretend I did not see it.':'Nothing. And I put on the good glove for this.'):pick(['Finally. I have been meaning to take the trash out since March.','There. That is the trash out. Honestly, it was starting to unionise.',`${n===1?'One mouth':n+' mouths'} fewer to feed. I only remember buying the shrimp.`,'Ugh. It is mostly teeth in here. Right, bin.','Trash day. My favourite of the funerals.'])}}
  if(up<1)return;
- for(const{f,x,y}of a.bag){f.x=x;f.y=y;if(f.id!=null&&!lab)S.dead[f.id]=play+BACK.foe;dealt.push([time,f.hp]);f.hp=0;feed(Math.round((f.half?2:FOES[f.kind].xp)*f.lv));if(!f.half)crumbs.push({x,y:y-12,id:-1,fall:true})}
+ if(!own.keeper)give('keeper');
+ for(const{f,x,y}of a.bag){f.x=x;f.y=y;dropCard(f,y-30);if(f.id!=null&&!lab)S.dead[f.id]=play+BACK.foe;dealt.push([time,f.hp]);f.hp=0;feed(Math.round((f.half?2:FOES[f.kind].xp)*f.lv));if(!f.half)crumbs.push({x,y:y-12,id:-1,fall:true})}
  tone(150,.14,'square',.12,60);band?.hush(.25,.4,'lowpass',500);setTimeout(()=>{tone(320,.22,'triangle',.2,240);band?.hush(.12,.35,'bandpass',1900)},260);
  P.art=null;P.safe=.8;if(aside)aside.on=false;if(!lab)save();if(baron&&baron.hp<=0)win();
 }
@@ -1092,7 +1128,7 @@ function blow(x,y,w,h,mult,o={}){
  }
  for(const s of shots)if(hit(x,y,w,h,s.x-9,s.y-9,18,18)){s.d=0;puff(s.x,s.y,6,'#d9f2e6')}
  if(n){
-  P.combo+=n;P.comboT=2;if(!o.art)P.ki=Math.min(100,P.ki+(baron&&baron.st!=='admire'?2:4)*n);showCombo();if(PRAISE.some(p=>P.combo-n<p[0]&&P.combo>=p[0]))sfx.praise();
+  P.combo+=n;P.comboT=2;if(!o.art)P.ki=Math.min(100,P.ki+(baron&&baron.st!=='admire'?2:4)*n*(1+perk('management')*.3));showCombo();if(PRAISE.some(p=>P.combo-n<p[0]&&P.combo>=p[0]))sfx.praise();
   stop=o.heavy?.085:.045;if(o.heavy){shake=Math.max(shake,6);sfx.heavy()}sfx.hit(Math.min(P.combo,20));
   if(baron&&baron.hp<=0)win();
  }
@@ -1107,6 +1143,7 @@ function wound(f,d,o={},tough){
  }
  if(f.hp>0)return;
  if(f.id!=null&&!lab)S.dead[f.id]=play+(f.elite?BACK.elite:BACK.foe);
+ dropCard(f,mid-14);
  feed(Math.round((f.half?2:FOES[f.kind].xp)*f.lv)+(P.combo/10|0));
  for(let i=0;i<(f.elite?4:f.half?0:1+(f.tier>1?1:0));i++)crumbs.push({x:f.x+(i-1)*14,y:mid,id:-1,fall:true});
  const c=HUES[f.kind]?.[f.lv-1]||'#fff6c8';ring(f.x,mid,50+f.w*.7,c);sparks(f.x,mid,10+f.tier*8,c);puff(f.x,mid,14+f.tier*8,c,150);if(f.tier||f.elite){shake=Math.max(shake,7);flash=Math.max(flash,.2)}
@@ -1236,7 +1273,7 @@ function win(){
  P.art=null;const K=baron.kind;
  if(lab&&K!=='baron'){puff(baron.x,baron.y,50,K==='imp'?'#c9d6da':'#bfe9ff',240);baron=null;shots=[];$('#boss').hidden=true;sfx.molt();toast(K==='imp'?'It has been switched off at the wall':'Kenneth needs a moment',K==='imp'?'Have you tried switching it on again? You may.':'"I let you win. It is in chapter six."');return}
  if(K!=='baron'){
-  baron.hp=0;bossBar();gateShut=false;S[K]=true;save();puff(baron.x,baron.y,50,K==='imp'?'#c9d6da':'#bfe9ff',240);sfx.molt();shots=[];
+  baron.hp=0;bossBar();gateShut=false;S[K]=true;save();give(K,!!own[K]);puff(baron.x,baron.y,50,K==='imp'?'#c9d6da':'#bfe9ff',240);sfx.molt();shots=[];
   for(let i=0;i<10;i++)crumbs.push({x:clamp(baron.x-260+i*24,baron.L+30,baron.R-30),y:baron.y-60,id:-1,fall:true});
   if(K==='imp')talk([['The Impeller','I SLOW. I SEE THE INDIVIDUAL BLADES. THERE ARE ONLY SIX. I ALWAYS SAID THERE WERE MORE.'],['The Impeller','WHO WILL MOVE THE WATER NOW? WHO WILL'],['The Keeper, from above','"Oh, the filter has died. Again. Right. Water change. Where is the bucket?"'],['You','The hose comes down. It is not a discussion.']],()=>{baron=null;$('#boss').hidden=true;toBucket()});
   else talk([['Kenneth','Behind me. All this time, the problem was behind me. That is chapter one.'],['Kenneth','You hit me like somebody who noticed I was here. Thank you. I mean that. Please stop.'],['The Keeper, from above','"Hang on, there are two live ones in the bucket. ...Kenneth?"'],['Kenneth','They remembered my name. Cross them off the list. Put Gary first.']],()=>{
@@ -1246,7 +1283,7 @@ function win(){
   return;
  }
  if(lab){puff(baron.x,baron.y,50,'#8fa6ff',240);baron=null;shots=[];$('#boss').hidden=true;sfx.molt();toast('He lets you have that one','"It was only a dress rehearsal. And I wore it better."');return}
- baron.hp=0;bossBar();S.won=true;gateShut=false;play&&save();puff(baron.x,baron.y,50,'#8fa6ff',240);sfx.molt();shots=[];
+ baron.hp=0;bossBar();S.won=true;gateShut=false;play&&save();give('baron',!!own.baron);puff(baron.x,baron.y,50,'#8fa6ff',240);sfx.molt();shots=[];
  for(let i=0;i<10;i++)crumbs.push({x:baron.x-150+i*22,y:baron.y-20,id:-1,fall:true});
  talk([['Baron Flourish','I yield. Not to you. To him. He looked so disappointed in me.'],['Baron Flourish','Take the parlour. Do not look under the moss. I had a great many guests, and very few goodbyes.'],['The Keeper, from above','"Come and look at this shrimp, it is gorgeous! ...Did we not use to have more of them?"']],()=>{
   baron=null;$('#boss').hidden=true;mode='end';const m=Math.floor(play/60),s=Math.floor(play%60);
@@ -1773,7 +1810,8 @@ function draw(){
  if(S.imp&&!baron&&vis(12800))impeller({L:11900,R:12900,x:12822,y:1190,hp:360,max:360,st:'off',a:.4,off:1,n:0,hurt:0,junk:[]});
  caustics(L,Rr);if(P.art){artBack();behind()}
  for(const f of film)if(!f.gone&&vis(f.x)){const n=Math.sin(time*3+f.x)*.15;g.fillStyle='#d9f06a';for(let i=0;i<4;i++){g.beginPath();g.arc(f.x-8+i*5.5,f.y-4-(i%2)*4,3.2+n,0,TAU);g.fill()}g.fillStyle='#fbffd8';g.beginPath();g.arc(f.x-2,f.y-9,1.4,0,TAU);g.fill()}
- for(const c of crumbs)if(vis(c.x)){g.save();g.translate(c.x,c.y+Math.sin(time*3+c.x)*2);g.rotate(.4+c.x);g.fillStyle='#ffb84a';g.beginPath();g.moveTo(-7,-3);g.lineTo(1,-7);g.lineTo(7,-1);g.lineTo(3,6);g.lineTo(-5,5);g.fill();g.fillStyle='#ffe2a0';g.beginPath();g.moveTo(-4,-2);g.lineTo(1,-5);g.lineTo(3,0);g.fill();g.restore()}
+ for(const c of crumbs)if(c.card&&vis(c.x)){const G=gradeOf(c.card);glow(c.x,c.y-4,42,c.foil?'#8ff0ff':'#ffd45c',.4+.15*Math.sin(time*4));g.save();g.translate(c.x,c.y-4+Math.sin(time*3)*3);g.scale(Math.cos(time*2.2),1);g.fillStyle='#fff6e0';g.beginPath();g.roundRect(-11,-15,22,30,3);g.fill();g.fillStyle=TINT[G];g.beginPath();g.roundRect(-9,-13,18,26,2);g.fill();g.fillStyle='#12302c';g.font='700 13px Georgia,serif';g.textAlign='center';g.fillText('?',0,5);g.restore()}
+ for(const c of crumbs)if(!c.card&&vis(c.x)){g.save();g.translate(c.x,c.y+Math.sin(time*3+c.x)*2);g.rotate(.4+c.x);g.fillStyle='#ffb84a';g.beginPath();g.moveTo(-7,-3);g.lineTo(1,-7);g.lineTo(7,-1);g.lineTo(3,6);g.lineTo(-5,5);g.fill();g.fillStyle='#ffe2a0';g.beginPath();g.moveTo(-4,-2);g.lineTo(1,-5);g.lineTo(3,0);g.fill();g.restore()}
  if(!S.relic&&vis(4600)){g.fillStyle='#5f9e33';g.beginPath();g.arc(4600,986,23,0,TAU);g.fill();g.fillStyle='#a9d957';g.beginPath();g.arc(4594,979,13,0,TAU);g.fill()}
  for(const s of S.shells)if(vis(s.x))shrimp(g,s.x,s.y,.42+s.stage*.15,1,s.stage,0,{alpha:.5,hollow:true,coat:{...COAT[s.stage],base:'#f1d9cc',dark:'#b9897a'}});
  for(const p of PEOPLE){if(big||!vis(p.x)||(p.when&&!p.when()))continue;
@@ -1809,6 +1847,123 @@ function draw(){
  if(big){const tall=W/H<1.3,s=tall?Math.min(W/110,H/(W>640?95:110)):Math.min(W/165,H/75);shrimp(g,tall?W*.5:W*.74,tall?(W>640?H*.93:H*.33):H*.76,s,-1,4,time,{walk:Math.sin(time*.6)*.5})}
 }
 
+/* ---------- Cards: The Stock List ---------- */
+// Kept apart from the save: the shrimp is mortal, the collection is not. own[id] = [copies, shiny copies, 1 if not looked at yet]
+const CARDKEY='low-grade-shrimp-cards';
+let own={},gift=null;
+try{own=JSON.parse(localStorage.getItem(CARDKEY))||{}}catch{}
+const TINT={C:'#8fa39a',B:'#7cc0e6',A:'#a9cf4f',S:'#ffcf3a',SS:'#ff8577'};
+const SETS=[['vermin','The Vermin','Pinch harder by 1'],['residents','The Residents','One more health shrimp'],['management','The Management','Spirit fills 30% faster'],['paperwork','The Paperwork','Keep all your crumbs when you die']];
+// id, set, grade, strength, name, story, rule for the card game to come, where to look. Add new ones at the end of their set
+const CARDS=[
+ ['planaria0','vermin','C',2,'Planaria','Cut it in half and you get two. The custody hearing is still going.','When beaten, leaves a 1-strength half behind.','Falls off the simplest crawlers.'],
+ ['planaria1','vermin','B',4,'Dragonfly Nymph','Ate all its siblings to grow wings. Has one evening to live and nobody left to call.','Strikes first against anything weaker. Considers this fair.','Falls off crawlers at levels 3 and 4.'],
+ ['planaria2','vermin','A',6,'Crayfish','Eats its own skin after molting, so nothing goes to waste. It has noticed you still have yours.','Plus 2 when attacked from the front. No defence against butter.','Falls off crawlers at levels 5 and 6.'],
+ ['hydra0','vermin','C',3,'Hydra','Biologically immortal. Has buried everyone it ever loved, mostly in itself.','Cannot move. Neither can whatever touches it.','Falls off the simplest stingers.'],
+ ['hydra1','vermin','B',5,'Two-Headed Hydra','One head wanted children. The other head was hungry.','Fights twice, at half strength. Sometimes itself.','Falls off stingers at levels 3 and 4.'],
+ ['hydra2','vermin','A',7,'Lernaean Hydra','Cut off one head and two more turn up for the funeral.','Gains 1 each time you fail to beat it.','Falls off stingers at levels 5 and 6.'],
+ ['guppy0','vermin','C',2,'Guppy','Gives birth to forty. Names none of them. Learned that the first time.','Draw another Guppy, whether you want to or not.','Falls off the simplest swimmers.'],
+ ['guppy1','vermin','B',4,'Tiger Barb','Only ever nips. It took the angelfish nine days to die of nips.','Takes 1 from everything in its spot. Usually the end bit.','Falls off swimmers at levels 3 and 4.'],
+ ['guppy2','vermin','A',6,'Pea Puffer','Adorable. That is the last thing four snails ever thought.','Destroys any snail. Sulks at strength 1 if there is none.','Falls off swimmers at levels 5 and 6.'],
+ ['cress','residents','A',4,'Cressida','Imported. Forty of them got into the bag. She says it was quite roomy by the end.','Your C cards lose 1 from shame.','Reach grade A, then let her talk at you.'],
+ ['otto','residents','B',3,'Otto','Sold in a group of six. Still sets the table for six. Never leaves hungry.','Nothing at this spot can be moved, including the deceased.','Rest with him once.'],
+ ['gary','residents','B',3,'Gary','Sells the belongings of the recently departed. Has started asking how you are feeling.','Swap a card from your hand with one of theirs. No refunds, no next of kin.','Buy something. Anything. Please.'],
+ ['amano','residents','S',7,'Takeshi','Taught forty students. Outlived thirty-nine. Says you are coming along nicely.','Upgrade one of your shrimps by a grade. Do not let it turn its back.','Talk to him once you are a B.'],
+ ['mourn','residents','C',2,'The Mourner','Never misses a funeral. Tends to arrive slightly before the death.','Gains 2 for each of your beaten cards. Sorry for your loss. Keep it up.','Molt in the first coconut and see who turns up.'],
+ ['steven','residents','C',0,'Steven','Moss ball. Saw who did it. Nobody asked.','Does nothing. Cannot be removed.','Sitting on a rock where the forest ends.'],
+ ['hiroshi','residents','B',1,'Hiroshi (Deceased)','Passed away peacefully, according to the only witness, who was still chewing.','Discard him to give another card 3. He would have wanted this. He did not.','On top of a trunk, not far from his dearest friend.'],
+ ['baron','management','S',9,'Baron Flourish','Had thirty guests for dinner. They had understood the invitation differently.','Wins any spot, unless a mirror is in play.','Win an argument in the Parlour.'],
+ ['imp','management','S',9,'The Impeller','IT HAS NEVER MET ANYONE TWICE.','Destroys a card each turn. Jams after three, usually on a hip.','At the bottom of the Throat.'],
+ ['ken','management','A',8,'Kenneth','Forgotten in a bucket for five weeks with his four best friends. Has put on weight.','Cannot be beaten from the front. Spends one turn talking. You will miss the violence.','In his corner.'],
+ ['keeper','management','SS',10,'The Keeper','Calls every one of you Little Guy. It saves grieving individually.','Once a match, removes a card by mistake. Tells the others it went to a bigger tank.','Be the mess that gets the net out.'],
+ ['feeding','paperwork','C',0,'Feeding Day','One flake per shrimp. The portions get bigger every week. Nobody asks why.','All cards gain 1. The water gets dirtier.','High on a log in the Gravel Nursery.'],
+ ['molting','paperwork','B',0,'The Molt','For one night you are naked, soft and delicious. All your friends have offered to stay with you.','Upgrade a card. It is soft until your next turn. Hide the cutlery.','High in the rocks before the Parlour.'],
+ ['shell','paperwork','B',0,'Your Old Shell','Looks just like you, but empty and dead inside. Your mother could not tell the difference.','Save one card from being beaten. Once.','Find what you left in a coconut.'],
+ ['heater','paperwork','A',0,'The Heater Incident','The Keeper came home to a lovely smell. Then they remembered they had not cooked.','Every card loses 2. Yours too. Serves four.','Something warm was lost in the Intake.'],
+ ['water','paperwork','A',0,'Water Change','Half the world goes down the toilet. So does cousin Linda. Everyone else feels refreshed.','Cleans the water. Returns one card from each side. Condition may vary.','Guarded, on a ledge in the Bucket.'],
+ ['pea','paperwork','SS',0,'The Legendary Pea','Nine died fighting over it. The tenth was allergic.','Win a tied match. Lose the friendship.','Takeshi is still not telling the truth about where it is.']
+].map(([id,set,gr,str,n,story,rule,where])=>({id,set,gr,str,n,story,rule,where}));
+const cardOf=id=>CARDS.find(c=>c.id===id),gradeOf=id=>cardOf(id).gr;
+// Cards lying about in the levels until you own them
+const STASH=[['feeding',1205,1110],['steven',3225,1240],['hiroshi',2395,820],['molting',4690,900],['heater',10715,900],['water',14245,1120]];
+const whole=s=>CARDS.every(c=>c.set!==s||own[c.id]),perk=s=>!lab&&whole(s)?1:0;
+const extra=c=>Math.max(0,c[0]-(c[1]&&c[0]>1?2:1)),spares=()=>Object.values(own).reduce((a,c)=>a+extra(c),0);
+function keepCards(){try{localStorage.setItem(CARDKEY,JSON.stringify(own))}catch{}}
+function dropCard(f,y){
+ if(lab||f.half||!FOES[f.kind].xp)return;const id=f.kind+f.tier;
+ if(Math.random()<(f.elite?own[id]?.[1]?.2:1:own[id]?.09:.3))crumbs.push({x:f.x,y,id:-1,fall:true,card:id,foil:!!f.elite});
+}
+function sleeve(){const pool=CARDS.filter(c=>c.set==='vermin'||c.set==='residents'),miss=pool.filter(c=>!own[c.id]);return pick(miss.length&&Math.random()<.7?miss:pool).id}
+let gotQ=[],gotT=0;
+function give(id,foil){
+ if(lab)return;const c=own[id],card=cardOf(id),had=whole(card.set);if(c){c[0]++;if(foil){if(!c[1])c[2]=1;c[1]++}}else own[id]=[1,foil?1:0,1];
+ keepCards();if(gotQ.length<6)gotQ.push([id,foil,!c]);if(!gotT)showGot();
+ if(!had&&whole(card.set)){const s=SETS.find(s=>s[0]===card.set);toast(s[1]+' complete',s[2]+', for ever.');hud()}
+}
+function showGot(){
+ const q=gotQ.shift(),e=$('#got');if(!q){gotT=0;return}
+ e.innerHTML=cardHTML(cardOf(q[0]),'span',q[1])+(q[2]?'New card':q[1]?'A shiny one':'Another one');e.classList.add('on');sfx.charged();
+ gotT=setTimeout(()=>{e.classList.remove('on');gotT=setTimeout(showGot,400)},gotQ.length?1500:2800);
+}
+const arts={};
+const fiend=(kind,lv,s)=>()=>{const f=mk(kind,0,0,lv,0,0);f.dir=1;f.t=1.2;if(kind==='guppy')g.translate(0,-38);g.scale(s,s);({planaria,hydra,guppy,dummy})[kind](f)};
+const prawn=(stage,s,o)=>()=>shrimp(g,-4,-4,s,1,stage,1.2,o);
+const PICTURE={
+ planaria0:fiend('planaria',2,2.6),planaria1:fiend('planaria',4,1.9),planaria2:fiend('planaria',6,1.45),hydra0:fiend('hydra',2,1.25),hydra1:fiend('hydra',4,1.05),hydra2:fiend('hydra',6,.95),guppy0:fiend('guppy',2,2.2),guppy1:fiend('guppy',4,2),guppy2:fiend('guppy',6,1.9),
+ cress:prawn(2,2),amano:prawn(1,2.1,{coat:{base:'#bcc4a8',dark:'#6c7458',band:'#8a5a44',a:.8,bands:[[10,2],[0,2],[-9,2],[-18,2]]}}),mourn:prawn(1,2,{coat:{base:'#5a4a5c',dark:'#2c2233',band:'#5a4a5c',a:0,bands:[]}}),
+ otto(){g.scale(1.35,1.35);g.translate(0,12);otto({x:0,y:0})},gary(){g.scale(1.5,1.5);gary({x:10,y:0})},steven:fiend('dummy',1,1.9),
+ hiroshi(){g.strokeStyle='#ffe9a0';g.lineWidth=4;g.beginPath();g.ellipse(44,-82,20,6,-.1,0,TAU);g.stroke();shrimp(g,-4,-10,1.9,1,1,1,{alpha:.55,hollow:true,coat:{base:'#e6f2ee',dark:'#9fc2bd',band:'#fff',a:.5,bands:[[3,6],[-13,6]]}})},
+ baron(){g.translate(4,-50);g.scale(.62,.62);betta({kind:'baron',mirror:1,x:0,y:0,dir:1,hp:2,max:2,st:'idle',t:0,hurt:0})},
+ imp(){g.translate(0,-50);g.scale(.58,.58);impeller({L:-900,R:900,x:0,y:0,hp:1,max:3,st:'idle',a:.4,off:0,n:0,t:0,hurt:0,junk:[]})},
+ ken(){g.scale(1.15,1.15);kenneth({x:0,y:-34,dir:1,st:'idle',t:0,hurt:0,hp:2,max:2,calm:1})},
+ keeper(){g.translate(0,-44);g.fillStyle='#e2b08c';g.beginPath();g.ellipse(0,0,58,70,0,0,TAU);g.fill();g.fillStyle='#6b4a35';g.beginPath();g.ellipse(0,-42,62,32,0,Math.PI,0);g.quadraticCurveTo(0,-52,-62,-42);g.fill();for(const q of[-23,23]){g.fillStyle='#fffdf4';g.beginPath();g.ellipse(q,-8,14,11,0,0,TAU);g.fill();g.fillStyle='#4a6a7a';g.beginPath();g.arc(q+4,-4,6,0,TAU);g.fill();g.strokeStyle='#33272a';g.lineWidth=3.5;g.beginPath();g.arc(q,-8,18,0,TAU);g.stroke()}g.lineWidth=3;g.beginPath();g.moveTo(-5,-9);g.lineTo(5,-9);g.moveTo(-12,32);g.quadraticCurveTo(2,40,16,30);g.stroke()},
+ feeding(){const n=rng(8);for(let i=0;i<46;i++){g.fillStyle=['#ffb84a','#ffe2a0','#d8622c','#b98a2c'][n()*4|0];g.save();g.translate(n()*230-115,-n()*125+12);g.rotate(n()*3);const s=3+n()*6;g.fillRect(-s,-s*.6,s*2,s*1.2);g.restore()}shrimp(g,0,0,.9,1,0,1)},
+ molting(){shrimp(g,-34,-2,1.35,-1,2,1,{alpha:.45,hollow:true,coat:{...COAT[2],base:'#f1d9cc',dark:'#b9897a'}});shrimp(g,28,-2,1.5,1,3,1)},
+ shell:prawn(2,2,{alpha:.6,hollow:true,coat:{...COAT[2],base:'#f1d9cc',dark:'#b9897a'}}),
+ heater(){glow(0,-44,100,'#ff6c4a',.8);g.rotate(.12);g.fillStyle='#22302f';g.beginPath();g.roundRect(-15,-100,30,30,6);g.fill();g.fillStyle='#d9ece6';g.globalAlpha=.75;g.beginPath();g.roundRect(-12,-74,24,78,12);g.fill();g.globalAlpha=1;g.strokeStyle='#ff5a2c';g.lineWidth=4;g.beginPath();for(let i=0;i<=24;i++)g.lineTo(Math.sin(i*1.3)*7,-64+i*2.5);g.stroke();g.strokeStyle='#fff6e0';g.lineWidth=3;for(const x of[-58,-38,42,62]){g.beginPath();g.moveTo(x,-18);g.quadraticCurveTo(x+12,-34,x,-50);g.quadraticCurveTo(x-12,-66,x,-82);g.stroke()}},
+ water(){g.fillStyle='#d9534a';g.beginPath();g.moveTo(-48,-72);g.lineTo(48,-72);g.lineTo(37,6);g.lineTo(-37,6);g.fill();g.fillStyle='#1396b4';g.beginPath();g.ellipse(0,-72,48,12,0,0,TAU);g.fill();g.strokeStyle='#ffb09c';g.lineWidth=5;g.beginPath();g.ellipse(0,-72,48,12,0,0,TAU);g.stroke();g.strokeStyle='#7fc49a';g.lineWidth=11;g.beginPath();g.moveTo(112,-104);g.bezierCurveTo(60,-120,14,-120,6,-80);g.stroke()},
+ pea(){glow(0,-44,96,'#e4f58a',.6);g.fillStyle='#5f9e33';g.beginPath();g.arc(0,-44,44,0,TAU);g.fill();g.fillStyle='#a9d957';g.beginPath();g.arc(-11,-56,25,0,TAU);g.fill();g.fillStyle='#e9ffc0';g.beginPath();g.arc(-19,-65,8,0,TAU);g.fill()}
+};
+const SKY={vermin:['#9fdcc0','#1b6a62'],residents:['#ffe3b0','#a86a3c'],management:['#8f7fd0','#241a4a'],paperwork:['#fbeecb','#6f8f7a']};
+function art(c){
+ if(arts[c.id])return arts[c.id];
+ const was=g,k=document.createElement('canvas');k.width=480;k.height=300;g=k.getContext('2d');
+ try{
+  g.scale(2,2);const s=SKY[c.set],gr=g.createLinearGradient(0,0,0,150);gr.addColorStop(0,s[0]);gr.addColorStop(1,s[1]);g.fillStyle=gr;g.fillRect(0,0,240,150);
+  g.fillStyle='#fff';g.globalAlpha=.09;for(let i=0;i<12;i++){g.beginPath();g.moveTo(120,78);g.arc(120,78,200,i*TAU/12,(i+.5)*TAU/12);g.fill()}
+  g.globalAlpha=.3;g.fillStyle='#0c2622';g.beginPath();g.ellipse(120,130,84,9,0,0,TAU);g.fill();g.globalAlpha=1;
+  g.save();g.translate(120,130);PICTURE[c.id]();g.restore();
+ }finally{g=was}
+ return arts[c.id]=k.toDataURL('image/jpeg',.88);
+}
+function cardHTML(c,tag,foil,more=''){
+ const o=own[c.id];if(!o)return`<${tag} class="card no" data-id="${c.id}"><span class="art">?</span><b>Not in stock</b>${more}</${tag}>`;
+ return`<${tag} class="card g${c.gr}${foil?' foil':''}${o[2]&&tag==='button'?' new':''}" data-id="${c.id}"><span class="art" style="background-image:url(${art(c)})"></span><span class="gr">${c.gr}</span><b>${c.n}</b>${o[0]>1?`<span class="n">x${o[0]}</span>`:''}${more}</${tag}>`;
+}
+let albumFrom='title';
+function albumLabel(){const n=Object.values(own).filter(c=>c[2]).length;for(const b of document.querySelectorAll('.albumBtn')){b.textContent='The Stock List'+(n?`, ${n} new`:'');b.hidden=lab}}
+function openAlbum(){
+ wake();gotQ=[];albumFrom=mode;mode='album';$('#album').hidden=false;
+ $('#stock').innerHTML=SETS.map(([k,n,reward])=>{const L=CARDS.filter(c=>c.set===k),m=L.filter(c=>own[c.id]).length;return`<h2>${n}, ${m} of ${L.length}</h2><p class="${m===L.length?'done':''}">${m===L.length?'Complete':'Complete the set'}: ${reward.toLowerCase()}</p><div class="cards">${L.map(c=>cardHTML(c,'button',own[c.id]?.[1])).join('')}</div>`}).join('');
+ const m=CARDS.filter(c=>own[c.id]).length;$('#stockSum').textContent=m?`${m} of ${CARDS.length} cards. Starting over never loses them.`:'Empty. Beat things, look in high places and be polite to Otto.';
+ $('#stock').scrollTop=0;const b=$('#stock .card.new')||$('#stock .card:not(.no)')||$('#stock .card');b.focus();showCard(b.dataset.id);
+}
+function showCard(id){
+ const c=cardOf(id),o=own[id];
+ $('#cardBig').innerHTML=cardHTML(c,'div',o?.[1],o?`<p>${c.story}</p><p class="rule">${c.set==='paperwork'?'':`Strength ${c.str}. `}${c.rule}</p>`:`<p>${c.where}</p>`)+(o?`<p>${o[1]?'Shiny. ':''}${o[0]>1?`You have ${o[0]}. Gary buys spares.`:'Your only copy.'} The rules are for a card game that has not hatched yet.</p>`:'');
+ if(o&&o[2]){o[2]=0;keepCards();const b=$(`#stock [data-id="${id}"]`);b?.classList.remove('new')}
+}
+function closeAlbum(){$('#album').hidden=true;mode=albumFrom;albumLabel();$(mode==='pause'?'#pause .albumBtn':'#title .albumBtn').focus()}
+function cardNav(d){ // the nearest card in that direction
+ const all=[...document.querySelectorAll('#album button')],at=document.activeElement;if(!all.includes(at))return $('#stock .card').focus();
+ const mid=e=>{const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},[x,y]=mid(at),[dx,dy]={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[d];let best=1e9,to=null;
+ for(const e of all){if(e===at)continue;const[a,b]=mid(e),along=(a-x)*dx+(b-y)*dy,off=Math.abs((a-x)*dy)+Math.abs((b-y)*dx);if(along<8||dx&&off>20)continue;const s=along+off*2;if(s<best){best=s;to=e}}
+ if(to){to.focus();sfx.nib()}
+}
+$('#stock').addEventListener('focusin',e=>{const b=e.target.closest('.card');if(b)showCard(b.dataset.id)});
+$('#stock').addEventListener('click',e=>{const b=e.target.closest('.card');if(b){b.focus();showCard(b.dataset.id)}});
+$('#albumBack').onclick=closeAlbum;for(const b of document.querySelectorAll('.albumBtn'))b.onclick=openAlbum;
+
 /* ---------- Boot ---------- */
 let last=0,acc=0;
 function frame(n){
@@ -1818,13 +1973,14 @@ function frame(n){
 function begin(s){aside=null;S=Object.assign(fresh(),s);play=S.play||0;feedAt=play+50;areaIx=-1;spawnPlayer();populate()}
 function wake(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();band=band||Band(ac,ac.destination);mix();ac.resume()}catch{}}
 for(const e of['pointerdown','keydown'])addEventListener(e,wake,{once:true}); // browsers only allow sound after a gesture
-function enter(){wake();$('#title').hidden=true;for(const i of['#hud','#goal','#menuBtn'])$(i).hidden=false;$('#lab').hidden=!lab;$('#goal').hidden=lab;mode='play';document.activeElement?.blur();for(const k in edge)delete edge[k];hud()}
+function enter(){wake();$('#title').hidden=true;for(const i of['#hud','#goal','#menuBtn'])$(i).hidden=false;$('#lab').hidden=!lab;$('#goal').hidden=lab;mode='play';document.activeElement?.blur();for(const k in edge)delete edge[k];hud();
+ if(!lab)for(const[k,id]of[['won','baron'],['imp','imp'],['ken','ken'],['relic','pea'],['shell','shell']])if(S[k]&&!own[id])give(id)} // older saves get what they already earned
 function menu(){ // back to, or first showing of, the main menu
  if(!lab&&mode==='pause')save();lab=false;rules.slow=false;const s=load();begin(s);mode='title';
- for(const i of['#pause','#hud','#goal','#menuBtn','#lab','#boss','#combo'])$(i).hidden=true;$('#title').hidden=false;$('#toast').classList.remove('on');words=[];bits=[];
+ for(const i of['#pause','#hud','#goal','#menuBtn','#lab','#boss','#combo'])$(i).hidden=true;$('#title').hidden=false;albumLabel();$('#toast').classList.remove('on');words=[];bits=[];
  const has=s&&(s.stage||s.xp||s.crumbs||s.deaths);$('#go').textContent=has?`Continue as grade ${GRADES[s.stage]}`:'New game';$('#again').hidden=!has;$('#again').textContent='New game';cam.x=P.x;cam.y=P.y-60;
 }
-function pause(on){mode=on?'pause':'play';$('#mapBtn').hidden=lab;$('#moves').innerHTML=LESSONS.filter(l=>knows(l.k)).map(l=>`<dt>${l.name}</dt><dd>${tip(l.how)}</dd>`).join('');$('#pause').hidden=!on;Object.keys(held).forEach(release);for(const k in edge)delete edge[k];on?$('#resume').focus():document.activeElement?.blur()}
+function pause(on){mode=on?'pause':'play';albumLabel();$('#mapBtn').hidden=lab;$('#moves').innerHTML=LESSONS.filter(l=>knows(l.k)).map(l=>`<dt>${l.name}</dt><dd>${tip(l.how)}</dd>`).join('');$('#pause').hidden=!on;Object.keys(held).forEach(release);for(const k in edge)delete edge[k];on?$('#resume').focus():document.activeElement?.blur()}
 $('#menuBtn').onclick=()=>{if(mode==='play')pause(true)};$('#resume').onclick=()=>pause(false);$('#quit').onclick=menu;
 $('#go').onclick=()=>$('#again').hidden?enter():openMap();
 $('#again').onclick=e=>{if(e.currentTarget.textContent==='New game'){e.currentTarget.textContent='Flush the old shrimp? Click again';return}begin();save();enter()};
@@ -1858,7 +2014,7 @@ function start(d){if(d&&d.S){S=d.S;play=S.play||0;save()}menu();fit();requestAni
 const hot=window.claude?.hot;hot?.snapshot?.(()=>lab||!S?{}:{S:{...S,play}});
 hot?.ready?hot.ready(start):start(hot?.data??{});
 // Handle for playtesting from the console
-window.shrimpDebug={shrimp,spawn,rules,cam,talkTo:id=>PEOPLE.find(p=>p.id===id).go(),restock,knows,get play(){return play},set play(v){play=v},Band,score,get band(){return band},get S(){return S},get P(){return P},get foes(){return foes},get baron(){return baron},get mode(){return mode},step,draw,press,release,nextLine,hud,held,pollPad,warp,flows,fans,get drain(){return drain},solids,unstick,FILM,CRUMB,get crumbs(){return crumbs},reach};
+window.shrimpDebug={shrimp,spawn,rules,cam,talkTo:id=>PEOPLE.find(p=>p.id===id).go(),restock,knows,get play(){return play},set play(v){play=v},Band,score,get band(){return band},get S(){return S},get P(){return P},get foes(){return foes},get baron(){return baron},get mode(){return mode},step,draw,press,release,nextLine,hud,held,pollPad,warp,flows,fans,get drain(){return drain},solids,unstick,FILM,CRUMB,get crumbs(){return crumbs},reach,give,CARDS,STASH,sleeve,spares,maxHp,power,get own(){return own},set own(v){own=v}};
 }
 </script>
 </body>

@@ -38,6 +38,10 @@ Pick where to go on the world map. It opens when you continue a saved game, afte
 1. **The neglected tank**, up to Baron Flourish.
 2. **The Intake and The Bucket.** Beat the Baron, then look behind his favourite glass. Ride the currents, feed the Impeller until it chokes, and meet Kenneth.
 
+## The Stock List
+
+Enemies drop cards, elites drop shiny ones, bosses leave one each, and the rest are hidden, handed over in conversation or sold by Gary in plain sleeves. The album is in the main and pause menus and gives a hint for every missing card. Each complete set has a small permanent reward. The collection is stored apart from your progress, so starting over never loses it.
+
 ## Test arena
 
 Choose **Test arena** in the main menu to try combat at any grade, against any enemy level or any of the three bosses. It has a practice dummy, a damage readout, hitboxes, slow motion and an immortal mode. Nothing in it touches your saved game.
@@ -56,6 +60,7 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | World map | `STOPS`, `BENDS`, `drawMap()` |
 | Currents and blades | `flows`, `fans` |
 | Bosses | `stepBaron()`, `stepImp()`, `stepKen()` |
+| Cards, set rewards and hidden cards | `CARDS`, `SETS`, `PICTURE`, `STASH` |
 | Dialogue | `SNOB`, `PEOPLE`, `WARES`, `EPITAPH` |
 | Exploration music | `SONGS` |
 | Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` (`duelImp`, `duelKen`) and `score()` |
