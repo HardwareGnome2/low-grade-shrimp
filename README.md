@@ -1,4 +1,4 @@
-# Low-Grade Shrimp
+# Grade Expectations
 
 A darkly comic exploration platformer with RPG levelling, set in a neglected aquarium. You start as a see-through C-grade crystal shrimp. Eat, pinch, molt and rise until somebody finally notices.
 
@@ -24,6 +24,8 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | M | Sound on, music off, sound off |
 
 Old Takeshi, up in the moss canopy, teaches new claw techniques each time you molt. Combos grow to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know.
+
+Gamepads work too: plug one in and press any button on it. If a button does the wrong thing, choose **Set up gamepad** in the main or pause menu and press the buttons you want. The layout is remembered for that gamepad.
 
 Touch screens get on-screen buttons. Progress is saved in the browser.
 

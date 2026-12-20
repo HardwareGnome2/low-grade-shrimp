@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Low-Grade Shrimp</title>
+<title>Grade Expectations</title>
 <meta name="claude:search" content="A side-scrolling exploration platformer (Metroidvania) with RPG levelling, set in a planted aquarium. You play a C-grade crystal shrimp who grazes biofilm, pinches pests, molts into bigger and brighter grades, learns a tail-flick dash and duels a vain betta. Painted greens and driftwood browns, dark deadpan humour, learnable claw combos, anime-style secret arts with cut-ins, claws that grow with each grade, enemies that evolve into new species, original synth soundtrack, a main menu, a combat test arena, keyboard or touch controls.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700&family=Grenze:wght@400;500;600&display=swap" rel="stylesheet">
@@ -85,6 +85,9 @@ dt{font-weight:600;color:var(--leaf)}dd{margin:0}
  #title{background:linear-gradient(0deg,#0c3230f5 0%,#0c3230dd 55%,#0c323000 90%);justify-content:flex-end}
  #title p,#end p{font-size:18px}#goal{top:92px;max-width:60vw;font-size:15px}.touch #mute{top:150px}#toast{top:27%}
 }
+#title:has(#keys:not([hidden])){background:#0c3230eb;justify-content:flex-start}
+.padded #pad{display:none}.padded button:focus,.padded input:focus{outline:3px solid var(--leaf);outline-offset:2px}
+#setup{background:#0c3230f7;z-index:6;align-items:center;text-align:center}#setup h1{font-size:clamp(34px,5vw,56px)}#setup p{margin:0;max-width:30em;font-size:20px}#setup #padAsk{font-size:30px;font-weight:600;color:var(--leaf)}#setup .row{justify-content:center}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -122,9 +125,9 @@ dt{font-weight:600;color:var(--leaf)}dd{margin:0}
 <div id="talk" hidden><h2></h2><p></p><div id="shop" hidden></div><small></small></div>
 
 <section id="title" class="veil">
- <h1>Low-Grade Shrimp</h1>
+ <h1>Grade Expectations</h1>
  <p>You are a C-grade crystal shrimp in a neglected tank. Eat, pinch, molt and rise, until somebody finally notices. Contains dark humour and dead siblings.</p>
- <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button id="labBtn">Test arena</button><button id="how" aria-expanded="false">Controls and sound</button></div>
+ <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button id="labBtn">Test arena</button><button id="how" aria-expanded="false">Controls and sound</button><button class="padSet" hidden>Set up gamepad</button></div>
  <div class="vol" id="volTitle" hidden></div>
  <dl id="keys" hidden>
   <dt>Arrows or A D</dt><dd>Walk. Push into a wall and press up or down to climb</dd>
@@ -136,13 +139,19 @@ dt{font-weight:600;color:var(--leaf)}dd{margin:0}
   <dt>E</dt><dd>Talk, rest, molt</dd>
   <dt>Q</dt><dd>Wear your old shell, once you find it</dd>
   <dt>Esc or P</dt><dd>Pause</dd><dt>M</dt><dd>Sound</dd>
+  <dt>Gamepad</dt><dd id="padHelp">Plug one in and press any button on it</dd>
  </dl>
 </section>
 
 <section id="pause" class="veil" hidden>
  <h1>Paused</h1><p>The tank holds its breath. It mostly does that anyway.</p>
  <dl id="moves"></dl><div class="vol"></div>
- <div class="menu"><button class="main" id="resume">Resume</button><button id="quit">Main menu</button></div>
+ <div class="menu"><button class="main" id="resume">Resume</button><button class="padSet" hidden>Set up gamepad</button><button id="quit">Main menu</button></div>
+</section>
+
+<section id="setup" class="veil" hidden>
+ <h1>Teach the shrimp your gamepad</h1><p id="padAsk" aria-live="polite"></p><p id="padSay"></p>
+ <div class="row"><button id="padSkip">Skip this one</button><button id="padStd">Use the standard layout</button><button id="padStop">Cancel</button></div>
 </section>
 
 <section id="end" class="veil" hidden>
@@ -225,7 +234,7 @@ let mode='title',time=0,play=0,foes=[],film=[],crumbs=[],shots=[],bits=[],words=
 let S,P,cam={x:90,y:1200,z:1.5},shake=0,stop=0,areaIx=-1,feedAt=50,hintAt=0;
 const fresh=()=>({stage:0,xp:0,crumbs:0,hpUp:0,atk:0,dash:false,shell:false,shells:[],rest:{x:170,y:1300},met:{},relic:false,won:false,deaths:0,play:0,took:{},leaf:false,hpBought:0,moves:{},dead:{},eaten:{}});
 const maxHp=()=>4+S.stage+S.hpUp, worn=()=>P.tiny?0:S.stage, power=()=>1+worn()+S.atk;
-const KEY='low-grade-shrimp-1';
+const KEY='low-grade-shrimp-1'; // the game's first name, kept so old saves still load
 const save=()=>{if(lab)return;try{S.play=play;localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 
@@ -433,6 +442,7 @@ const MAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:
 const press=k=>{if(!held[k])edge[k]=true;held[k]=true}, release=k=>{held[k]=false};
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
+ padUsed(false);if(wiz){if(e.code==='Escape')endSetup();return}
  if(e.code==='KeyM'&&!e.repeat)return $('#mute').click();
  if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat&&(mode==='play'||mode==='pause'))return pause(mode==='play');
  if(mode==='title'||mode==='pause'){
@@ -457,10 +467,93 @@ for(const b of document.querySelectorAll('#pad button')){
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});
 
+/* ---------- Gamepad ---------- */
+// A binding is b3 (button 3), a1- (axis 1, negative way) or h9:2 (hat on axis 9, direction 2 of 8 clockwise from up)
+const PADSTD={left:['b14','a0-'],right:['b15','a0+'],up:['b12','a1-'],down:['b13','a1+'],jump:['b0'],act:['b1'],pinch:['b2'],art:['b3'],shell:['b4','b6'],dash:['b5','b7'],pause:['b9'],sound:['b8']};
+const PADRAW={left:['a0-','h9:6'],right:['a0+','h9:2'],up:['a1-','h9:0'],down:['a1+','h9:4'],jump:['b2'],act:['b1'],pinch:['b3'],art:['b0'],shell:['b4','b6'],dash:['b5','b7'],pause:['b9'],sound:['b8']};
+const PADASK=[['left','Left'],['right','Right'],['up','Up'],['down','Down'],['jump','Swim (jump)'],['pinch','Pinch'],['dash','Flick (dodge)'],['act','Act (talk, rest, go back)'],['art','Art (secret art, hold for the net)'],['shell','Shell (wear your old one)'],['pause','Menu (pause)']];
+const WAYS=['left','right','up','down'];
+let padIx=-1,padOn=false,padWas={},padRep={},wiz=null,padMaps={};
+try{padMaps=JSON.parse(localStorage.getItem('low-grade-shrimp-pad'))||{}}catch{}
+const padList=()=>{try{return[...navigator.getGamepads()].filter(Boolean)}catch{return[]}};
+const padMap=p=>padMaps[p.id]||(p.mapping==='standard'?PADSTD:PADRAW);
+function padDown(p,b){
+ const n=parseInt(b.slice(1));
+ if(b[0]==='b')return!!p.buttons[n]&&(p.buttons[n].pressed||p.buttons[n].value>.5);
+ const v=p.axes[n];if(v===undefined)return false;
+ if(b[0]==='h'){if(Math.abs(v)>1.05||p.axes.length<=n||p.mapping==='standard')return false;const d=Math.abs(Math.round((v+1)*3.5)-+b.split(':')[1]);return Math.min(d,8-d)<2}
+ return b.endsWith('+')?v>.5:v<-.5;
+}
+function padUsed(v){if(padOn===v)return;padOn=v;document.body.classList.toggle('padded',v);if(S&&mode==='play')hud()}
+// Written tips name keys; with a gamepad in hand they name the action instead
+const tip=s=>padOn?s.replace(/\bK or Shift\b/g,'Flick').replace(/\bJ\b/g,'Pinch').replace(/\bL\b/g,'Art').replace(/Press Q \(or Shell\)/,'Press Shell'):s;
+function padHelp(p){
+ const std=!padMaps[p.id],pos=p.mapping==='standard'?['bottom','right','left','top']:['top','right','bottom','left'],m=padMap(p);
+ const nm=b=>b[0]!=='b'?'stick or pad':std&&+b.slice(1)<4?pos[+b.slice(1)]+' button':std&&{4:1,5:1,8:1,9:1}[b.slice(1)]?{4:'left shoulder',5:'right shoulder',8:'Select',9:'Start'}[b.slice(1)]:'button '+(+b.slice(1)+1);
+ $('#padHelp').textContent=[['jump','Swim'],['pinch','Pinch'],['dash','Flick'],['act','Act'],['art','Art'],['shell','Shell'],['pause','Menu']].filter(([k])=>m[k]?.length).map(([k,n])=>`${n}: ${nm(m[k][0])}`).join('. ')+'.';
+}
+function padItems(){const r=mode==='title'?'#title':mode==='pause'?'#pause':mode==='end'?'#end':'#shop';return[...document.querySelectorAll(`${r} button,${r} input`)].filter(e=>!e.disabled&&e.offsetParent)}
+function padFirst(){const a=padItems();(a.find(e=>e.matches('.main'))||a[0])?.focus()}
+function padNav(k){
+ const a=padItems(),at=a.indexOf(document.activeElement),el=a[at];
+ if(k==='up'||k==='down'){if(a.length)at<0?padFirst():a[(at+(k==='down'?1:-1)+a.length)%a.length].focus()}
+ else if(el?.type==='range'&&(k==='left'||k==='right')){el.value=+el.value+(k==='left'?-5:5);el.dispatchEvent(new Event('input',{bubbles:true}))}
+}
+function padPress(k){
+ if(k==='sound')return $('#mute').click();
+ if(mode==='play'){if(k==='pause')pause(true);else if(k==='up')held.up=true;else press(k);return} // up never jumps here: there is a button for that
+ if(k==='pause'&&mode==='pause')return pause(false);
+ if(mode==='talk'&&!shopOpen){if(['act','jump','pinch'].includes(k))nextLine();return}
+ if(k==='act'){if(shopOpen)closeTalk();else if(mode==='pause')pause(false);return}
+ if(k==='jump'||k==='pinch'||k==='pause'&&mode==='title'){const a=padItems(),e=document.activeElement;if(a.includes(e)){if(e.type!=='range')e.click()}else if(mode!=='end')padFirst();return}
+ padNav(k);
+}
+function pollPad(now){
+ const all=padList();
+ // Follow whichever device had a button pressed, since some mice and drivers pose as gamepads
+ const hit=all.find(p=>p.index!==padIx&&p.buttons.some(b=>b.pressed));
+ let p=all.find(p=>p.index===padIx);
+ if(!p&&padIx>=0){padIx=-1;for(const k in padWas)if(padWas[k])release(k);padWas={};padUsed(false);if(wiz)endSetup();if(mode==='play')pause(true);for(const b of document.querySelectorAll('.padSet'))b.hidden=true;$('#padHelp').textContent='Plug one in and press any button on it'}
+ if(hit&&!wiz&&!(p&&Object.values(padWas).some(Boolean))){
+  for(const k in padWas)if(padWas[k])release(k);
+  p=hit;padIx=p.index;padUsed(true);padHelp(p);const m=padMap(p);padWas={};for(const k in m)padWas[k]=m[k].some(b=>padDown(p,b));
+  for(const b of document.querySelectorAll('.padSet'))b.hidden=false;
+  if(mode==='play')toast('Gamepad connected','Ten legs, and you still needed a controller.');else if(mode!=='talk')padFirst();
+  return;
+ }
+ if(!p)return;
+ if(wiz)return setupStep(p);
+ const m=padMap(p);
+ for(const k in m){
+  const d=m[k].some(b=>padDown(p,b)),w=padWas[k];padWas[k]=d;
+  if(d&&!w){padUsed(true);padRep[k]=now+380;const was=mode;padPress(k);if(was==='title'&&mode==='play')setTimeout(()=>{if(ac?.state!=='running')toast('Click once for sound','Browsers do not trust gamepads with music.')},500)}
+  else if(!d&&w)release(k);
+  else if(d&&WAYS.includes(k)){if(mode==='play')held[k]=true;else if(now>padRep[k]){padRep[k]=now+110;padPress(k)}}
+ }
+}
+function setup(){if(padIx<0)return;wiz={i:0,map:{},rest:null,wait:true};$('#setup').hidden=false;document.activeElement?.blur();setupAsk()}
+function setupAsk(t){$('#padAsk').textContent=`Press ${PADASK[wiz.i][1]}`;$('#padSay').textContent=t||`${wiz.i+1} of ${PADASK.length}. Press the button you want on your gamepad.`}
+function setupNext(){if(++wiz.i<PADASK.length)return setupAsk();const p=padList().find(p=>p.index===padIx);if(p&&Object.keys(wiz.map).length){padMaps[p.id]=wiz.map;savePads()}endSetup()}
+function savePads(){try{localStorage.setItem('low-grade-shrimp-pad',JSON.stringify(padMaps))}catch{}}
+function endSetup(){wiz=null;$('#setup').hidden=true;const p=padList().find(p=>p.index===padIx);if(!p)return;padHelp(p);const m=padMap(p);padWas={};for(const k in m)padWas[k]=m[k].some(b=>padDown(p,b));padFirst()}
+function setupStep(p){
+ if(!wiz.rest){if(p.buttons.some(b=>b.pressed))return;wiz.rest=[...p.axes]}
+ const b=p.buttons.findIndex(b=>b.pressed);let got=b>=0?'b'+b:null;
+ if(!got){const i=p.axes.findIndex((v,i)=>Math.abs(v-wiz.rest[i])>.6);if(i>=0)got=Math.abs(wiz.rest[i])>1.05?`h${i}:${Math.round((p.axes[i]+1)*3.5)}`:`a${i}${p.axes[i]>wiz.rest[i]?'+':'-'}`}
+ if(!got){wiz.wait=false;return}
+ if(wiz.wait)return;wiz.wait=true;
+ const dup=PADASK.find(([k])=>wiz.map[k]?.includes(got));if(dup)return setupAsk(`That one is already ${dup[1]}. Try another.`);
+ wiz.map[PADASK[wiz.i][0]]=[got];sfx.crumb();setupNext();
+}
+for(const b of document.querySelectorAll('.padSet'))b.onclick=setup;
+$('#padSkip').onclick=()=>{$('#padSkip').blur();setupNext()};$('#padStop').onclick=endSetup;
+$('#padStd').onclick=()=>{const p=padList().find(p=>p.index===padIx);if(p){delete padMaps[p.id];savePads()}endSetup()};
+addEventListener('pointerdown',()=>padUsed(false));
+
 /* ---------- Talking ---------- */
-let lines=[],after=null,shopOpen=false;
+let lines=[],after=null,shopOpen=false,shopAt=0;
 function talk(list,done){lines=list.slice();after=done||null;mode='talk';Object.keys(held).forEach(release);$('#talk').hidden=false;$('#pad').style.visibility='hidden';showLine()}
-function showLine(){const[w,t]=lines[0];$('#talk h2').textContent=w;$('#talk p').textContent=t;$('#shop').hidden=true;$('#talk small').textContent=document.body.classList.contains('touch')?'Tap to continue':'E to continue';sfx.talk()}
+function showLine(){const[w,t]=lines[0];$('#talk h2').textContent=w;$('#talk p').textContent=tip(t);$('#shop').hidden=true;$('#talk small').textContent=padOn?'Act to continue':document.body.classList.contains('touch')?'Tap to continue':'E to continue';sfx.talk()}
 function nextLine(){lines.shift();if(lines.length)showLine();else{const f=after;closeTalk();f&&f()}}
 function closeTalk(){$('#talk').hidden=true;shopOpen=false;mode='play';$('#pad').style.visibility='';for(const k in edge)delete edge[k];hud()}
 $('#talk').addEventListener('click',e=>{if(!shopOpen)nextLine()});
@@ -472,12 +565,13 @@ const WARES=[
 function shop(){
  shopOpen=true;mode='talk';$('#talk').hidden=false;$('#pad').style.visibility='hidden';$('#talk h2').textContent='Gary, bladder snail';
  $('#talk p').textContent=`You have ${S.crumbs} crumbs. No refunds. The last complaint is now part of the decor.`;
- $('#talk small').textContent=document.body.classList.contains('touch')?'':'1 to 3 to buy, E to leave';
+ $('#talk small').textContent=padOn?'Up and down to choose, Swim to buy, Act to leave':document.body.classList.contains('touch')?'':'1 to 3 to buy, E to leave';
  const box=$('#shop');box.hidden=false;
  box.innerHTML=WARES.map((w,i)=>`<button data-i="${i}" ${w.can()&&S.crumbs>=w.c()?'':'disabled'}><span>${w.n}<em>${w.d}</em></span><span>${w.can()?w.c()+' crumbs':'Sold out'}</span></button>`).join('')+'<button data-i="x">Leave politely</button>';
+ if(padOn)(box.querySelector(`[data-i="${shopAt}"]:enabled`)||box.querySelector('button:enabled')).focus();
 }
 $('#shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();b.dataset.i==='x'?closeTalk():buy(+b.dataset.i)});
-function buy(i){const w=WARES[i];if(!w.can()||S.crumbs<w.c())return;S.crumbs-=w.c();w.f();sfx.crumb();save();hud();shop()}
+function buy(i){shopAt=i;const w=WARES[i];if(!w.can()||S.crumbs<w.c())return;S.crumbs-=w.c();w.f();sfx.crumb();save();hud();shop()}
 
 /* ---------- Techniques: what Takeshi teaches, and at which grade ---------- */
 const LESSONS=[
@@ -798,7 +892,7 @@ function cutIn(){
 
 /* ---------- Claw fighting ---------- */
 const PRAISE=[[30,'Crustacean sensation'],[20,'Shrimpossible'],[15,'Assault and brinery'],[10,'Krilling spree'],[6,'Shellshock'],[3,'Getting snappy']];
-function showKi(){const k=$('#ki'),on=knows('art');k.hidden=!on;$('#artBtn').hidden=!on;k.firstChild.style.width=P.ki+'%';k.classList.toggle('full',P.ki>=100);const e=$('#net'),w=netWait();e.hidden=!(S.stage>3&&knows('net'));e.classList.toggle('on',!w&&P.ki>=100);e.textContent=w?`Net in ${w/60|0}:${String(w%60).padStart(2,'0')}`:P.ki>=100?'Net ready, hold L':'Net needs full spirit'}
+function showKi(){const k=$('#ki'),on=knows('art');k.hidden=!on;$('#artBtn').hidden=!on;k.firstChild.style.width=P.ki+'%';k.classList.toggle('full',P.ki>=100);const e=$('#net'),w=netWait();e.hidden=!(S.stage>3&&knows('net'));e.classList.toggle('on',!w&&P.ki>=100);e.textContent=w?`Net in ${w/60|0}:${String(w%60).padStart(2,'0')}`:P.ki>=100?tip('Net ready, hold L'):'Net needs full spirit'}
 function showCombo(){showKi();const e=$('#combo'),n=P.combo;e.hidden=n<2;if(n<2)return;e.firstChild.textContent=n+' hits';e.lastChild.textContent=(PRAISE.find(p=>n>=p[0])||[0,''])[1];if(!calm)e.animate([{transform:'scale(1.25)'},{transform:'scale(1)'}],130)}
 function ring(x,y,r,c,d=.4){fx.push({k:'ring',x,y,r,c,d,m:d})}
 function sparks(x,y,n,c,dir=0){for(let i=0;i<n;i++){const a=dir?(dir>0?0:Math.PI)+(Math.random()-.5)*1.7:Math.random()*TAU,v=160+Math.random()*320;fx.push({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c,d:.28,m:.28})}}
@@ -1283,7 +1377,7 @@ function draw(){
  for(const h of hides)if(vis(h.x))coconut(h,true);
  drawFx();
  for(const b of bits){g.globalAlpha=clamp(b.d*2,0,1);g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,b.r,0,TAU);g.fill()}g.globalAlpha=1;
- if(mode==='play'&&near&&!P.molt)label(near.x,near.y-(near.oto?118:near.top?92:66),(document.body.classList.contains('touch')?'Act: ':'E: ')+near.verb,'#e4f58a',18);
+ if(mode==='play'&&near&&!P.molt)label(near.x,near.y-(near.oto?118:near.top?92:66),(padOn||document.body.classList.contains('touch')?'Act: ':'E: ')+near.verb,'#e4f58a',18);
  for(const v of words){g.globalAlpha=clamp(v.d/v.m*2,0,1);label(v.x,v.y,v.t,v.c,v.s*(1+.5*clamp((v.d/v.m-.85)*6,0,1)))}g.globalAlpha=1;
  g.restore();
  veil();if(P.art)cutIn();if(!big)drawAside();
@@ -1292,7 +1386,7 @@ function draw(){
 
 /* ---------- Boot ---------- */
 let last=0,acc=0;
-function frame(n){acc+=Math.min(.1,(n-last)/1000||0)*(lab&&rules.slow?.35:1);if(lab&&(n/250|0)!==(last/250|0))readout();last=n;while(acc>=1/60){step(1/60);acc-=1/60}draw();requestAnimationFrame(frame)}
+function frame(n){acc+=Math.min(.1,(n-last)/1000||0)*(lab&&rules.slow?.35:1);if(lab&&(n/250|0)!==(last/250|0))readout();last=n;pollPad(n);while(acc>=1/60){step(1/60);acc-=1/60}draw();requestAnimationFrame(frame)}
 function begin(s){aside=null;S=Object.assign(fresh(),s);play=S.play||0;feedAt=play+50;areaIx=-1;spawnPlayer();populate()}
 function wake(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();band=band||Band(ac,ac.destination);mix();ac.resume()}catch{}}
 for(const e of['pointerdown','keydown'])addEventListener(e,wake,{once:true}); // browsers only allow sound after a gesture
@@ -1302,7 +1396,7 @@ function menu(){ // back to, or first showing of, the main menu
  for(const i of['#pause','#hud','#goal','#menuBtn','#lab','#boss','#combo'])$(i).hidden=true;$('#title').hidden=false;$('#toast').classList.remove('on');words=[];bits=[];
  const has=s&&(s.stage||s.xp||s.crumbs||s.deaths);$('#go').textContent=has?`Continue as grade ${GRADES[s.stage]}`:'New game';$('#again').hidden=!has;$('#again').textContent='New game';cam.x=P.x;cam.y=P.y-60;
 }
-function pause(on){mode=on?'pause':'play';$('#moves').innerHTML=LESSONS.filter(l=>knows(l.k)).map(l=>`<dt>${l.name}</dt><dd>${l.how}</dd>`).join('');$('#pause').hidden=!on;Object.keys(held).forEach(release);for(const k in edge)delete edge[k];on?$('#resume').focus():document.activeElement?.blur()}
+function pause(on){mode=on?'pause':'play';$('#moves').innerHTML=LESSONS.filter(l=>knows(l.k)).map(l=>`<dt>${l.name}</dt><dd>${tip(l.how)}</dd>`).join('');$('#pause').hidden=!on;Object.keys(held).forEach(release);for(const k in edge)delete edge[k];on?$('#resume').focus():document.activeElement?.blur()}
 $('#menuBtn').onclick=()=>{if(mode==='play')pause(true)};$('#resume').onclick=()=>pause(false);$('#quit').onclick=menu;
 $('#go').onclick=enter;
 $('#again').onclick=e=>{if(e.currentTarget.textContent==='New game'){e.currentTarget.textContent='Flush the old shrimp? Click again';return}begin();save();enter()};
@@ -1335,7 +1429,7 @@ function start(d){if(d&&d.S){S=d.S;play=S.play||0;save()}menu();fit();requestAni
 const hot=window.claude?.hot;hot?.snapshot?.(()=>lab||!S?{}:{S:{...S,play}});
 hot?.ready?hot.ready(start):start(hot?.data??{});
 // Handle for playtesting from the console
-window.shrimpDebug={shrimp,spawn,rules,cam,talkTo:id=>PEOPLE.find(p=>p.id===id).go(),restock,knows,get play(){return play},set play(v){play=v},Band,score,get band(){return band},get S(){return S},get P(){return P},get foes(){return foes},get baron(){return baron},get mode(){return mode},step,draw,press,release,nextLine,hud,held};
+window.shrimpDebug={shrimp,spawn,rules,cam,talkTo:id=>PEOPLE.find(p=>p.id===id).go(),restock,knows,get play(){return play},set play(v){play=v},Band,score,get band(){return band},get S(){return S},get P(){return P},get foes(){return foes},get baron(){return baron},get mode(){return mode},step,draw,press,release,nextLine,hud,held,pollPad};
 }
 </script>
 </body>
