@@ -29,9 +29,16 @@ Gamepads work too: plug one in and press any button on it. If a button does the 
 
 Touch screens get on-screen buttons. Progress is saved in the browser.
 
+## Chapters
+
+Pick where to go on the world map. It opens when you continue a saved game, after a boss, and from the pause menu. New stops appear as you find them.
+
+1. **The neglected tank**, up to Baron Flourish.
+2. **The Intake and The Bucket.** Beat the Baron, then look behind his favourite glass. Ride the currents, feed the Impeller until it chokes, and meet Kenneth.
+
 ## Test arena
 
-Choose **Test arena** in the main menu to try combat at any grade, against any enemy level or the boss. It has a practice dummy, a damage readout, hitboxes, slow motion and an immortal mode. Nothing in it touches your saved game.
+Choose **Test arena** in the main menu to try combat at any grade, against any enemy level or any of the three bosses. It has a practice dummy, a damage readout, hitboxes, slow motion and an immortal mode. Nothing in it touches your saved game.
 
 ## Changing things
 
@@ -43,7 +50,10 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Enemy species and how long they stay dead | `SPECIES`, `BACK` |
 | Combat techniques | `LESSONS`, `attack()` |
 | Secret arts and claws | `ARTS`, `claw()` |
-| Level layout | `solids`, `SPAWNS`, `FILM`, `CRUMB` |
+| Level layout | `solids`, `ROOMS`, `SPAWNS`, `FILM`, `CRUMB` |
+| World map | `STOPS`, `BENDS`, `drawMap()` |
+| Currents and blades | `flows`, `fans` |
+| Bosses | `stepBaron()`, `stepImp()`, `stepKen()` |
 | Dialogue | `SNOB`, `PEOPLE`, `WARES`, `EPITAPH` |
 | Exploration music | `SONGS` |
-| Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` and `score()` |
+| Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` (`duelImp`, `duelKen`) and `score()` |
