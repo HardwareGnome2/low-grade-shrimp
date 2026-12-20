@@ -535,7 +535,8 @@ try{padMaps=JSON.parse(localStorage.getItem('low-grade-shrimp-pad'))||{}}catch{}
 const padList=()=>{try{return[...navigator.getGamepads()].filter(Boolean)}catch{return[]}};
 const isSony=p=>/054c|dualsense|dualshock/i.test(p.id),isSense=p=>/dualsense|0ce6|0df2/i.test(p.id);
 const padMap=p=>padMaps[p.id]||(p.mapping==='standard'?PADSTD:isSony(p)?PADSONY:PADRAW);
-const padNow=()=>padList().find(p=>p.index===padIx);
+let padCur=null,padAt=0,padSeen={},buzzAt=0;
+const padNow=()=>padCur;
 function sonyName(p,b){
  if(b[0]!=='b')return'stick';const n=+b.slice(1),made=isSense(p)?'Create':'Share';
  return(p.mapping==='standard'?['Cross','Circle','Square','Triangle','L1','R1','L2','R2',made,'Options','L3','R3','up','down','left','right','PS','touchpad']:['Square','Cross','Circle','Triangle','L1','R1','L2','R2',made,'Options','L3','R3','PS','touchpad'])[n]||'button '+(n+1);
@@ -545,14 +546,15 @@ function padName(k,other){const p=padNow(),b=p&&isSony(p)&&padMap(p)[k]?.[0];ret
 /* Rumble follows the screen shake: whatever is worth shaking the tank for is worth shaking the hands for */
 let felt=0;
 const canBuzz=p=>!!p?.vibrationActuator?.playEffect;
-function buzz(n){const p=padNow();if(!padOn||padMaps.still||!canBuzz(p))return;try{p.vibrationActuator.playEffect('dual-rumble',{startDelay:0,duration:70+n*14,strongMagnitude:Math.min(1,n/15),weakMagnitude:Math.min(1,n/9)})?.catch?.(()=>{})}catch{}}
+function buzz(n){const p=padNow(),now=performance.now();if(!padOn||padMaps.still||!canBuzz(p)||now-buzzAt<(n>9?60:140))return;buzzAt=now;try{p.vibrationActuator.playEffect('dual-rumble',{startDelay:0,duration:70+n*14,strongMagnitude:Math.min(1,n/15),weakMagnitude:Math.min(1,n/9)})?.catch?.(()=>{})}catch{}}
 function showRum(){const on=canBuzz(padNow());for(const b of document.querySelectorAll('.padRum')){b.hidden=!on;b.textContent=padMaps.still?'Rumble off':'Rumble on'}}
 function padDown(p,b){
  const n=parseInt(b.slice(1));
  if(b[0]==='b')return!!p.buttons[n]&&(p.buttons[n].pressed||p.buttons[n].value>.5);
  const v=p.axes[n];if(v===undefined)return false;
  if(b[0]==='h'){if(Math.abs(v)>1.05||p.axes.length<=n||p.mapping==='standard')return false;const d=Math.abs(Math.round((v+1)*3.5)-+b.split(':')[1]);return Math.min(d,8-d)<2}
- return b.endsWith('+')?v>.5:v<-.5;
+ const far=n?.5:.35; // walking answers early, up and down need a clear push
+ return b.endsWith('+')?v>far:v<-far;
 }
 function padUsed(v){if(padOn===v)return;padOn=v;document.body.classList.toggle('padded',v);if(S&&mode==='play')hud()}
 // Written tips name keys; with a gamepad in hand they name the action instead
@@ -582,22 +584,27 @@ function padPress(k){
 }
 function pollPad(now){
  const all=padList();
- // Follow whichever device had a button pressed, since some mice and drivers pose as gamepads
- const hit=all.find(p=>p.index!==padIx&&p.buttons.some(b=>b.pressed));
- let p=all.find(p=>p.index===padIx);
+ // Follow whichever device had a button newly pressed: some mice and drivers pose as gamepads, and Steam or
+ // DS4Windows can show one controller twice. So stay with a device that was used a moment ago, and never lose a press.
+ const fresh=all.filter(q=>{const was=padSeen[q.index],is=q.buttons.some(b=>b.pressed);padSeen[q.index]=is;return is&&!was});
+ let p=all.find(q=>q.index===padIx)||null;padCur=p;
  if(!p&&padIx>=0){padIx=-1;for(const k in padWas)if(padWas[k])release(k);padWas={};padUsed(false);if(wiz)endSetup();if(mode==='play')pause(true);for(const b of document.querySelectorAll('.padSet'))b.hidden=true;showRum();$('#padHelp').textContent='Plug one in and press any button on it'}
- if(hit&&!wiz&&!(p&&Object.values(padWas).some(Boolean))){
-  for(const k in padWas)if(padWas[k])release(k);
-  p=hit;padIx=p.index;padUsed(true);padHelp(p);const m=padMap(p);padWas={};for(const k in m)padWas[k]=m[k].some(b=>padDown(p,b));
+ const hit=fresh.find(q=>q.index!==padIx);
+ if(hit&&!wiz&&(!p||!fresh.includes(p)&&now-padAt>1500)){
+  const first=!p;for(const k in padWas)if(padWas[k])release(k);
+  p=padCur=hit;padIx=p.index;padAt=now;padUsed(true);padHelp(p);padWas={};
   for(const b of document.querySelectorAll('.padSet'))b.hidden=false;showRum();
-  if(mode==='play')isSense(p)?toast('DualSense connected','It can feel your pain. It will also pass it on.'):toast('Gamepad connected','Ten legs, and you still needed a controller.');else if(mode!=='talk')padFirst();
-  return;
+  if(first){
+   const m=padMap(p);for(const k in m)padWas[k]=m[k].some(b=>padDown(p,b));
+   if(mode==='play')isSense(p)?toast('DualSense connected','It can feel your pain. It will also pass it on.'):toast('Gamepad connected','Ten legs, and you still needed a controller.');else if(mode!=='talk'&&mode!=='map')padFirst();
+   return;
+  }
  }
  if(!p)return;
  if(wiz)return setupStep(p);
  const m=padMap(p);
  for(const k in m){
-  const d=m[k].some(b=>padDown(p,b)),w=padWas[k];padWas[k]=d;
+  const d=m[k].some(b=>padDown(p,b)),w=padWas[k];padWas[k]=d;if(d)padAt=now;
   if(d&&!w){padUsed(true);padRep[k]=now+380;const was=mode;padPress(k);if(was==='title'&&mode==='play')setTimeout(()=>{if(ac?.state!=='running')toast('Click once for sound','Browsers do not trust gamepads with music.')},500)}
   else if(!d&&w)release(k);
   else if(d&&WAYS.includes(k)){if(mode==='play')held[k]=true;else if(now>padRep[k]){padRep[k]=now+110;padPress(k)}}
@@ -760,7 +767,8 @@ function stepPlayer(dt){
   if(P.molt<=0){
    const hi=hides.findIndex(q=>q.x===P.x);S.shells=S.shells.filter(s=>s.h!==hi);S.shells.push({x:P.x-44,y:P.y,stage:S.stage,h:hi});
    S.stage++;S.xp=0;P.hp=maxHp();P.soft=5;flash=.9;ring(P.x,P.y-16,160,'#fff6c8');ring(P.x,P.y-16,100,'#ff8a7a');
-   foes=foes.map(f=>f.id!=null&&Math.abs(f.x-P.x)>500?hatch(f.id):f); // the neighbourhood grows up tooshake=6;puff(P.x,P.y-16,30,'#f3f7e6',160);save();hud();
+   foes=foes.map(f=>f.id!=null&&Math.abs(f.x-P.x)>500?hatch(f.id):f); // the neighbourhood grows up too
+   shake=6;puff(P.x,P.y-16,30,'#f3f7e6',160);save();hud();
    toast('Grade '+GRADES[S.stage],['','You have earned your stripes. They are non-refundable.','Opaque, at last. Nobody need see your lunch again.','Snow white, deep red. You now cost more than the fish.','They say an SSS lives in the Show Tank. They say it prawned its soul.'][S.stage]);
   }
   return;
@@ -1241,8 +1249,21 @@ function step(dt){
 
 /* ---------- Painting ---------- */
 let W=0,H=0,D=1;
-const ro=new ResizeObserver(fit);ro.observe(document.body);
-function fit(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D}
+const ro=new ResizeObserver(refit);ro.observe(document.body);
+/* A slow graphics chip on a large screen means late frames, and late frames feel like late buttons. So when frames
+   arrive too slowly the picture is drawn smaller and stretched, and if that does not help it goes back to sharp. */
+const SHARP=[1,.8,.65,.5];
+let fps=60,sharp=0,pace=[],slow=0,paced=false;
+function fit(){D=Math.min(2,devicePixelRatio||1)*SHARP[sharp];W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+function refit(){sharp=0;pace=[];slow=0;paced=false;fit()}
+function keepPace(ms){
+ if(paced||document.hidden||ms>250)return;pace.push(ms);if(pace.length<45)return;
+ const mean=pace.slice(5).reduce((a,b)=>a+b,0)/40;pace=[];
+ if(!slow)slow=mean;
+ if(mean<20){if(!sharp)slow=0;return}
+ if(sharp<SHARP.length-1){sharp++;fit()}
+ else{paced=true;if(mean>slow*.85){sharp=0;fit()}}
+}
 const Q=1.5; // texture density
 function bake(r,ix){
  const pad=34,c=document.createElement('canvas'),k=c.getContext('2d'),n=rng(ix*977+13);
@@ -1291,6 +1312,17 @@ function bake(r,ix){
 }
 let baked=null;
 const plants=[.25,.5,.78].map((d,l)=>{const n=rng(l*71+5),a=[];for(let x=-200;x<6400*d+1600;x+=[46,60,120][l]*(.5+n()))a.push({x,h:(l===2?120:230)+n()*(l===2?170:420),w:[9,12,10][l]*(.6+n()*.8),k:n(),p:n()*9,n:2+(n()*4|0)});return{d,a,c:[['#4d9f84','#5aab8b'],['#2d7f68','#378d66'],['#1c6248','#2b7a45']][l]}});
+// Every plant on screen is one of eight pictures per layer, drawn once and then leaned by the current.
+// Stroking each stalk afresh cost a modest graphics chip half its frames.
+let grown=null;
+function grow(){return plants.map((L,li)=>[2,4,3,5,3,4,5,3].map((n,j)=>{
+ const w=[9,12,10][li],leaf=li&&j>4,half=n/2*w*2.21+w+(leaf?22:4),c=document.createElement('canvas'),k=c.getContext('2d');
+ c.width=half*2*Q;c.height=(PLANT+20)*Q;k.scale(Q,Q);k.translate(half,PLANT+10);k.lineCap='round';
+ for(let i=0;i<n;i++){const h=PLANT*(.6+.4*(((i*37+j*30)%100)/90)),o=(i-n/2)*w*1.3;k.strokeStyle=L.c[i%2];k.lineWidth=w*.8;k.beginPath();k.moveTo(o,0);k.quadraticCurveTo(o*1.2,-h*.55,o*1.7,-Math.min(h,PLANT));k.stroke();
+  if(leaf){k.fillStyle=j>6?'#a8513f':L.c[(i+1)%2];for(let q=2;q<8;q++){const t=q/8,lx=o*(1+t*.7),ly=-h*t;k.beginPath();k.ellipse(lx-9,ly,10,4,.5,0,TAU);k.ellipse(lx+9,ly,10,4,-.5,0,TAU);k.fill()}}}
+ return{c,half};
+}))}
+const PLANT=400;
 const motes=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,s:.2+Math.random()}));
 
 function backdropIntake(z){
@@ -1313,14 +1345,15 @@ function backdrop(z){
  const gr=g.createLinearGradient(0,0,0,H),deep=clamp(cam.y/1300,0,1);
  gr.addColorStop(0,deep>.7?'#8fd0b4':'#c9ecd0');gr.addColorStop(.5,'#4aa58d');gr.addColorStop(1,'#14595a');g.fillStyle=gr;g.fillRect(0,0,W,H);
  g.fillStyle='#eafbe0';for(let i=0;i<6;i++){const x=((i*330-cam.x*.15)%(1980)+1980)%1980/1980*(W+500)-250;g.globalAlpha=.07+.04*Math.sin(time*.5+i*2);g.beginPath();g.moveTo(x,0);g.lineTo(x+70+i*9,0);g.lineTo(x-120+i*9,H);g.lineTo(x-300,H);g.fill()}
- g.globalAlpha=1;g.lineCap='round';
+ g.globalAlpha=1;g.lineCap='round';grown=grown||grow();
  plants.forEach((L,li)=>{
   const base=H*.98+(1300-cam.y)*z*L.d*.35+li*14;
-  for(const p of L.a){const x=(p.x-cam.x*L.d)*z*.9+W/2;if(x<-90||x>W+90)continue;
-   for(let i=0;i<p.n;i++){const sw=calm?0:Math.sin(time*.8+p.p+i)*16*z,h=p.h*z*(.6+.4*((i*37%10)/10)),o=(i-p.n/2)*p.w*1.3*z;g.strokeStyle=L.c[i%2];g.lineWidth=p.w*z*.8;g.beginPath();g.moveTo(x+o,base);g.quadraticCurveTo(x+o*1.2-sw*.4,base-h*.55,x+o*1.7+sw,base-h);g.stroke();
-    if(p.k>.6&&li){g.fillStyle=p.k>.9?'#a8513f':L.c[(i+1)%2];for(let q=2;q<8;q++){const t=q/8,lx=x+o*(1+t*.7)+sw*t*t,ly=base-h*t;g.beginPath();g.ellipse(lx-9*z,ly,10*z,4*z,.5,0,TAU);g.ellipse(lx+9*z,ly,10*z,4*z,-.5,0,TAU);g.fill()}}}
-  }});
- g.fillStyle='#eafbe0';for(const m of motes){g.globalAlpha=.35;const x=((m.x*1.2*W-cam.x*m.s*.4)%W+W)%W,y=((m.y*H+time*6*m.s-cam.y*m.s*.4)%H+H)%H;g.beginPath();g.arc(x,y,m.r,0,TAU);g.fill()}g.globalAlpha=1;
+  for(const p of L.a){const x=(p.x-cam.x*L.d)*z*.9+W/2;if(x<-90*z||x>W+90*z)continue;
+   const s=grown[li][p.k*8|0],wide=z*p.w/[9,12,10][li],sw=calm?0:Math.sin(time*.8+p.p)*16*z;
+   g.setTransform(D*wide,0,-D*sw/PLANT,D*z*p.h/PLANT,D*x,D*base);g.drawImage(s.c,-s.half,-PLANT-10,s.half*2,PLANT+20)}
+ });
+ g.setTransform(D,0,0,D,0,0);
+ g.fillStyle='#eafbe0';g.globalAlpha=.35;g.beginPath();for(const m of motes){const x=((m.x*1.2*W-cam.x*m.s*.4)%W+W)%W,y=((m.y*H+time*6*m.s-cam.y*m.s*.4)%H+H)%H;g.moveTo(x+m.r,y);g.arc(x,y,m.r,0,TAU)}g.fill();g.globalAlpha=1;
 }
 
 /* A crystal shrimp, drawn facing right with its feet at 0,0; about 62 units long */
@@ -1738,7 +1771,10 @@ function draw(){
 
 /* ---------- Boot ---------- */
 let last=0,acc=0;
-function frame(n){acc+=Math.min(.1,(n-last)/1000||0)*(lab&&rules.slow?.35:1);if(lab&&(n/250|0)!==(last/250|0))readout();last=n;pollPad(n);while(acc>=1/60){step(1/60);acc-=1/60}draw();requestAnimationFrame(frame)}
+function frame(n){
+ const ms=n-last||0;keepPace(ms);
+ acc+=(Math.abs(ms-1000/60)<3?1/60+1e-6:Math.min(.1,ms/1000))*(lab&&rules.slow?.35:1); // a steady 60 gets exactly one step a frame
+ if(lab&&(n/250|0)!==(last/250|0))readout();last=n;if(ms)fps+=(1000/ms-fps)*.05;pollPad(n);while(acc>=1/60){step(1/60);acc-=1/60}draw();requestAnimationFrame(frame)}
 function begin(s){aside=null;S=Object.assign(fresh(),s);play=S.play||0;feedAt=play+50;areaIx=-1;spawnPlayer();populate()}
 function wake(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();band=band||Band(ac,ac.destination);mix();ac.resume()}catch{}}
 for(const e of['pointerdown','keydown'])addEventListener(e,wake,{once:true}); // browsers only allow sound after a gesture
@@ -1770,7 +1806,7 @@ function tools(){
  row('#labSpawn',[['planaria','Crawler'],['elite','Elite crawler'],['hydra','Stinger'],['guppy','Swimmer'],['dummy','Moss ball'],['baron','The Baron'],['imp','The Impeller'],['ken','Kenneth'],['clear','Flush everything']],()=>false);
  row('#labRules',[['god','Immortal'],['slow','Slow motion'],['boxes','Hitboxes'],['ki','Endless spirit'],['heal','Heal']],v=>rules[v]);readout();
 }
-function readout(){dealt=dealt.filter(d=>time-d[0]<5);$('#labRead').textContent=`Pinch ${power()}. Dealing ${(dealt.reduce((a,d)=>a+d[1],0)/5).toFixed(1)} damage a second. Taken ${taken}.`}
+function readout(){dealt=dealt.filter(d=>time-d[0]<5);$('#labRead').textContent=`Pinch ${power()}. Dealing ${(dealt.reduce((a,d)=>a+d[1],0)/5).toFixed(1)} damage a second. Taken ${taken}. ${Math.round(fps)} frames a second${sharp?`, picture at ${SHARP[sharp]*100}%`:''}.`}
 $('#lab').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b){setTimeout(()=>document.activeElement?.blur());return}if(mode!=='play')return;const v=b.dataset.v,p=b.parentNode.id;
  if(p==='labGrade'){S.stage=+v;P.tiny=false;P.hp=maxHp();P.x=clamp(P.x,7000,7960)}else if(p==='labLevel')labLv=+v;else if(p==='labSpawn')spawn(v);else if(v==='heal')P.hp=maxHp();else rules[v]=!rules[v];
