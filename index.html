@@ -133,7 +133,7 @@ body:has(#map:not([hidden])) #mute{display:none}
 <section id="title" class="veil">
  <h1>Grade Expectations</h1>
  <p>You are a C-grade crystal shrimp in a neglected tank. Eat, pinch, molt and rise, until somebody finally notices. Contains dark humour and dead siblings.</p>
- <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button id="labBtn">Test arena</button><button id="how" aria-expanded="false">Controls and sound</button><button class="padSet" hidden>Set up gamepad</button></div>
+ <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button id="labBtn">Test arena</button><button id="how" aria-expanded="false">Controls and sound</button><button class="padSet" hidden>Set up gamepad</button><button class="padRum" hidden></button></div>
  <div class="vol" id="volTitle" hidden></div>
  <dl id="keys" hidden>
   <dt>Arrows or A D</dt><dd>Walk. Push into a wall and press up or down to climb</dd>
@@ -152,7 +152,7 @@ body:has(#map:not([hidden])) #mute{display:none}
 <section id="pause" class="veil" hidden>
  <h1>Paused</h1><p>The tank holds its breath. It mostly does that anyway.</p>
  <dl id="moves"></dl><div class="vol"></div>
- <div class="menu"><button class="main" id="resume">Resume</button><button id="mapBtn">World map</button><button class="padSet" hidden>Set up gamepad</button><button id="quit">Main menu</button></div>
+ <div class="menu"><button class="main" id="resume">Resume</button><button id="mapBtn">World map</button><button class="padSet" hidden>Set up gamepad</button><button class="padRum" hidden></button><button id="quit">Main menu</button></div>
 </section>
 
 <section id="map" aria-label="World map" hidden>
@@ -524,14 +524,29 @@ addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:tru
 
 /* ---------- Gamepad ---------- */
 // A binding is b3 (button 3), a1- (axis 1, negative way) or h9:2 (hat on axis 9, direction 2 of 8 clockwise from up)
-const PADSTD={left:['b14','a0-'],right:['b15','a0+'],up:['b12','a1-'],down:['b13','a1+'],jump:['b0'],act:['b1'],pinch:['b2'],art:['b3'],shell:['b4','b6'],dash:['b5','b7'],pause:['b9'],sound:['b8']};
+const PADSTD={left:['b14','a0-'],right:['b15','a0+'],up:['b12','a1-'],down:['b13','a1+'],jump:['b0'],act:['b1'],pinch:['b2'],art:['b3'],shell:['b4','b6'],dash:['b5','b7'],pause:['b9'],sound:['b8'],map:['b17']};
+// PlayStation pads in a browser that hands over the buttons in Sony's own order
+const PADSONY={left:['a0-','h9:6'],right:['a0+','h9:2'],up:['a1-','h9:0'],down:['a1+','h9:4'],jump:['b1'],act:['b2'],pinch:['b0'],art:['b3'],shell:['b4','b6'],dash:['b5','b7'],pause:['b9'],sound:['b8'],map:['b13']};
 const PADRAW={left:['a0-','h9:6'],right:['a0+','h9:2'],up:['a1-','h9:0'],down:['a1+','h9:4'],jump:['b2'],act:['b1'],pinch:['b3'],art:['b0'],shell:['b4','b6'],dash:['b5','b7'],pause:['b9'],sound:['b8']};
 const PADASK=[['left','Left'],['right','Right'],['up','Up'],['down','Down'],['jump','Swim (jump)'],['pinch','Pinch'],['dash','Flick (dodge)'],['act','Act (talk, rest, go back)'],['art','Art (secret art, hold for the net)'],['shell','Shell (wear your old one)'],['pause','Menu (pause)']];
 const WAYS=['left','right','up','down'];
 let padIx=-1,padOn=false,padWas={},padRep={},wiz=null,padMaps={};
 try{padMaps=JSON.parse(localStorage.getItem('low-grade-shrimp-pad'))||{}}catch{}
 const padList=()=>{try{return[...navigator.getGamepads()].filter(Boolean)}catch{return[]}};
-const padMap=p=>padMaps[p.id]||(p.mapping==='standard'?PADSTD:PADRAW);
+const isSony=p=>/054c|dualsense|dualshock/i.test(p.id),isSense=p=>/dualsense|0ce6|0df2/i.test(p.id);
+const padMap=p=>padMaps[p.id]||(p.mapping==='standard'?PADSTD:isSony(p)?PADSONY:PADRAW);
+const padNow=()=>padList().find(p=>p.index===padIx);
+function sonyName(p,b){
+ if(b[0]!=='b')return'stick';const n=+b.slice(1),made=isSense(p)?'Create':'Share';
+ return(p.mapping==='standard'?['Cross','Circle','Square','Triangle','L1','R1','L2','R2',made,'Options','L3','R3','up','down','left','right','PS','touchpad']:['Square','Cross','Circle','Triangle','L1','R1','L2','R2',made,'Options','L3','R3','PS','touchpad'])[n]||'button '+(n+1);
+}
+// What to call an action on screen: the printed button on a PlayStation pad, the action's name on any other
+function padName(k,other){const p=padNow(),b=p&&isSony(p)&&padMap(p)[k]?.[0];return b?sonyName(p,b):other}
+/* Rumble follows the screen shake: whatever is worth shaking the tank for is worth shaking the hands for */
+let felt=0;
+const canBuzz=p=>!!p?.vibrationActuator?.playEffect;
+function buzz(n){const p=padNow();if(!padOn||padMaps.still||!canBuzz(p))return;try{p.vibrationActuator.playEffect('dual-rumble',{startDelay:0,duration:70+n*14,strongMagnitude:Math.min(1,n/15),weakMagnitude:Math.min(1,n/9)})?.catch?.(()=>{})}catch{}}
+function showRum(){const on=canBuzz(padNow());for(const b of document.querySelectorAll('.padRum')){b.hidden=!on;b.textContent=padMaps.still?'Rumble off':'Rumble on'}}
 function padDown(p,b){
  const n=parseInt(b.slice(1));
  if(b[0]==='b')return!!p.buttons[n]&&(p.buttons[n].pressed||p.buttons[n].value>.5);
@@ -541,11 +556,11 @@ function padDown(p,b){
 }
 function padUsed(v){if(padOn===v)return;padOn=v;document.body.classList.toggle('padded',v);if(S&&mode==='play')hud()}
 // Written tips name keys; with a gamepad in hand they name the action instead
-const tip=s=>padOn?s.replace(/\bK or Shift\b/g,'Flick').replace(/\bJ\b/g,'Pinch').replace(/\bL\b/g,'Art').replace(/Press Q \(or Shell\)/,'Press Shell'):s;
+const tip=s=>padOn?s.replace(/\bK or Shift\b/g,padName('dash','Flick')).replace(/\bJ\b/g,padName('pinch','Pinch')).replace(/\bL\b/g,padName('art','Art')).replace(/Press Q \(or Shell\)/,'Press '+padName('shell','Shell')):s;
 function padHelp(p){
  const std=!padMaps[p.id],pos=p.mapping==='standard'?['bottom','right','left','top']:['top','right','bottom','left'],m=padMap(p);
- const nm=b=>b[0]!=='b'?'stick or pad':std&&+b.slice(1)<4?pos[+b.slice(1)]+' button':std&&{4:1,5:1,8:1,9:1}[b.slice(1)]?{4:'left shoulder',5:'right shoulder',8:'Select',9:'Start'}[b.slice(1)]:'button '+(+b.slice(1)+1);
- $('#padHelp').textContent=[['jump','Swim'],['pinch','Pinch'],['dash','Flick'],['act','Act'],['art','Art'],['shell','Shell'],['pause','Menu']].filter(([k])=>m[k]?.length).map(([k,n])=>`${n}: ${nm(m[k][0])}`).join('. ')+'.';
+ const nm=b=>isSony(p)?sonyName(p,b):b[0]!=='b'?'stick or pad':std&&+b.slice(1)<4?pos[+b.slice(1)]+' button':std&&{4:1,5:1,8:1,9:1}[b.slice(1)]?{4:'left shoulder',5:'right shoulder',8:'Select',9:'Start'}[b.slice(1)]:'button '+(+b.slice(1)+1);
+ $('#padHelp').textContent=(isSense(p)?'DualSense. ':'')+[['jump','Swim'],['pinch','Pinch'],['dash','Flick'],['act','Act'],['art','Art'],['shell','Shell'],['pause','Menu'],['map','World map']].filter(([k])=>m[k]?.length&&(k!=='map'||isSony(p))).map(([k,n])=>`${n}: ${nm(m[k][0])}`).join('. ')+'.';
 }
 function padItems(){const r=mode==='title'?'#title':mode==='pause'?'#pause':mode==='end'?'#end':'#shop';return[...document.querySelectorAll(`${r} button,${r} input`)].filter(e=>!e.disabled&&e.offsetParent)}
 function padFirst(){const a=padItems();(a.find(e=>e.matches('.main'))||a[0])?.focus()}
@@ -556,6 +571,7 @@ function padNav(k){
 }
 function padPress(k){
  if(k==='sound')return $('#mute').click();
+ if(k==='map'){if(mode==='map')mapBack();else if(!lab&&(mode==='play'||mode==='pause')){if(mode==='play')pause(true);$('#mapBtn').click()}return}
  if(mode==='play'){if(k==='pause')pause(true);else if(k==='up')held.up=true;else press(k);return} // up never jumps here: there is a button for that
  if(mode==='map'){if(WAYS.includes(k))mapMove(k);else if(k==='act')mapBack();else if(k==='jump'||k==='pinch'||k==='pause')mapEnter();return}
  if(k==='pause'&&mode==='pause')return pause(false);
@@ -569,12 +585,12 @@ function pollPad(now){
  // Follow whichever device had a button pressed, since some mice and drivers pose as gamepads
  const hit=all.find(p=>p.index!==padIx&&p.buttons.some(b=>b.pressed));
  let p=all.find(p=>p.index===padIx);
- if(!p&&padIx>=0){padIx=-1;for(const k in padWas)if(padWas[k])release(k);padWas={};padUsed(false);if(wiz)endSetup();if(mode==='play')pause(true);for(const b of document.querySelectorAll('.padSet'))b.hidden=true;$('#padHelp').textContent='Plug one in and press any button on it'}
+ if(!p&&padIx>=0){padIx=-1;for(const k in padWas)if(padWas[k])release(k);padWas={};padUsed(false);if(wiz)endSetup();if(mode==='play')pause(true);for(const b of document.querySelectorAll('.padSet'))b.hidden=true;showRum();$('#padHelp').textContent='Plug one in and press any button on it'}
  if(hit&&!wiz&&!(p&&Object.values(padWas).some(Boolean))){
   for(const k in padWas)if(padWas[k])release(k);
   p=hit;padIx=p.index;padUsed(true);padHelp(p);const m=padMap(p);padWas={};for(const k in m)padWas[k]=m[k].some(b=>padDown(p,b));
-  for(const b of document.querySelectorAll('.padSet'))b.hidden=false;
-  if(mode==='play')toast('Gamepad connected','Ten legs, and you still needed a controller.');else if(mode!=='talk')padFirst();
+  for(const b of document.querySelectorAll('.padSet'))b.hidden=false;showRum();
+  if(mode==='play')isSense(p)?toast('DualSense connected','It can feel your pain. It will also pass it on.'):toast('Gamepad connected','Ten legs, and you still needed a controller.');else if(mode!=='talk')padFirst();
   return;
  }
  if(!p)return;
@@ -602,6 +618,7 @@ function setupStep(p){
  wiz.map[PADASK[wiz.i][0]]=[got];sfx.crumb();setupNext();
 }
 for(const b of document.querySelectorAll('.padSet'))b.onclick=setup;
+for(const b of document.querySelectorAll('.padRum'))b.onclick=()=>{padMaps.still=!padMaps.still;savePads();showRum();buzz(9)};
 $('#padSkip').onclick=()=>{$('#padSkip').blur();setupNext()};$('#padStop').onclick=endSetup;
 $('#padStd').onclick=()=>{const p=padList().find(p=>p.index===padIx);if(p){delete padMaps[p.id];savePads()}endSetup()};
 addEventListener('pointerdown',()=>padUsed(false));
@@ -609,7 +626,7 @@ addEventListener('pointerdown',()=>padUsed(false));
 /* ---------- Talking ---------- */
 let lines=[],after=null,shopOpen=false,shopAt=0;
 function talk(list,done){lines=list.slice();after=done||null;mode='talk';Object.keys(held).forEach(release);$('#talk').hidden=false;$('#pad').style.visibility='hidden';showLine()}
-function showLine(){const[w,t]=lines[0];$('#talk h2').textContent=w;$('#talk p').textContent=tip(t);$('#shop').hidden=true;$('#talk small').textContent=padOn?'Act to continue':document.body.classList.contains('touch')?'Tap to continue':'E to continue';sfx.talk()}
+function showLine(){const[w,t]=lines[0];$('#talk h2').textContent=w;$('#talk p').textContent=tip(t);$('#shop').hidden=true;$('#talk small').textContent=padOn?padName('act','Act')+' to continue':document.body.classList.contains('touch')?'Tap to continue':'E to continue';sfx.talk()}
 function nextLine(){lines.shift();if(lines.length)showLine();else{const f=after;closeTalk();f&&f()}}
 function closeTalk(){$('#talk').hidden=true;shopOpen=false;mode='play';$('#pad').style.visibility='';for(const k in edge)delete edge[k];hud()}
 $('#talk').addEventListener('click',e=>{if(!shopOpen)nextLine()});
@@ -621,7 +638,7 @@ const WARES=[
 function shop(){
  shopOpen=true;mode='talk';$('#talk').hidden=false;$('#pad').style.visibility='hidden';$('#talk h2').textContent='Gary, bladder snail';
  $('#talk p').textContent=`You have ${S.crumbs} crumbs. No refunds. The last complaint is now part of the decor.`;
- $('#talk small').textContent=padOn?'Up and down to choose, Swim to buy, Act to leave':document.body.classList.contains('touch')?'':'1 to 3 to buy, E to leave';
+ $('#talk small').textContent=padOn?`Up and down to choose, ${padName('jump','Swim')} to buy, ${padName('act','Act')} to leave`:document.body.classList.contains('touch')?'':'1 to 3 to buy, E to leave';
  const box=$('#shop');box.hidden=false;
  box.innerHTML=WARES.map((w,i)=>`<button data-i="${i}" ${w.can()&&S.crumbs>=w.c()?'':'disabled'}><span>${w.n}<em>${w.d}</em></span><span>${w.can()?w.c()+' crumbs':'Sold out'}</span></button>`).join('')+'<button data-i="x">Leave politely</button>';
  if(padOn)(box.querySelector(`[data-i="${shopAt}"]:enabled`)||box.querySelector('button:enabled')).focus();
@@ -1192,7 +1209,7 @@ function win(){
 function step(dt){
  time+=dt;flash=Math.max(0,flash-dt*3);for(const e of fx){e.d-=dt;if(e.vx){e.x+=e.vx*dt;e.y+=e.vy*dt;e.vx*=.93;e.vy*=.93}}fx=fx.filter(e=>e.d>0);if(mode!=='play')return;
  if(stop>0){stop-=dt;return}
- play+=dt;shake=Math.max(0,shake-dt*24);if(S.stage>3&&(play|0)!==netTick){netTick=play|0;showKi()}
+ play+=dt;if(shake>felt+1)buzz(shake);shake=Math.max(0,shake-dt*24);felt=shake;if(S.stage>3&&(play|0)!==netTick){netTick=play|0;showKi()}
  if(P.art){stepArt(dt);for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.d-=dt}bits=bits.filter(b=>b.d>0);for(const v of words){v.y-=26*dt;v.d-=dt}words=words.filter(v=>v.d>0);for(const f of foes)f.hurt=Math.max(0,f.hurt-dt);if(baron)baron.hurt=Math.max(0,baron.hurt-dt);for(const k in edge)delete edge[k];foes=foes.filter(f=>f.hp>0);return}
  stepPlayer(dt);for(const k in edge)delete edge[k];
  if(mode!=='play')return;
@@ -1712,7 +1729,7 @@ function draw(){
  for(const h of hides)if(vis(h.x))coconut(h,true);
  drawFx();
  for(const b of bits){g.globalAlpha=clamp(b.d*2,0,1);g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,b.r,0,TAU);g.fill()}g.globalAlpha=1;
- if(mode==='play'&&near&&!P.molt)label(near.x,near.y-(near.oto?118:near.top?92:66),(padOn||document.body.classList.contains('touch')?'Act: ':'E: ')+near.verb,'#e4f58a',18);
+ if(mode==='play'&&near&&!P.molt)label(near.x,near.y-(near.oto?118:near.top?92:66),(padOn?padName('act','Act')+': ':document.body.classList.contains('touch')?'Act: ':'E: ')+near.verb,'#e4f58a',18);
  for(const v of words){g.globalAlpha=clamp(v.d/v.m*2,0,1);label(v.x,v.y,v.t,v.c,v.s*(1+.5*clamp((v.d/v.m-.85)*6,0,1)))}g.globalAlpha=1;
  g.restore();
  veil();if(P.art)cutIn();if(!big)drawAside();

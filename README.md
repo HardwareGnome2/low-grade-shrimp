@@ -27,6 +27,8 @@ Old Takeshi, up in the moss canopy, teaches new claw techniques each time you mo
 
 Gamepads work too: plug one in and press any button on it. If a button does the wrong thing, choose **Set up gamepad** in the main or pause menu and press the buttons you want. The layout is remembered for that gamepad.
 
+A PS5 DualSense is recognised by name. On-screen tips show its own buttons (Cross, Square, R1), the touchpad opens the world map, and it rumbles in browsers that support that, such as Chrome and Edge. Rumble can be turned off in the main or pause menu.
+
 Touch screens get on-screen buttons. Progress is saved in the browser.
 
 ## Chapters
