@@ -29,7 +29,11 @@ Gamepads work too: plug one in and press any button on it. If a button does the 
 
 A PS5 DualSense is recognised by name. On-screen tips show its own buttons (Cross, Square, R1), the touchpad opens the world map, and it rumbles in browsers that support that, such as Chrome and Edge. Rumble can be turned off in the main or pause menu.
 
-Touch screens get on-screen buttons. Progress is saved in the browser.
+Touch screens get a floating joystick and on-screen buttons. Progress is saved in the browser.
+
+## Two players
+
+Choose **Two players** in the main menu for split screen on one device. Online play with a code only works in the version hosted on claude.ai.
 
 ## Chapters
 
@@ -41,6 +45,10 @@ Pick where to go on the world map. It opens when you continue a saved game, afte
 ## The Stock List
 
 Enemies drop cards, elites drop shiny ones, bosses leave one each, and the rest are hidden, handed over in conversation or sold by Gary in plain sleeves. The album is in the main and pause menus and gives a hint for every missing card. Each complete set has a small permanent reward. The collection is stored apart from your progress, so starting over never loses it.
+
+## The Shrimp Shop
+
+A breeding sim in the main and pause menus. Its clock only runs while the game is open. Keep the water clean, breed real Neocaridina and Caridina varieties with recessive colour genes, fill orders, pay the rent and enter Takeshi's weekly show. Some cards from the Stock List help in the shop, and show wins send shiny cards back.
 
 ## Test arena
 
@@ -62,5 +70,9 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Bosses | `stepBaron()`, `stepImp()`, `stepKen()` |
 | Cards, set rewards and hidden cards | `CARDS`, `SETS`, `PICTURE`, `STASH` |
 | Dialogue | `SNOB`, `PEOPLE`, `WARES`, `EPITAPH` |
+| Side areas behind the currents | `WINGS`, `LOOK` |
+| Card backstories | `STORY` |
+| Secret art cutscene and its sounds | `drawSigns()`, `POSE`, `kabuki()` |
+| The Shrimp Shop | `Farm` |
 | Exploration music | `SONGS` |
 | Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` (`duelImp`, `duelKen`) and `score()` |
