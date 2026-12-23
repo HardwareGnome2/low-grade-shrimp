@@ -85,7 +85,7 @@ button.main:hover{background:#ee4640}
 #talk{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));background:var(--plate);border-radius:16px;padding:16px 22px 14px;cursor:pointer;z-index:4}
 #talk h2{font-size:26px;color:var(--leaf);margin-bottom:4px}
 #talk p{margin:0;font-size:20px;min-height:2.8em}
-#talk small{color:var(--soft);font-size:15px}
+#talk small{color:var(--soft);font-size:15px;transition:opacity .15s}#talk.fresh :is(small,#shop){opacity:.3}
 #shop{display:grid;gap:8px;margin:10px 0 8px}
 #shop button{display:flex;justify-content:space-between;gap:14px;text-align:left;align-items:center}
 #shop em{font-weight:400;display:block;font-size:16px;color:var(--soft)}
@@ -251,8 +251,50 @@ body:has(#options:not([hidden])) #mute{display:none}#optGrid{columns:330px 3;col
 #options button:focus-visible,#options input:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 #fps{position:absolute;left:50%;top:3px;transform:translateX(-50%);z-index:8;font-size:15px;line-height:1.2;padding:1px 8px;border-radius:6px;background:#0c3230cc;pointer-events:none}
 #stickBase{transform:scale(var(--st,1))}
+/* Phones: a small head-up display along the top edge, and nothing in the middle of the tank */
+.phone #hud{left:8px;top:8px;gap:7px;padding:4px 10px 4px 4px;border-radius:10px;background:#0e3a3699}
+.phone #grade{width:32px;height:32px;font-size:20px;border-radius:7px}
+.phone #hp{max-width:132px;gap:1px}.phone #hp i{width:15px;height:15px}
+.phone .bar{height:8px}.phone .bar::before{width:9px;height:9px;margin:0 4px 0 1px}.phone .bar.x{margin-top:1px}.phone .bar #xp,.phone .bar #ki{width:84px;height:5px}
+.phone #money,.phone #net{font-size:12px;line-height:1.15}
+.phone #hud2{left:8px;padding:3px 9px 3px 4px;gap:6px;font-size:12px;border-radius:10px;background:#0e3a3699}.phone #hud2 b{width:24px;height:24px;font-size:15px;border-radius:6px}.phone #hud2 i{width:14px;height:14px}
+.phone:not([data-split]) #hud2{top:66px}.phone[data-split=wide] #hud2{left:calc(50% + 8px);top:8px}.phone[data-split=tall] #hud2{top:calc(50% + 8px)}
+.phone #menuBtn,.phone #mute{top:8px;right:8px;bottom:auto;width:40px;height:40px;min-height:40px;padding:0;font-size:0;background:#0e3a3699;display:grid;place-items:center;place-content:center}
+.phone #menuBtn::before,.phone #mute::before{width:20px;height:20px;margin:0}
+.phone #menuBtn:not([hidden])~#mute{display:none}
+.phone #goal{top:10px;right:56px;max-width:min(230px,28vw);font-size:13px;line-height:1.15;animation:goalOff 9s forwards}@keyframes goalOff{0%,90%{opacity:1}to{opacity:0}}
+.phone[data-split=wide] #goal{right:calc(50% + 8px);top:66px;max-width:30vw}
+.phone:has(#boss:not([hidden])) #goal{display:none}
+.phone #toast{top:19%;font-size:25px}.phone #toast small{font-size:14px;line-height:1.2}
+.phone #boss{top:8px;bottom:auto;width:32vw;font-size:13px;line-height:1.1}.phone #boss div{height:7px;margin-top:3px}
+.phone #combo{left:12px;top:70px}.phone #combo b{font-size:28px}.phone #combo span{font-size:14px}
+.phone #got{top:58px;bottom:auto;right:10px;width:84px;font-size:13px;line-height:1.1}
+.phone #fps{font-size:12px}
+.phone #talk{bottom:8px;width:min(600px,calc(100vw - 16px));padding:9px 16px 8px;border-radius:12px}
+.phone #talk h2{font-size:19px;margin-bottom:2px}.phone #talk p{font-size:17px;line-height:1.25;min-height:2.5em}.phone #talk small{font-size:13px}
+#talk{max-height:calc(100dvh - 16px);overflow:auto;touch-action:pan-y}
+.phone #talk:has(#shop:not([hidden])) p{min-height:0}
+.phone #shop{gap:6px;margin:6px 0 4px}.phone #shop button{padding:5px 12px;font-size:16px;line-height:1.1}.phone #shop em{font-size:13px;line-height:1.1}
+.phone:has(:is(#title,#pause,#end,#turn,#map):not([hidden])) :is(#pad,#stickZone){display:none}
+.phone #title{gap:9px}.phone #title p{line-height:1.25}
+.phone #pause{gap:9px;padding-top:12px;padding-bottom:12px}.phone #pause dl{font-size:15px}
+@media(orientation:landscape){
+ .phone #title{padding:12px max(4vw,14px)}.phone #title h1{font-size:36px;max-width:none}.phone #title p{font-size:15px;max-width:34em}
+ .phone :is(#title,#pause) .menu{grid-template-columns:1fr 1fr;width:min(480px,100%);gap:7px}.phone :is(#title,#pause) .menu button{font-size:17px;padding:6px 14px;min-height:42px}
+ .phone #pause{justify-content:flex-start}.phone #pause h1{font-size:28px;order:-2}.phone #pause .menu{order:-1}.phone #pause>p{display:none}.phone #toast{top:14%}
+ .phone #shop{grid-template-columns:1fr 1fr}
+ .phone #mapCard{bottom:6px;width:calc(100vw - 12px);padding:6px 12px;gap:0 12px;border-radius:12px;grid-template-columns:minmax(0,1fr) auto}.phone #mapCard h2{font-size:20px}.phone #mapCard p{font-size:14px;line-height:1.15;min-height:0}
+ .phone #mapCard .row{display:flex;flex-wrap:nowrap;gap:6px;grid-row:1/3;grid-column:2}.phone #mapCard .row button{font-size:15px;padding:6px 12px;min-height:42px}
+ .phone #farm{grid-template-columns:minmax(0,1fr) minmax(0,54%);grid-template-rows:auto minmax(0,1fr);gap:0 10px;padding:6px 10px}.phone #farm header{grid-column:1/3;flex-wrap:nowrap;padding-bottom:5px;gap:14px}.phone #farm h1{font-size:23px;white-space:nowrap}.phone #farmStat{order:0;width:auto;flex:1;font-size:13px;line-height:1.15}.phone #farmStat b{font-size:15px}.phone #farmBack{min-height:36px;padding:4px 14px;font-size:16px}
+ .phone #farmSide{padding:6px 8px}.phone #farmTabs{flex-wrap:nowrap;gap:4px;margin-bottom:4px}.phone #farmTabs button{padding:3px 4px;font-size:13px}.phone #farmPane{font-size:15px}.phone #farmLog{max-height:22px;margin-top:3px;padding-top:3px;font-size:13px}
+}
+@media(orientation:portrait){.phone #goal{top:58px;right:10px;max-width:58vw}.phone #boss{top:64px;width:72vw}.phone[data-split] #goal{top:66px}.phone #combo{top:112px}}
+#turn{z-index:8;background:#0c3230f5;align-items:center;text-align:center}#turn p{margin:0;font-size:19px;max-width:22em}#turn .menu button{text-align:center;padding-left:18px}#turn button::before{display:none}
+#turn i{width:52px;height:88px;border:4px solid var(--leaf);border-radius:11px;animation:turn 2.6s ease-in-out infinite;margin-bottom:14px}@keyframes turn{0%,25%{transform:none}60%,100%{transform:rotate(-90deg)}}
+.calm #turn i{animation:none;transform:rotate(-90deg)}
 .lefty #stickZone{left:auto;right:0}
 .lefty #pad [style*="right:14px"]{right:auto!important;left:14px}.lefty #pad [style*="right:82px"]{right:auto!important;left:82px}
+.phone.bigtext #talk p{font-size:21px}.phone.bigtext :is(#goal,#money,#net,#hud2,#toast small,#shop em,#talk small){font-size:16px}
 .bigtext #talk p{font-size:25px}.bigtext #talk h2{font-size:30px}.bigtext :is(#talk small,#shop em,#goal,#lab p,.vol){font-size:20px}.bigtext :is(#toast small,#mapCard p,#title p,#end p,#pause p,#pause dl,#got){font-size:23px}.bigtext :is(#money,#net,#hud2){font-size:21px}.bigtext #farm :is(p,li,button,#farmStat,#farmLog){font-size:19px}.bigtext .opt{font-size:21px}.bigtext .opt small,.bigtext #optGrid p{font-size:18px}
 </style>
 </head>
@@ -309,6 +351,11 @@ body:has(#options:not([hidden])) #mute{display:none}#optGrid{columns:330px 3;col
  <div class="menu"><button class="main" id="resume">Resume</button><button id="mapBtn">World map</button><button class="albumBtn">The Stock List</button><button class="farmBtn">The Shrimp Shop</button><button class="optBtn">Options</button><button id="quit">Main menu</button></div>
 </section>
 
+<section id="turn" class="veil" aria-label="Turn your phone" hidden>
+ <i aria-hidden="true"></i><h1>Turn your phone sideways</h1><p>Shrimp are longer than they are tall. So is the tank.</p>
+ <div class="menu"><button class="main" id="turnDo" hidden>Turn it for me</button><button id="turnNo">Play upright anyway</button></div>
+</section>
+
 <section id="options" class="veil" aria-label="Options" hidden>
  <header><h1>Options</h1><button id="optBack" class="main">Back</button></header>
  <div id="optGrid">
@@ -358,7 +405,7 @@ body:has(#options:not([hidden])) #mute{display:none}#optGrid{columns:330px 3;col
 'use strict';
 const $=s=>document.querySelector(s), cv=$('#c');
 let g=cv.getContext('2d'); // everything paints to g; card pictures borrow it for a moment
-let opt={fps:60,sharp:'auto',count:false,shake:true,flash:true,less:matchMedia('(prefers-reduced-motion:reduce)').matches,big:false,cuts:true,stick:1,side:'left',speed:1,keys:null};
+let opt={fps:60,sharp:'auto',count:false,shake:true,flash:true,less:matchMedia('(prefers-reduced-motion:reduce)').matches,big:false,cuts:true,stick:1,side:'left',speed:1,upright:false,keys:null};
 try{const o=JSON.parse(localStorage.getItem('low-grade-shrimp-options'));if(o)for(const k in opt)if(k==='keys'?o.keys&&Object.values(o.keys).every(Array.isArray):typeof o[k]===typeof opt[k])opt[k]=o[k]}catch{}
 if(![30,60].includes(opt.fps))opt.fps=60;opt.speed=Math.min(2.5,Math.max(.5,opt.speed||1));
 let calm=opt.less;
@@ -1070,7 +1117,7 @@ for(const b of document.querySelectorAll('#pad button')){
  window.stickRest=rest;
 }
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
-addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});
+addEventListener('touchstart',()=>{document.body.classList.add('touch');askTurn()},{once:true,passive:true});
 
 /* ---------- Gamepad ---------- */
 // A binding is b3 (button 3), a1- (axis 1, negative way) or h9:2 (hat on axis 9, direction 2 of 8 clockwise from up)
@@ -1196,7 +1243,13 @@ addEventListener('pointerdown',()=>padUsed(false));
 
 /* ---------- Talking ---------- */
 let lines=[],after=null,shopOpen=false,shopAt=0;
-function talk(list,done){lines=list.slice();after=done||null;mode='talk';Object.keys(held).forEach(release);$('#talk').hidden=false;$('#pad').style.visibility='hidden';showLine()}
+/* On a phone the thumb is still on Act when the window opens underneath it. So a screen press only counts
+   if it began on the window, and a moment after the window opened. Keys and gamepads are not held up. */
+const HOLD=450;let talkAt=0,downAt=0;
+function guardTalk(){talkAt=performance.now();downAt=0;const e=$('#talk');e.classList.add('fresh');clearTimeout(guardTalk.t);guardTalk.t=setTimeout(()=>e.classList.remove('fresh'),HOLD)}
+$('#talk').addEventListener('pointerdown',()=>{downAt=performance.now()},true);
+$('#talk').addEventListener('click',e=>{if(e.detail&&downAt-talkAt<HOLD){e.stopImmediatePropagation();e.preventDefault()}},true);
+function talk(list,done){guardTalk();lines=list.slice();after=done||null;mode='talk';Object.keys(held).forEach(release);$('#talk').hidden=false;$('#pad').style.visibility='hidden';showLine()}
 function showLine(){const[w,t]=lines[0];$('#talk h2').textContent=w;$('#talk p').textContent=tip(t);$('#shop').hidden=true;$('#talk small').textContent=padOn?padName('act','Act')+' to continue':document.body.classList.contains('touch')?'Tap to continue':keyName('act')+' to continue';babble(tip(t),w)}
 function nextLine(){lines.shift();if(lines.length)showLine();else{const f=after;closeTalk();f&&f()}}
 function closeTalk(){if(voice){try{voice.stop()}catch{}voice=null}$('#talk').hidden=true;shopOpen=false;mode='play';$('#pad').style.visibility='';for(const k in edge)delete edge[k];hud();if(gift){const id=gift;gift=null;give(id)}}
@@ -1210,6 +1263,7 @@ const WARES=[
 ];
 let patter='';
 function shop(){
+ if(!shopOpen)guardTalk();
  shopOpen=true;mode='talk';$('#talk').hidden=false;$('#pad').style.visibility='hidden';$('#talk h2').textContent='Gary, bladder snail';
  $('#talk p').textContent=`You have ${S.crumbs} crumbs. ${patter}`;
  $('#talk small').textContent=padOn?`Up and down to choose, ${padName('jump','Jump')} to buy, ${padName('act','Act')} to leave`:document.body.classList.contains('touch')?'':`1 to ${WARES.length} to buy, ${keyName('act')} to leave`;
@@ -1515,7 +1569,7 @@ function hud(){
  $('#xp b').style.width=(S.stage>=4?100:100*S.xp/NEED[S.stage])+'%';
  $('#money').textContent=`${S.crumbs} crumbs${S.stage>=4?'':`, ${S.xp} of ${NEED[S.stage]} food`}`;
  $('#shellBtn').hidden=!S.shell;showKi();
- $('#goal').textContent=lab?'Quarantine tank. Nothing here is saved.':S.favour===1&&S.derek?'Take Derek\u2019s shell to any Gary.':P.x>39500?wingGoal():P.x>26000?({caves:S.knotty?'Swim on, far right, into the roots.':'Old Knotty guards the far end of the caves.',jungle:S.mother?'Swim on, far right, into the green.':'Climb the roots. Mother Hydra waits at the far end.',bloom:S.blob?'The parlour approach is through the far right.':'You cannot see far. The Blob is somewhere on the right.'})[BIOME(P.x)]:P.x>21800?(S.cat?'The cat has lost interest. Enjoy it while it lasts.':P.x>24470?'Hit the paws. When it looks at you, be boring.':'Keep right. The remote turns on the light.'):P.x>16500?(S.vac?'The way under the sofa is open, far right.':P.x>19990?'Pinch a sock into its mouth.':'Cross the carpet. Stay wet: puddles, dew, tea.'):S.ken&&!S.cat?'Kenneth knows a shortcut to the Show Tank, in the parlour.':S.ken?(S.relic?'The tank is yours, and slightly cleaner. Explore at leisure.':'The tank is yours. There is still a pea unaccounted for.'):P.x>13600?(P.x<15000?'The water is draining. Go right, and stay wet.':'Get behind Kenneth, or let him talk.'):P.x>9000?(S.imp?'The filter has stopped. Follow the hose.':P.x<11840?'Ride the currents. Mind the blades.':'Pinch rubbish into the Impeller until it chokes.'):S.won&&S.xp<NEED[S.stage]?'Something hums behind the Baron\u2019s favourite glass, far right.':S.xp>=NEED[S.stage]?'Ready to molt, whenever you like.':S.stage>0&&lesson()?P.x<3330?'Takeshi has a new lesson. Follow the yellow arrow, or find him on the world map.':'Takeshi has a new lesson. Find him on the world map.':S.stage===0?!S.dash&&P.x<3330?'Graze and pinch until you are ready to molt. The yellow arrow shows the way to Takeshi, who teaches.':'Graze and pinch until you are ready to molt.':!S.dash?'Find old Takeshi up in the moss canopy.':P.x<3760?'Flick through the filter current, far right.':!S.relic&&P.x>4150&&P.x<4800?'That gap above looks about C-grade sized.':S.stage<3?'Call on Baron Flourish, far right. A molt or two would not hurt.':'Call on Baron Flourish, far right.';
+ {const e=$('#goal'),was=e.textContent;e.textContent=lab?'Quarantine tank. Nothing here is saved.':S.favour===1&&S.derek?'Take Derek\u2019s shell to any Gary.':P.x>39500?wingGoal():P.x>26000?({caves:S.knotty?'Swim on, far right, into the roots.':'Old Knotty guards the far end of the caves.',jungle:S.mother?'Swim on, far right, into the green.':'Climb the roots. Mother Hydra waits at the far end.',bloom:S.blob?'The parlour approach is through the far right.':'You cannot see far. The Blob is somewhere on the right.'})[BIOME(P.x)]:P.x>21800?(S.cat?'The cat has lost interest. Enjoy it while it lasts.':P.x>24470?'Hit the paws. When it looks at you, be boring.':'Keep right. The remote turns on the light.'):P.x>16500?(S.vac?'The way under the sofa is open, far right.':P.x>19990?'Pinch a sock into its mouth.':'Cross the carpet. Stay wet: puddles, dew, tea.'):S.ken&&!S.cat?'Kenneth knows a shortcut to the Show Tank, in the parlour.':S.ken?(S.relic?'The tank is yours, and slightly cleaner. Explore at leisure.':'The tank is yours. There is still a pea unaccounted for.'):P.x>13600?(P.x<15000?'The water is draining. Go right, and stay wet.':'Get behind Kenneth, or let him talk.'):P.x>9000?(S.imp?'The filter has stopped. Follow the hose.':P.x<11840?'Ride the currents. Mind the blades.':'Pinch rubbish into the Impeller until it chokes.'):S.won&&S.xp<NEED[S.stage]?'Something hums behind the Baron\u2019s favourite glass, far right.':S.xp>=NEED[S.stage]?'Ready to molt, whenever you like.':S.stage>0&&lesson()?P.x<3330?'Takeshi has a new lesson. Follow the yellow arrow, or find him on the world map.':'Takeshi has a new lesson. Find him on the world map.':S.stage===0?!S.dash&&P.x<3330?'Graze and pinch until you are ready to molt. The yellow arrow shows the way to Takeshi, who teaches.':'Graze and pinch until you are ready to molt.':!S.dash?'Find old Takeshi up in the moss canopy.':P.x<3760?'Flick through the filter current, far right.':!S.relic&&P.x>4150&&P.x<4800?'That gap above looks about C-grade sized.':S.stage<3?'Call on Baron Flourish, far right. A molt or two would not hurt.':'Call on Baron Flourish, far right.';if(e.textContent!==was)showGoal()}
 }
 function hurt(n,fx){
  if(P.inv>0||P.safe>0||P.dashT>0||P.molt>0||P.down>0||mode!=='play')return false;
@@ -2261,7 +2315,12 @@ const ro=new ResizeObserver(refit);ro.observe(document.body);
 const SHARP=[1,.8,.65,.5];
 let fps=60,fms=1000/60,sharp=0,pace=[],slow=0,paced=false,df=1; // df: how many sixtieths of a second this picture covers
 const glide=k=>1-(1-k)**df;
-function fit(){D=Math.min(2,devicePixelRatio||1)*SHARP[sharp];W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+/* Phones play best sideways. A page cannot turn every phone by itself, so it asks once, and offers to do it where the browser allows */
+let turning=false;
+function askTurn(){const c=document.body.classList,ph=c.contains('touch')&&Math.min(innerWidth,innerHeight)<520;c.toggle('phone',ph);
+ turning=ph&&innerHeight>innerWidth&&!opt.upright&&(mode==='play'||mode==='talk')&&!(coop&&coop.mode!=='local');if(turning)Object.keys(held).forEach(release);
+ $('#turn').hidden=!turning;$('#turnDo').hidden=!(document.fullscreenEnabled&&window.ScreenOrientation&&'lock'in ScreenOrientation.prototype)}
+function fit(){askTurn();D=Math.min(2,devicePixelRatio||1)*SHARP[sharp];W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
 function refit(){sharp=opt.sharp==='low'?2:0;pace=[];slow=0;paced=opt.sharp!=='auto';fit()}
 function keepPace(ms){
  if(paced||document.hidden||ms>250)return;pace.push(ms);if(pace.length<45)return;
@@ -3772,12 +3831,12 @@ function oneFrame(n){
  const ms=n-last||0,even=Math.abs(raw-1000/60)<.7&&Math.abs(ms-1000/60)<3;keepPace(ms);df=even?1:clamp(ms*.06,.1,4);
  acc+=(even?1/60+1e-6:Math.min(.1,ms/1000))*(lab&&rules.slow?.35:1); // a steady 60 gets exactly one step a frame
  if(lab&&(n/250|0)!==(last/250|0))readout();last=n;if(ms&&ms<250)fms+=(ms-fms)*.05;fps=1000/fms;if(opt.count&&n-fpsAt>400){fpsAt=n;$('#fps').textContent=Math.round(fps)+' FPS'}
- pollPad2(n);pollPad(n);if(coop&&coop.mode==='host')takeGuest();if(coop&&coop.mode==='guest'){guestStep(Math.min(.1,ms/1000||1/60));acc=0}else while(acc>=1/60){acc-=1/60;step(1/60)}drawAll();Farm.tick(Math.min(.25,ms/1000||0));if(mode==='farm')Farm.draw(Math.min(.1,ms/1000||0));if(coop&&coop.mode==='host')sendHost(n);
+ pollPad2(n);pollPad(n);if(coop&&coop.mode==='host')takeGuest();if(coop&&coop.mode==='guest'){guestStep(Math.min(.1,ms/1000||1/60));acc=0}else if(turning)acc=0;else while(acc>=1/60){acc-=1/60;step(1/60)}drawAll();Farm.tick(Math.min(.25,ms/1000||0));if(mode==='farm')Farm.draw(Math.min(.1,ms/1000||0));if(coop&&coop.mode==='host')sendHost(n);
 }
 function begin(s){aside=null;S=Object.assign(fresh(),s);if(admin.on&&!lab)unlock(S);play=S.play||0;feedAt=play+50;areaIx=-1;spawnPlayer();populate()}
 function wake(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();loadClips(ac)}band=band||Band(ac,ac.destination);mix();ac.resume()}catch{}}
 for(const e of['pointerdown','keydown'])addEventListener(e,wake,{once:true}); // browsers only allow sound after a gesture
-function enter(){wake();$('#title').hidden=true;for(const i of['#hud','#goal','#menuBtn'])$(i).hidden=false;$('#lab').hidden=!lab;$('#goal').hidden=lab;mode='play';document.activeElement?.blur();for(const k in edge)delete edge[k];hud();
+function enter(){wake();$('#title').hidden=true;for(const i of['#hud','#goal','#menuBtn'])$(i).hidden=false;$('#lab').hidden=!lab;$('#goal').hidden=lab;mode='play';askTurn();document.activeElement?.blur();for(const k in edge)delete edge[k];hud();
  if(!lab&&coop?.mode!=='guest')for(const[k,id]of[['won','baron'],['imp','imp'],['ken','ken'],['vac','vac'],['cat','cat'],['relic','pea'],['shell','shell']])if(S[k]&&!own[id])give(id)} // older saves get what they already earned
 function menu(){ // back to, or first showing of, the main menu
  if(!lab&&mode==='pause')save();if(coop?.R)coop.R.leave().catch(()=>{});coop=null;$('#wait').hidden=true;$('#hud2').hidden=true;lab=false;rules.slow=false;const s=load();loadCards();begin(s);mode='title';
@@ -3785,7 +3844,10 @@ function menu(){ // back to, or first showing of, the main menu
  const has=admin.on||s&&(s.stage||s.xp||s.crumbs||s.deaths);$('#go').textContent=has?admin.on?`Play as admin, grade ${GRADES[S.stage]}`:`Continue as grade ${GRADES[S.stage]}`:'New game';$('#again').hidden=!has;calmAgain();cam.x=P.x;cam.y=P.y-60;
 }
 const moveList=()=>LESSONS.filter(l=>knows(l.k)).map(l=>`<dt>${l.name}</dt><dd>${tip(l.how)}</dd>`).join('');
-function pause(on){mode=on?'pause':'play';albumLabel();$('#mapBtn').hidden=lab||coop?.mode==='guest';$('#moves').innerHTML=moveList();$('#pause').hidden=!on;Object.keys(held).forEach(release);for(const k in edge)delete edge[k];on?$('#resume').focus():document.activeElement?.blur()}
+const showGoal=()=>{for(const a of $('#goal').getAnimations())a.currentTime=0}; // on a phone the goal fades after a while, and returns when it changes or after a pause
+function pause(on){mode=on?'pause':'play';if(!on)showGoal();albumLabel();$('#mapBtn').hidden=lab||coop?.mode==='guest';$('#moves').innerHTML=moveList();$('#pause').hidden=!on;Object.keys(held).forEach(release);for(const k in edge)delete edge[k];on?$('#resume').focus():document.activeElement?.blur()}
+$('#turnNo').onclick=()=>{opt.upright=true;keepOpt();askTurn()};
+$('#turnDo').onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{$('#turn p').textContent='This phone would rather you did it by hand. Check that rotation is not locked.';$('#turnDo').hidden=true}};
 $('#menuBtn').onclick=()=>{if(mode==='play')pause(true)};$('#resume').onclick=()=>pause(false);$('#quit').onclick=menu;
 $('#go').onclick=()=>$('#again').hidden?enter():openMap();
 let sure=0;const calmAgain=()=>{clearTimeout(sure);$('#again').textContent='New game'};

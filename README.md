@@ -29,7 +29,7 @@ Gamepads work too: plug one in and press any button on it. If a button does the 
 
 A PS5 DualSense is recognised by name. On-screen tips show its own buttons (Cross, Square, R1), the touchpad opens the world map, and it rumbles in browsers that support that, such as Chrome and Edge. Rumble can be turned off in **Options**.
 
-Touch screens get a floating joystick and on-screen buttons. Progress is saved in the browser every few seconds and when you leave.
+Touch screens get a floating joystick and on-screen buttons. Phones get a smaller display and play best sideways. Progress is saved in the browser every few seconds and when you leave.
 
 ## Options
 
