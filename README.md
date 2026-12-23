@@ -1,4 +1,4 @@
-# Grade Expectations
+# Prawn to Be Wild
 
 A darkly comic exploration platformer with RPG levelling, set in a neglected aquarium. You start as a see-through C-grade crystal shrimp. Eat, pinch, molt and rise until somebody finally notices.
 
@@ -8,7 +8,7 @@ Contains dark humour and dead siblings.
 
 ## Play
 
-Use the link above, or open `index.html` in a browser. There is nothing to install or build. The title fonts come from Google Fonts; without a connection the game uses a system font.
+Use the link above, or open `index.html` in a browser. There is nothing to install or build, and it works offline.
 
 | Key | Action |
 |---|---|
@@ -23,13 +23,17 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | Esc or P | Pause |
 | M | Sound on, music off, sound off |
 
-Old Takeshi, up in the moss canopy, teaches new claw techniques each time you molt. Combos grow to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know.
+A yellow arrow in the first tank leads to old Takeshi, up in the moss canopy. He teaches new claw techniques each time you molt. Combos grow to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know.
 
-Gamepads work too: plug one in and press any button on it. If a button does the wrong thing, choose **Set up gamepad** in the main or pause menu and press the buttons you want. The layout is remembered for that gamepad.
+Gamepads work too: plug one in and press any button on it. If a button does the wrong thing, open **Options**, choose **Set up gamepad** and press the buttons you want. The layout is remembered for that gamepad.
 
-A PS5 DualSense is recognised by name. On-screen tips show its own buttons (Cross, Square, R1), the touchpad opens the world map, and it rumbles in browsers that support that, such as Chrome and Edge. Rumble can be turned off in the main or pause menu.
+A PS5 DualSense is recognised by name. On-screen tips show its own buttons (Cross, Square, R1), the touchpad opens the world map, and it rumbles in browsers that support that, such as Chrome and Edge. Rumble can be turned off in **Options**.
 
-Touch screens get a floating joystick and on-screen buttons. Progress is saved in the browser.
+Touch screens get a floating joystick and on-screen buttons. Progress is saved in the browser every few seconds and when you leave.
+
+## Options
+
+In the main and pause menus: 30 or 60 frames a second, sharpness, frame counter, full screen, screen shake, flashes, less movement, bigger text, volumes, special attack cutscenes, joystick size and side, and which keys do what.
 
 ## Two players
 
@@ -44,7 +48,7 @@ Pick where to go on the world map. It opens when you continue a saved game, afte
 
 ## The Stock List
 
-Enemies drop cards, elites drop shiny ones, bosses leave one each, and the rest are hidden, handed over in conversation or sold by Gary in plain sleeves. The album is in the main and pause menus and gives a hint for every missing card. Each complete set has a small permanent reward. The collection is stored apart from your progress, so starting over never loses it.
+Enemies drop cards, elites drop shiny ones, bosses leave one each, and the rest are hidden, handed over in conversation or sold by Gary in plain sleeves. The album is in the main and pause menus and gives a hint for every missing card. Each complete set has a small permanent reward. The collection is stored apart from your progress, so starting over never loses it. Found cards have a short manga backstory, with a speed slider at the top of the album. Shrimp you breed in the shop get cards of their own.
 
 ## The Shrimp Shop
 
@@ -76,3 +80,7 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | The Shrimp Shop | `Farm` |
 | Exploration music | `SONGS` |
 | Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` (`duelImp`, `duelKen`) and `score()` |
+
+## Credits
+
+Fonts: Grenze and Grenze Gotisch by Omnibus-Type, SIL Open Font License 1.1. Recorded sounds are CC0 samples, listed in `index.html`.
