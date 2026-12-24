@@ -33,7 +33,7 @@ Touch screens get a floating joystick and on-screen buttons. Phones get a smalle
 
 ## Options
 
-In the main and pause menus: 30 or 60 frames a second, sharpness, frame counter, full screen, screen shake, flashes, less movement, bigger text, volumes, special attack cutscenes, joystick size and side, and which keys do what.
+In the main and pause menus: 30 or 60 frames a second, sharpness, frame counter, full screen, screen shake, flashes, less movement, bigger text, volumes, special attack cutscenes, manga between levels, joystick size and side, and which keys do what.
 
 ## Two players
 
@@ -43,8 +43,11 @@ Choose **Two players** in the main menu for split screen on one device. Online p
 
 Pick where to go on the world map. It opens when you continue a saved game, after a boss, and from the pause menu. New stops appear as you find them.
 
+Each map ends in a gold portal, at the far right, that leads to the next one. Blue portals lead back. A short manga scene plays the first time you reach a new place. Watch them again under **Cutscenes** in the main and pause menus, or switch them off in **Options**.
+
 1. **The neglected tank**, up to Baron Flourish.
 2. **The Intake and The Bucket.** Beat the Baron, then look behind his favourite glass. Ride the currents, feed the Impeller until it chokes, and meet Kenneth.
+3. **The Carpet and Under the Sofa.** Out of the water, past a devout vacuum cleaner and a bored cat.
 
 ## The Stock List
 
@@ -52,7 +55,7 @@ Enemies drop cards, elites drop shiny ones, bosses leave one each, and the rest 
 
 ## The Shrimp Shop
 
-A breeding sim in the main and pause menus. Its clock only runs while the game is open. Keep the water clean, breed real Neocaridina and Caridina varieties with recessive colour genes, fill orders, pay the rent and enter Takeshi's weekly show. Some cards from the Stock List help in the shop, and show wins send shiny cards back.
+A breeding sim in the main and pause menus. Its clock only runs while the game is open. Keep the water clean, breed real Neocaridina and Caridina varieties with recessive colour genes, fill orders, pay the rent and enter Takeshi's weekly show. Drag plants, food and equipment from the shop into the tank and move them about. There are 14 plants and eight grades of food. Shrimp gather to eat while it sinks and stop when they are full, and leftovers foul the water. Some cards from the Stock List help in the shop, and show wins send shiny cards back.
 
 ## Test arena
 
@@ -74,7 +77,8 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Bosses | `stepBaron()`, `stepImp()`, `stepKen()` |
 | Cards, set rewards and hidden cards | `CARDS`, `SETS`, `PICTURE`, `STASH` |
 | Dialogue | `SNOB`, `PEOPLE`, `WARES`, `EPITAPH` |
-| Side areas behind the currents | `WINGS`, `LOOK` |
+| Maps between the main ones, and the order of the road | `WINGS`, `LOOK`, `ROAD`, `LAND` |
+| Manga between levels | `SCENES`, `showScene()` |
 | Card backstories | `STORY` |
 | Secret art cutscene and its sounds | `drawSigns()`, `POSE`, `kabuki()` |
 | The Shrimp Shop | `Farm` |
