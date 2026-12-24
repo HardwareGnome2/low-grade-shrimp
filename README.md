@@ -43,7 +43,7 @@ Choose **Two players** in the main menu for split screen on one device. Online p
 
 Pick where to go on the world map. It opens when you continue a saved game, after a boss, and from the pause menu. New stops appear as you find them.
 
-Each map ends in a gold portal, at the far right, that leads to the next one. Blue portals lead back. A short manga scene plays the first time you reach a new place. Watch them again under **Cutscenes** in the main and pause menus, or switch them off in **Options**.
+Each map has one gold portal, at its very end, that leads to the next one. Use the world map to go back. A short manga scene plays the first time you reach a new place. Watch them again under **Cutscenes** in the main and pause menus, or switch them off in **Options**.
 
 1. **The neglected tank**, up to Baron Flourish.
 2. **The Intake and The Bucket.** Beat the Baron, then look behind his favourite glass. Ride the currents, feed the Impeller until it chokes, and meet Kenneth.

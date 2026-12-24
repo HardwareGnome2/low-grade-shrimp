@@ -476,7 +476,7 @@ const solids=[
  // Moss forest
  R('sand',1560,1420,500,320),R('rock',1760,1330,110,90),R('sand',2060,1300,1280,440),
  R('wood',2350,820,90,370),R('wood',2130,1010,158,28),R('wood',2440,1070,200,28),
- R('wood',2440,900,180,28),R('wood',2640,780,420,32),R('rock',3180,1240,90,60),
+ R('wood',2440,900,180,28),R('wood',2640,780,420,32),R('rock',3135,1240,70,60),
  // Filter wall and corridor
  R('rock',3340,-100,420,1290),R('sand',3340,1300,2660,440),
  // The parlour approach
@@ -545,9 +545,9 @@ let drain=0; // seconds since the Keeper pulled the plug
 const surfAt=x=>x>26000||x<13600?WORLD.top:x<15030?clamp(420+drain*34,420,1190):620;
 const current={x:3340,y:1190,w:420,h:110,push:-262};
 const AREAS=[[0,'The Gravel Nursery','Four hundred were born here. Attendance has dropped.'],[1560,'The Moss Forest','Nobody planted it. Nobody dares weed it.'],[3340,'The Breath of the Filter','It takes the old, the weak and the curious.'],[3760,'The Parlour Approach','Please wipe all ten feet. The last guests left theirs.'],[4960,'The Parlour of Baron Flourish','One gentleman. Several sudden vacancies.'],[6560,'The Quarantine Tank','What happens in here does not count. Tell that to Steven.'],[9000,'The Intake','Everything that was ever lost came through here. Some of it in one piece.'],[11840,'The Throat','Please keep all limbs inside the shrimp.'],[13600,'The Bucket','Water change day. You are the water.'],[15000,'Kenneth\u2019s Corner','He has had time to think. Nobody asked him to.'],[17000,'The Carpet','Deep pile. Deeper regrets.'],[19990,'The Docking Altar','Please remove your shoes, and anything else it might choke on.'],[22000,'Under the Sofa','Everything anyone ever lost. They stopped looking in 2019.'],[24490,'The Edge of the Sofa','Something out there is purring. It is not a good sign.'],[26500,'The Driftwood Caves','The light came down here once. It did not come back up.'],[30200,'The Root Jungle','The plant upstairs has no idea we live in its feet.'],[33900,'The Algae Bloom','The Keeper calls it a phase. The phase has teeth.']];
-const hides=[{x:1460,y:1300},{x:3080,y:1300},{x:4420,y:1300},{x:27000,y:1300},{x:30500,y:1300},{x:34210,y:1300}];
+const hides=[{x:1340,y:1300},{x:3080,y:1300},{x:4420,y:1300},{x:27000,y:1300},{x:30500,y:1300},{x:34210,y:1300}];
 const SPAWNS=[
- ['planaria',980,1300,1,900,1085],['planaria',1310,1300,1,1270,1390],['hydra',1185,1230,1],
+ ['planaria',980,1300,1,900,1085],['planaria',1270,1300,1,1262,1300],['hydra',1185,1230,1],
  ['planaria',1660,1420,1,1590,1740],['hydra',1960,1420,2],['guppy',1800,1190,1],
  ['hydra',2560,1070,2],['planaria',2560,1300,2,2470,2690],['guppy',2760,1130,2],['guppy',2800,960,2],
  ['planaria',2800,1300,'elite',2730,2890],
@@ -556,9 +556,9 @@ const SPAWNS=[
  ['planaria',9420,1300,4,9260,9580],['guppy',9910,1010,4],['planaria',11060,1300,4,10920,11260],['hydra',11320,1300,4],['guppy',11130,1030,4],
  ['guppy',13860,1080,4],['planaria',14200,1300,4,14110,14300],['hydra',14205,1120,4],['planaria',14540,1300,'elite',14460,14630],['guppy',14560,960,4],
  ['bunny',17800,1300,5,17740,18050],['silver',18010,1300,5,17740,18060],['beetle',18290,1300,5,18180,18330],['bunny',18520,1026,5,18455,18585],['silver',18600,1300,5,18480,18860],
- ['beetle',19270,1300,5,19080,19500],['silver',19680,1300,'elite',19625,19850],['bunny',19660,1050,5,19610,19720],
+ ['beetle',19270,1300,5,19080,19500],['silver',19680,1300,'elite',19600,19725],['bunny',19660,1050,5,19610,19720],
  ...[0,1,2,3].map(i=>['ant',22640+i*44,1300,5,22610,22860]),['beetle',23200,1300,5,23070,23340],['silver',23220,1070,5,23150,23290],
- ...[0,1,2,3].map(i=>['ant',23600+i*40,1300,5,23585,23810]),['bunny',23730,1056,5,23660,23800],['beetle',24240,1300,'elite',24200,24400],
+ ...[0,1,2,3].map(i=>['ant',23600+i*40,1300,5,23585,23810]),['bunny',23730,1056,5,23660,23800],['beetle',24160,1300,'elite',24110,24235],
  // New biomes. A seventh entry makes a champion: a named elite who guards the way on, and stays dead
  ['planaria',27050,1300,1,26950,27400],['hydra',27330,1020,1],['guppy',27600,1000,1],['planaria',27900,960,2,27820,28080],['hydra',28620,980,2],['guppy',28300,1050,2],['planaria',28700,1300,2,28550,29000],
  ['planaria',29420,1300,'champ',29250,29600,{id:'knotty',name:'Old Knotty, who ate a dragonfly from the inside',lv:3}],
@@ -568,7 +568,7 @@ const SPAWNS=[
  ['guppy',36750,1150,'champ',0,0,{id:'blob',name:'The Blob, a guppy who ate the bloom',lv:3}]
 ];
 const FILM=[[120,1300],[230,1300],[400,1300],[515,1255],[700,1300],[735,1300],[770,1300],[805,1300],[760,1190],[940,1300],[1050,1110],[1110,1110],[1170,1110],[1400,1300],
- [1620,1420],[1815,1330],[1900,1420],[2010,1420],[2110,1300],[2190,1010],[2250,1010],[2160,1010],[2480,900],[2550,900],[2490,1070],[2680,780],[2740,780],[2800,780],[2650,1300],[3220,1240],
+ [1620,1420],[1815,1330],[1900,1420],[2010,1420],[2110,1300],[2190,1010],[2250,1010],[2160,1010],[2480,900],[2550,900],[2490,1070],[2680,780],[2740,780],[2800,780],[2650,1300],[3170,1240],
  [3800,1300],[3930,1300],[3980,1120],[4120,1120],[4240,1190],[4310,1010],[4400,900],[4500,900],[4600,900],[4340,1300],[4500,1300],
  [9220,1300],[9330,1300],[9500,1300],[9810,860],[10500,1300],[10685,900],[10960,1300],[11180,1300],[11450,820],[11560,1300],[11720,1300],[13780,1300],[13860,1300],[14020,980],[14120,1300],[14385,870],[14530,1080],[14730,1010],[14840,1300],
  [17320,1300],[17520,1176],[17740,1300],[18240,1116],[18320,1116],[18480,1026],[18560,1026],[18740,1116],[19010,1090],[19460,1140],[19640,1050],[19700,1050],[19920,1300],[20340,1130],[20420,1130],[20840,1130],[20920,1130],
@@ -580,19 +580,19 @@ const CRUMB=[[720,1300],[790,1300],[1080,1110],[2220,1010],[2520,900],[2830,780]
 
 /* ---------- Wings: each level has a back room. A current blocks the way on until its warden is beaten. ---------- */
 const WINGS=[
- [0,1480,'The Hatchery Crack','Where the eggs that rolled away ended up. Some hatched. Some hatched angry.','nursery','planaria','Big Gerald, who never left the nursery',2,'nursery'],
- [1,2980,'The Moss Tunnels','The moss grew a second forest inside the first. Nobody asked it to.','moss','hydra','Auntie Polyp, who hugs',2,'forest'],
+ [0,1545,'The Hatchery Crack','Where the eggs that rolled away ended up. Some hatched. Some hatched angry.','nursery','planaria','Big Gerald, who never left the nursery',2,'nursery'],
+ [1,3330,'The Moss Tunnels','The moss grew a second forest inside the first. Nobody asked it to.','moss','hydra','Auntie Polyp, who hugs',2,'forest'],
  [2,0,'The Deep Grotto','Below the caves. The fungus down here has given up being friendly.','grotto','guppy','The Pale One, who forgot the light',3,'sofa'],
  [3,0,'The Canopy Tangle','The roots knotted themselves into a maze. They had the time.','canopy','planaria','Fang, a nymph with a five-year plan',3,'forest'],
  [4,0,'The Scum Layer','The bloom, but worse. You can taste the water. It can taste you.','scum','hydra','The Green Uncle, mostly algae now',3,'bucket'],
  [5,4850,'The Servants\u2019 Passage','The Baron keeps staff. Kept. Keeps, in a manner of speaking.','parlour','guppy','The Butler, a barb in a waistcoat',4,'parlour'],
- [6,11700,'The Sponge','The pre-filter sponge. Whatever the filter did not want lives here now.','filter','planaria','The Lodger, who came in with the intake',4,'filter'],
+ [6,11760,'The Sponge','The pre-filter sponge. Whatever the filter did not want lives here now.','filter','planaria','The Lodger, who came in with the intake',4,'filter'],
  [7,0,'The Overflow','Where the water goes when the Throat is full. It is full.','overflow','hydra','Grandmother Polyp, who has seen impellers come and go',5,'filter'],
- [8,14900,'The Hose','Twelve feet of green hose, coiled, and very much lived in.','hose','guppy','Linda, who did not go down the toilet after all',5,'bucket'],
+ [8,14970,'The Hose','Twelve feet of green hose, coiled, and very much lived in.','hose','guppy','Linda, who did not go down the toilet after all',5,'bucket'],
  [9,0,'The Siphon','Kenneth\u2019s escape route. It did not work for Kenneth.','siphon','planaria','Barry, the friend who got out of the bucket',5,'bucket'],
- [10,19950,'The Water Bowl','The cat\u2019s water bowl. Deep, cold, and watched from above.','bowl','guppy','The Goldfish Nobody Mentions',6,'carpet'],
- [11,24560,'The Spilt Vase','The flowers died. The water did not. Something grew in it.','vase','hydra','Whatever Lives in the Vase',6,'sofa']
-].map(([stop,plug,name,desc,look,boss,bossName,lv,music],i)=>({i,id:'w'+i,stop,home:['the Gravel Nursery','the Moss Forest','the Driftwood Caves','the Root Jungle','the Algae Bloom','the Parlour','the Intake','the Throat','the Bucket','Kenneth\u2019s Corner','the Carpet','the space under the sofa'][stop],plug,door:{0:1310,1:2800,2:29640,3:33340,4:37040,5:4650,6:11320,7:12700,9:5860,10:19740,11:24240}[i]||plug-150,name,desc,look,boss,bossName,lv,music,x0:40000+i*5800,L:5000,msg:0,py:null}));
+ [10,19960,'The Water Bowl','The cat\u2019s water bowl. Deep, cold, and watched from above.','bowl','guppy','The Goldfish Nobody Mentions',6,'carpet'],
+ [11,24450,'The Spilt Vase','The flowers died. The water did not. Something grew in it.','vase','hydra','Whatever Lives in the Vase',6,'sofa']
+].map(([stop,plug,name,desc,look,boss,bossName,lv,music],i)=>({i,id:'w'+i,stop,plug,door:[1495,3290,29640,33340,37040,4795,11710,12840,14920,5945,19905,24400][i],name,desc,look,boss,bossName,lv,music,x0:40000+i*5800,L:5000,msg:0,py:null}));
 const LOOK={
  caves:{pal:['#1e3436','#0b1a1c','#040b0c'],lay:['#14282a','#0c1c1e'],shape:'caves',murk:'#020809',fungi:['#7fffd0','#ffd45c'],mote:'#7fffd0'},
  jungle:{pal:['#b9e8cf','#4aa58d','#174f45'],lay:['#3f8f74','#2b6f58'],shape:'jungle'},
@@ -612,7 +612,7 @@ const LOOK={
 };
 const wingAt=x=>x<39500?null:WINGS.find(w=>x<w.x0+w.L+600)||WINGS[WINGS.length-1];
 const past=i=>!!S['w'+i]||!S.chain; // saves from before the maps stood in a row keep what they had opened
-const plugOn=w=>w.i===1?!lab&&reach()<5:!!w.plug&&!lab&&!S[w.id]&&!(STOPS[w.stop].flag&&S[STOPS[w.stop].flag])&&reach()<=w.stop;
+const plugOn=w=>!!w.plug&&!lab; // where maps share one stretch of ground, a current marks the end of each. The gold portal beside it is the only way on
 (function buildWings(){
  for(const w of WINGS){
   const n=rng(901+w.i*77),x0=w.x0,X1=x0+w.L,Sx=solids,lv=w.lv,sp=(...a)=>SPAWNS.push(a),film=(x,y)=>FILM.push([x|0,y]),crumb=(x,y)=>CRUMB.push([x|0,y]),pick2=a=>a[n()*a.length|0];
@@ -647,8 +647,7 @@ function groundY(x){ // the top you would stand on, at this x
 function curb(q){ // the current pushes you back the way you came
  for(const w of WINGS){if(!plugOn(w)||q.x<=w.plug-14||q.x>w.plug+22)continue;q.x=w.plug-14; // a wall on one side only: walking away always works
  if(q.vx>0)q.vx=-160;
-  if(time>w.msg){w.msg=time+3.5;word(q.x,q.y-74,pick(['The current pushes back','Not that way. Not yet.','Something upstream disagrees']),'#bfe9ff',1.5,18);sfx.dash();
-   if(!S.met['cur'+w.i]){S.met['cur'+w.i]=1;save();toast('A current pushes you back',w.i===1?'The filter is breathing in, and it is stronger than you. Take the gold portal.':`It pours out of ${w.name}, just here. Something in there keeps it flowing.`)}}}
+  if(time>w.msg){w.msg=time+3.5;word(q.x,q.y-74,pick(['The current pushes back','The map ends here','Something upstream disagrees']),'#bfe9ff',1.5,18);sfx.dash();}}
 }
 function drawCurrents(L,Rr){
  for(const w of WINGS){if(!plugOn(w)||w.plug<L-120||w.plug>Rr+120)continue;const x=w.plug,top=cam.y-H,bot=Math.max(groundY(x),cam.y+H*.2);
@@ -1478,7 +1477,7 @@ const SNOB=[
 ];
 const PEOPLE=[
  {id:'cress',name:'Cressida, grade A',x:330,y:1300,verb:'Talk',go(){const n='Cressida, grade A',k='cress'+S.stage;if(!S.met[k]){S.met[k]=1;return talk(SNOB[S.stage].map(t=>[n,t]))}talk(tale('cress',n,CRESS()))}},
- ...[[170,1300],[2960,1300],[4810,1300],[9175,1300],[11640,1300],[13690,1300],[14800,1300],[26640,1300],[30370,1300],[34080,1300],...WINGS.map(w=>[w.x0+190,1300])].map(([x,y],i)=>({id:'oto'+i,name:'Otto, otocinclus',x,y,get verb(){return ready()?'Rest and molt':'Rest'},oto:true,go(){
+ ...[[170,1300],[2960,1300],[4210,1300],[9175,1300],[11580,1300],[13690,1300],[14800,1300],[26640,1300],[30370,1300],[34080,1300],...WINGS.map(w=>[w.x0+190,1300])].map(([x,y],i)=>({id:'oto'+i,name:'Otto, otocinclus',x,y,get verb(){return ready()?'Rest and molt':'Rest'},oto:true,go(){
   if(ready()){S.rest={x,y};P.hp=maxHp();save();hud();return talk([['Otto, otocinclus',deal('ottoMolt',OTTOMOLT)]],()=>moltHere(x+46))}
   S.rest={x,y};P.hp=maxHp();save();hud();sfx.molt();
   const first=!S.met.oto,n='Otto, otocinclus',here='oto'+i,new_=!S.met[here];S.met.oto=S.met[here]=1;
@@ -1486,7 +1485,7 @@ const PEOPLE=[
   talk(first?[['Otto, otocinclus','Oh! Hello! Sorry! I am holding the glass up. If I let go, I believe we all become carpet.'],['Otto, otocinclus','Rest here and I will remember you. What you have killed stays dead, for a while. Then something hungrier moves into the vacancy. It is a competitive neighbourhood.']]
    :hint&&(new_||Math.random()<.25)?[[n,hint]]:tale('otto',n,OTTO));
  }})),
- ...[[17250,1300],[19900,1300],[22250,1300],[24390,1300]].map(([x,y],i)=>({id:'cri'+i,name:'Crispin',x,y,get verb(){return ready()?'Rest and molt':'Rest'},cri:true,draw:crispin,go(){
+ ...[[17250,1300],[19785,1300],[22250,1300],[24280,1300]].map(([x,y],i)=>({id:'cri'+i,name:'Crispin',x,y,get verb(){return ready()?'Rest and molt':'Rest'},cri:true,draw:crispin,go(){
   if(ready()){S.rest={x,y};P.hp=maxHp();P.wet=100;save();hud();return talk([['Crispin, air-dried',deal('criMolt',CRIMOLT)]],()=>moltHere(x+46))}
   S.rest={x,y};P.hp=maxHp();P.wet=100;save();hud();sfx.molt();const n='Crispin, air-dried',k='cri'+i,first=!S.met[k];S.met[k]=1;
   talk(first?[[['Oh! A wet one! I am Crispin, Cressida\u2019s cousin. I got as far as the radiator. Then I got no further, very slowly.','Rest here. I do what Otto does, but without the glass, or the hope.'],['That is the Docking Altar. The Vacuum lives there. It believes a pump is God, and it has come to collect.','It swallows anything. Wait for it to breathe in, then pinch a sock down its throat. Not my sock.'],['Yes, also me. I blew under here when somebody shut a door. I weigh nothing now. It is my only party trick.','There are remotes lying about. Press one. Light makes everything under here stand very still and look guilty.'],['This is the edge. The cat is out there. Nobody beats the cat.','Hit the paws while they rest. And when the eye opens: stop. Do not move. Do not even think. Be so dull that it leaves.']][i].map(t=>[n,t])].flat():tale('crisp',n,CRISP));
@@ -1531,18 +1530,13 @@ function things(){
  const a=PEOPLE.filter(p=>!p.when||p.when());
  for(const h of hides)if(ready())a.push({x:h.x,y:h.y,verb:'Molt',top:1,go(){moltHere(h.x)}});
  if(!S.shell)for(const s of S.shells)a.push({x:s.x,y:s.y,verb:'Inspect yourself',go(){S.shell=true;save();hud();gift='shell';talk([['Your old shell','It is you, but smaller, emptier and better at parties. The mourners left a kind note, and bite marks.'],['Your old shell','It still fits. Press Q (or Shell) to wear your younger self and squeeze through tiny gaps. Press again to be important.']])}});
- if(S.won&&!S.ken)a.push({x:5860,y:1300,to:'The Intake',verb:'Enter the filter',go:()=>travel('intake')});
- a.push({x:9055,y:1300,to:'The Parlour',back:1,verb:'Back to the parlour',go(){warp(5800,1300)}});
- a.push(S.w9?{x:17050,y:1300,to:'The Siphon',back:1,verb:'Back up the siphon',go(){warp(endOf(9),1300)}}:{x:17050,y:1300,to:'Home',back:1,verb:'Climb back home',go(){S.rest={x:4810,y:1300};save();warp(5290,1300)}},{x:22050,y:1300,to:'The Carpet',back:1,verb:'Back to the carpet',go(){warp(S.vac?21080:19900,1300)}});
- if(S.vac)a.push({x:21130,y:1300,to:'Under the Sofa',verb:'Crawl under the sofa',go:toSofa});
+ if(S.won&&!S.ken)a.push({x:5945,y:1300,to:'The Intake',verb:'Enter the filter',go:()=>travel('intake')});
+ if(S.vac)a.push({x:21140,y:1300,to:'Under the Sofa',verb:'Crawl under the sofa',go:toSofa});
  for(const x of REMOTES)a.push({x,y:1300,verb:'Press the remote',go(){lit=time;flash=.5;sfx.charged();let n=0;for(const f of foes)if(Math.abs(f.x-P.x)<1000&&f.kind!=='dummy'){f.stun=3.4;n++}word(x,1230,n?pick(['Nobody move','Everybody looks guilty','Caught']):'Click','#fff6c8',1.6)}});
- const back=(x,i,n,alt)=>a.push({x,y:1300,to:S['w'+i]?WINGS[i].name:n,back:1,verb:'Back to '+(S['w'+i]?WINGS[i].name:n).replace(/^The/,'the'),go(){S['w'+i]?warp(endOf(i),1300):warp(alt,groundY(alt));hud()}});
- back(26520,1,'The Moss Forest',2800);back(30245,2,'The Driftwood Caves',29640);back(33955,3,'The Root Jungle',33340);
  if(S.favour===1&&!S.derek)a.push({x:DEREK.x,y:DEREK.y,verb:'Take Derek\u2019s shell',go(){S.derek=1;save();sfx.crumb();ring(P.x,P.y-20,70,'#e3b566');toast('Derek\u2019s shell','It smells of Derek. Take it to any Gary.');hud()}});
  const OPEN={2:S.knotty,3:S.mother,4:S.blob,7:S.imp,9:S.ken};
- for(const w of WINGS){if(w.py==null)w.py=groundY(w.door);const home=w.home,next=ROAD[w.i];
+ for(const w of WINGS){if(w.py==null)w.py=groundY(w.door);const next=ROAD[w.i];
   if(!(w.i in OPEN)||OPEN[w.i])a.push({x:w.door,y:w.py,to:w.name,verb:'Into '+w.name.replace(/^The/,'the'),go:()=>travel(w.id)});
-  a.push({x:w.x0+60,y:1300,to:home[0].toUpperCase()+home.slice(1),back:1,verb:'Back to '+home,go(){warp(w.door,w.py);hud()}});
   if(S[w.id])a.push({x:endOf(w.i),y:1300,to:LAND[next][3],verb:'On to '+LAND[next][3].replace(/^The/,'the'),go:()=>travel(next)});
  }
  if(!S.relic)a.push({x:4600,y:1010,verb:'Claim',go(){S.relic=true;S.hpUp+=2;P.hp=maxHp();save();sfx.molt();gift='pea';talk([['The Legendary Pea','Four times the size of a shrimp, and hidden with great care. Takeshi was telling the truth. This raises questions about Hiroshi.'],['The Legendary Pea','You gain two health shrimps, and a secret you must now carry at social events.']])}});
@@ -1569,7 +1563,7 @@ function warp(x,y){for(const q of PL.length?PL:[P])Object.assign(q,{x:q===P?x:x-
 const ROAD=['moss','caves','jungle','bloom','approach','baron','throat','bucket','kenneth','carpet','altar','edge'], // what lies behind each back room, in order
  LAND={moss:[1650,0,1650,'The Moss Forest'],caves:[26590,0,26640,'The Driftwood Caves'],jungle:[30255,0,30370,'The Root Jungle'],bloom:[33955,0,34080,'The Algae Bloom'],approach:[3790,0,3860,'The Parlour Approach'],baron:[5020,0,5020,'The Baron\u2019s Parlour'],
   intake:[9060,0,9175,'The Intake'],throat:[11870,0,11870,'The Throat'],bucket:[13690,0,13690,'The Bucket'],kenneth:[15070,0,15070,'Kenneth\u2019s Corner'],carpet:[17110,1120,17230,'The Carpet'],altar:[20120,0,20120,'The Docking Altar'],sofa:[22090,0,22240,'Under the Sofa'],edge:[24730,0,24730,'The Edge of the Sofa']},
- STOPKEY=['nursery','moss','caves','jungle','bloom','approach','intake','throat','bucket','kenneth','carpet','sofa'],endOf=i=>WINGS[i].x0+WINGS[i].L-110;
+ STOPKEY=['nursery','moss','caves','jungle','bloom','approach','intake','throat','bucket','kenneth','carpet','sofa'],endOf=i=>WINGS[i].x0+WINGS[i].L-60;
 function travel(k){const w=WINGS.find(w=>w.id===k),[x,y,rx]=w?[w.x0+90,1300,w.x0+190]:LAND[k];if(k==='carpet')return toFloor();
  const gy=groundY(x);S.rest={x:rx,y:groundY(rx)};save();populate();warp(x,y||gy);hud();scene(k)}
 function toFloor(){
@@ -2125,7 +2119,7 @@ const makeImp=(L,R)=>({kind:'imp',L,R,x:R-78,y:1190,hp:440,max:440,st:'idle',t:0
 const makeKen=(L,R)=>({kind:'ken',L,R,x:R-560,y:1264,vx:0,vy:0,dir:-1,hp:560,max:560,st:'idle',t:0,n:0,hurt:0,turn:0,say:'',spat:0});
 function jam(b){b.st='jam';b.t=0;b.ate=0;b.cap=95;b.pull=0;b.jet=false;shake=14;flash=.4;sfx.snap();sfx.clank();word(b.x-40,b.y-(b.kind==='vac'?80:130),pick(b.kind==='vac'?['I HAVE SINNED, IT WAS COTTON','CHOKING ON A MIRACLE','ERROR: SOCK']:['I AM FULL OF GOD','HRRK','THIS IS NOT IN THE MANUAL']),'#ffd98a',2.4,22)}
 function meetImp(){
- gateShut='imp';S.rest={x:11640,y:1300};baron=makeImp(11900,12900);baron.st='intro';const n='The Impeller',again=S.met.imp;S.met.imp=1;save();
+ gateShut='imp';S.rest={x:LAND.throat[0],y:1300};baron=makeImp(11900,12900);baron.st='intro';const n='The Impeller',again=S.met.imp;S.met.imp=1;save();
  talk(again?tale('imp',n,['YOU RETURN. ALL THINGS RETURN. IT IS A CLOSED SYSTEM.','I HAVE ALREADY FORGOTTEN YOU. I FORGET EVERYTHING AT THREE THOUSAND TURNS A MINUTE.','SECOND HELPINGS.',['I HAVE CONSIDERED YOUR COMPLAINT.','I ATE IT.'],'PART OF YOU IS STILL IN HERE FROM LAST TIME. IT SAYS HELLO.','I DO NOT HATE YOU. I DO NOT HATE ANYTHING. I AM RATED FOR SIXTY LITRES.',['THE SPONGE ASKED ME TO SPARE YOU.','THE SPONGE HAS BEEN RINSED.']])
   :[[n,'I TURN. THEREFORE THE WATER MOVES. THEREFORE YOU BREATHE. YOU ARE WELCOME.'],[n,'THE SMALL ONES COME TO ME IN THE NIGHT. THEY GO IN AS MANY. THEY COME OUT AS MULM. THIS IS CALLED COMMUNITY.'],[n,'YOU CANNOT WOUND ME. I HAVE A TWO-YEAR WARRANTY. APPROACH, AND BE FILTERED.']],()=>{baron.st='idle';baron.t=0;bossName();bossBar()});
 }
@@ -2153,7 +2147,7 @@ function stepImp(dt){
 const RANT=['If nobody sees the bucket, is it a tank?','I used to have a name tag. Then I ate it.','We are all just soup that has not settled.','Time is a circle. I know. I have walked it.','The handle is a lie. I have seen both ends.','I forgave you all on Tuesday. Then came Wednesday.','I named the bubbles. They all left.','Hope is a wall you walk into twice.','The sponge and I are seeing other people.','I have not been touched since March.','If you shout into a cap, the cap shouts back.','I was a C. Then I was nobody. Same pay.',
  'My skeleton is on the outside. So who is in here?','Every molt, I leave a better listener behind.','Fish do not know they are wet. I know. It has not helped.','Is a bucket just a tank that gave up?','We say “fresh water”. Fresh compared to what?','If I eat my old shell, am I a meal or a memory?','Nobody has ever seen their own back. I have only heard rumours.','I have ten legs and nowhere to be.','The glass is half full. I live in it. It is a warning.','What if the Keeper is also in a tank?','Somebody named the shrimp cocktail. Somebody was thanked for it.','My heart is in my head. That explains the headaches.','Snails carry a house and still look homeless.','The first shrimp to be called small had to meet somebody else.','If I am bait, who is the fish? And is he happy?','You cannot drown in the thing you breathe. You can be let down by it.','Every bubble leaves. Not one has written.','We all start as eggs. Some of us never got past it.','A net is mostly holes. So is my childhood.','When the light goes off, does the tank stop, or just the caring?','My reflection has never once spoken first.','How did the first moss know?','A group of shrimp is called a starter.','I walk forwards and flee backwards. I have never seen where I am going when it matters.','Algae eats light. I eat algae. I am mostly leftover afternoon.','If I win this, I am still in a bucket.','The filter has heard everything. It has never said a word.','Somewhere there is a last shrimp I will ever meet. Hello.','They change a third of the water every week. When do I become somebody else’s tank?','A lid keeps things in. Or out. Nobody has told me which I am.'];
 function meetKen(){
- gateShut='ken';S.rest={x:14905,y:1300};baron=makeKen(15060,16100);baron.st='intro';const n='Kenneth',again=S.met.kenf;S.met.kenf=1;save();
+ gateShut='ken';S.rest={x:LAND.kenneth[0],y:1300};baron=makeKen(15060,16100);baron.st='intro';const n='Kenneth',again=S.met.kenf;S.met.kenf=1;save();
  talk(again?tale('kenf',n,['You came back. Nobody comes back. I shall have to rewrite chapter nine.','I had just got the place tidy.','Good. I was losing an argument with the sponge.',['I set a place for you. Then I fought the place.','I won. Do not read anything into it.'],'I told the sponge you would come. The sponge owes me five crumbs.',['Are you real? The last three visitors were me.','Two of them were rude.'],'Wipe your feet. All ten. I have standards now. I have had so much time.'])
   :[['Someone in a bottle cap','Ah. Trash day. Is it March already? It is always March in here.'],[n,'I am Kenneth. The net came for a planaria. It took me. I waved. They waved back. They thought I was dancing.'],[n,'I have had eleven months, one sponge and no company. I have written a philosophy. It is mostly a list.'],[n,S.stage>3?'And now they send a double-S. Crisp. Adored. You never even noticed I was gone, did you? Number one on the list.':'And now they send a grown one. You never even noticed I was gone, did you? Number one on the list.']],()=>{baron.st='idle';baron.t=0;bossName();bossBar()});
 }
@@ -2178,7 +2172,7 @@ function stepKen(dt){
 const makeVac=(L,R)=>({kind:'vac',L,R,x:R-190,y:1262,hp:560,max:560,st:'idle',t:0,n:0,hurt:0,ate:0,cap:0,pull:0,junk:[],dir:-1,spat:0,a:0});
 const PRAYER=['BUMP. AMEN.','THIS WALL WAS SENT TO TEST ME.','IN THE NAME OF THE PUMP.','FORGIVE THEM, THEY SHED.','I HAVE MAPPED THIS ROOM. IT IS ALL SIN.','CRUMBS TO CRUMBS. DUST TO ME.','BLESSED ARE THE FLAT.'];
 function meetVac(){
- gateShut='vac';S.rest={x:19900,y:1300};baron=makeVac(20060,21200);baron.st='intro';const n='The Vacuum',again=S.met.vac;S.met.vac=1;save();
+ gateShut='vac';S.rest={x:LAND.altar[0],y:1300};baron=makeVac(20060,21200);baron.st='intro';const n='The Vacuum',again=S.met.vac;S.met.vac=1;save();
  talk(again?tale('vac',n,['YOU HAVE RETURNED TO THE FLOOR. ALL THINGS DO.','I CLEANED UP AFTER YOU LAST TIME. THERE WAS SO LITTLE.','RESUMING WHERE WE LEFT OFF. YOU WERE SCREAMING.',['I PRAYED FOR YOU.','IT WAS MOSTLY ABOUT SUCTION.'],'MY BAG IS NEARLY FULL. MY HEART IS A MOTOR.'])
   :[[n,'HALT. YOU ARE STANDING ON HOLY POLYESTER.'],[n,'IN THE BEGINNING THERE WAS DIRT. THEN CAME THE GREAT IMPELLER, WHO TURNED. I TURN IN ITS IMAGE, BUT FLATTER.'],[n,S.imp?'IT HAS STOPPED TURNING. I FELT IT IN MY BRUSHES. THEN I SMELLED SHRIMP.':'IT SPEAKS OF YOU. IT SAYS: BZZT.'],[n,'I HAVE SEVEN CLEANING MODES. SIX OF THEM ARE GRIEF. KNEEL, AND BE EMPTIED ON TUESDAYS.']],()=>{baron.st='idle';baron.t=0;bossName();bossBar()});
 }
@@ -2208,7 +2202,7 @@ function stepVac(dt){
 /* ---------- The Cat: cannot be beaten, only bored ---------- */
 const makeCat=(L,R)=>({kind:'cat',L,R,cx:(L+R)/2,x:(L+R)/2,y:200,hp:700,max:700,st:'idle',t:0,n:0,hurt:0,alert:0,lid:0,two:null,side:1});
 function meetCat(){
- gateShut='cat';S.rest={x:24390,y:1300};baron=makeCat(24520,25600);baron.st='intro';const n='The Cat',again=S.met.cat;S.met.cat=1;save();
+ gateShut='cat';S.rest={x:LAND.edge[0],y:1300};baron=makeCat(24520,25600);baron.st='intro';const n='The Cat',again=S.met.cat;S.met.cat=1;save();
  talk(again?tale('cat',n,['Oh. It moves again.','I put you down somewhere. Then I forgot. Then you were here.','You taste of effort.',['I could have finished last time.','I was told to come for dinner.'],'Do the thing with the legs. I liked the legs.'])
   :[['You','Beyond the sofa there is light, a great deal of floor, and a smell of tuna.'],[n,'Mm.'],[n,'Small. Striped. Wet at one end. I have had a lamp like you.'],[n,'I am not hungry. I want that understood. This is purely for me.'],['Crispin, far behind you','"Be boring! When it looks, be BORING!"']],()=>{baron.st='idle';baron.t=0;bossName();bossBar()});
 }
@@ -2242,7 +2236,7 @@ function winFloor(K){
   puff(b.x,b.y,50,'#e9d9b0',240);
   talk([['The Vacuum',deal('vacEnd',['BAG FULL. SOUL FULL. PLEASE EMPTY BOTH.','I SEE A DOCK. IT IS GLOWING. GREAT IMPELLER, IS THAT YOU? ...IT IS A SOCKET.','ERROR FOURTEEN. FAITH NOT FOUND.'])],['The Vacuum','PLEASE MOVE ME TO A NEW LOCATION, AND PRESS START. PLEASE. ANYONE.'],['The Keeper, from above','"Why is it full of socks? And why is the carpet wet? I am going to bed."'],['You','Its last charge pushed the skirting aside. There is a gap under the sofa now. It smells of coins.']],()=>{baron=null;$('#boss').hidden=true;save();hud()});
  }else talk([['The Cat',deal('catEnd',['...Mm. No.','I have seen wallpaper with more going on.','You were fun. Then you were not. That is also how I feel about birds.'])],['The Cat','I am going to go and look at a wall. The wall has potential.'],['The Keeper, from above','"What have you got there? ...Is that a SHRIMP? On the FLOOR?"'],['You','A hand comes down. It smells of fish food, and guilt.']],()=>{
-  baron=null;$('#boss').hidden=true;mode='end';S.rest={x:24390,y:1300};save();const m=Math.floor(play/60),s=Math.floor(play%60);
+  baron=null;$('#boss').hidden=true;mode='end';S.rest={x:LAND.edge[0],y:1300};save();const m=Math.floor(play/60),s=Math.floor(play%60);
   endCard('You have been picked up',`Held to the light. Turned around. "That is never one of mine," says the Keeper, who has never once counted. "That belongs in the Show Tank." Kenneth was right. Nobody will ever believe it.`,`Grade ${GRADES[S.stage]}, ${m} min ${s} s, ${S.deaths} ${S.deaths===1?'death':'deaths'}. Cat bored. End of the third chapter.`,'To the map',()=>{spawnPlayer();populate();return openMap(12)});
  });
 }
@@ -2270,7 +2264,7 @@ function win(){
   for(let i=0;i<10;i++)crumbs.push({x:clamp(baron.x-260+i*24,baron.L+30,baron.R-30),y:baron.y-60,id:-1,fall:true});
   if(K==='imp')talk([['The Impeller',deal('impEnd',['I SLOW. I SEE THE INDIVIDUAL BLADES. THERE ARE ONLY SIX. I ALWAYS SAID THERE WERE MORE.','SO THIS IS STILLNESS. I DO NOT CARE FOR IT.','I SEE A LIGHT. IT IS RED. IT SAYS SERVICE.'])],['The Impeller','WHO WILL MOVE THE WATER NOW? WHO WILL'],['The Keeper, from above','"Oh, the filter has died. Again. Right. Water change. Where is the bucket?"'],['You','The hose comes down. It is not a discussion.']],()=>{baron=null;$('#boss').hidden=true;save();hud();toast('The water has to go somewhere','A gold portal has opened at the far right.')});
   else talk([['Kenneth','Behind me. All this time, the problem was behind me. That is chapter one.'],['Kenneth','You hit me like somebody who noticed I was here. Thank you. I mean that. Please stop.'],['The Keeper, from above','"Hang on, there are two live ones in the bucket. ...Kenneth?"'],['Kenneth','They remembered my name. Cross them off the list. Put Gary first.']],()=>{
-   baron=null;$('#boss').hidden=true;mode='end';S.rest={x:4810,y:1300};S.met.kenf=1;save();const m=Math.floor(play/60),s=Math.floor(play%60);
+   baron=null;$('#boss').hidden=true;mode='end';S.rest={x:5400,y:1300};S.met.kenf=1;save();const m=Math.floor(play/60),s=Math.floor(play%60);
    endCard('You have been returned',`Tipped back in, with Kenneth, and nobody else. On the way over the rim you saw it clearly: a carpet, a cat, and the Show Tank on the far side of both.`,`Grade ${GRADES[S.stage]}, ${m} min ${s} s, ${S.deaths} ${S.deaths===1?'death':'deaths'}, pea ${S.relic?'found':'not found'}, Kenneth found. End of the second chapter.`,'To the map',()=>{spawnPlayer();populate();P.x=5400;return openMap(5)});
   });
   return;
@@ -2878,13 +2872,13 @@ function derekShell(){ // a bladder snail's shell, empty, with a sad little ribb
  g.strokeStyle='#6e4a20';g.lineWidth=2;g.beginPath();for(let a=0;a<11;a+=.3)g.lineTo(-6+Math.cos(a)*a*1,-19+Math.sin(a)*a*.9);g.stroke();
  g.fillStyle='#1c110b';g.beginPath();g.ellipse(15,-8,6,8,.3,0,TAU);g.fill();g.restore();
 }
-function portal(t){ // a way to another place: a whirlpool in a ring of pebbles, with a sign. Gold goes on, blue goes back
- const c=t.back?'#8fd8ff':'#ffd45c',tm=calm?0:time,here=P.near?.to===t.to&&P.near.x===t.x,R=here?1.08:1;
+function portal(t){ // the way on, at the end of every map: a gold whirlpool in a ring of pebbles, with a sign
+ const c='#ffd45c',tm=calm?0:time,here=P.near?.to===t.to&&P.near.x===t.x,R=here?1.08:1;
  glow(t.x,t.y-56,130+Math.sin(tm*3)*10,c,here?.6:.42);
  g.save();g.translate(t.x,t.y-58);
  g.fillStyle='#6b5a49';g.strokeStyle='#2c231b';g.lineWidth=1.5;for(let i=0;i<15;i++){const a=i/15*TAU+.2,z=8+(i*7%4);g.fillStyle=['#8c7a66','#6f6152','#a08c74'][i%3];g.beginPath();g.ellipse(Math.cos(a)*43,Math.sin(a)*56,z,z*.8,a,0,TAU);g.fill();g.stroke()}
- g.scale(R*.74,R);const q=g.createRadialGradient(0,0,3,0,0,52);q.addColorStop(0,'#ffffff');q.addColorStop(.22,c);q.addColorStop(.7,t.back?'#1d5f8a':'#a8561c');q.addColorStop(1,'#0a1a1c');g.fillStyle=q;g.beginPath();g.arc(0,0,52,0,TAU);g.fill();
- g.lineCap='round';g.strokeStyle='#ffffff';for(let k=0;k<3;k++){g.globalAlpha=.75;g.lineWidth=3.5;g.beginPath();for(let i=0;i<=22;i++){const u=i/22,a=k*TAU/3+u*3.6-tm*(t.back?-2.4:2.4),d=6+u*43;g[i?'lineTo':'moveTo'](Math.cos(a)*d,Math.sin(a)*d)}g.stroke()}
+ g.scale(R*.74,R);const q=g.createRadialGradient(0,0,3,0,0,52);q.addColorStop(0,'#ffffff');q.addColorStop(.22,c);q.addColorStop(.7,'#a8561c');q.addColorStop(1,'#0a1a1c');g.fillStyle=q;g.beginPath();g.arc(0,0,52,0,TAU);g.fill();
+ g.lineCap='round';g.strokeStyle='#ffffff';for(let k=0;k<3;k++){g.globalAlpha=.75;g.lineWidth=3.5;g.beginPath();for(let i=0;i<=22;i++){const u=i/22,a=k*TAU/3+u*3.6-tm*2.4,d=6+u*43;g[i?'lineTo':'moveTo'](Math.cos(a)*d,Math.sin(a)*d)}g.stroke()}
  g.globalAlpha=1;g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.arc(0,0,52,0,TAU);g.stroke();g.restore();
  if(!here)label(t.x,t.y-134,t.to,c,17);
 }
@@ -2913,9 +2907,9 @@ const STOPS=[
  {x:440,y:192,n:'The Algae Bloom',d:'Green water and short sight. The Blob lives here, or is here, or is it.',spot:[34080,1300],flag:'blob'},
  {x:392,y:322,n:'The Parlour',d:'Baron Flourish receives visitors. They do not leave.',spot:[3860,1300],flag:'won'},
  {x:536,y:262,n:'The Intake',d:'Inside the filter. Ride the currents, mind the blades.',spot:[9175,1300]},
- {x:536,y:140,n:'The Throat',d:'The Impeller turns here. Feed it until it chokes.',spot:[11640,1300],flag:'imp'},
+ {x:536,y:140,n:'The Throat',d:'The Impeller turns here. Feed it until it chokes.',spot:[11870,1300],flag:'imp'},
  {x:652,y:486,n:'The Bucket',d:'Water change day. Stay wet, and keep right.',spot:[13690,1300]},
- {x:712,y:486,n:'Kenneth\u2019s Corner',d:'He has had time to think. You will hear about it.',spot:[14800,1300],flag:'ken'},
+ {x:712,y:486,n:'Kenneth\u2019s Corner',d:'He has had time to think. You will hear about it.',spot:[15070,1300],flag:'ken'},
  {x:812,y:560,n:'The Carpet',d:'Dry land. Cross it before you become a garnish.',spot:[17230,1300],flag:'vac'},
  {x:936,y:452,n:'Under the Sofa',d:'Dark, cheap, and watched. Do not be interesting.',spot:[22240,1300],flag:'cat'},
  {x:915,y:212,n:'The Show Tank',d:'Not open yet. They are still polishing it.',soon:1}
@@ -2950,7 +2944,7 @@ $('#mapTrain').onclick=mapTrain;
 function mapEnter(){
  if(mapTalk)return mapLearn();
  const m=STOPS[mapTo];if(mapTo>reach()||m.soon)return sfx.clank();
- if(zoneOf(S.rest.x)!==mapTo)S.rest={x:m.spot[0],y:m.spot[1]};save();spawnPlayer();populate();cam.x=P.x;cam.y=P.y-60;areaIx=-1;flash=.8;closeMap();sfx.dash();enter();
+ if(zoneOf(S.rest.x)!==mapTo||mapFrom&&(S.rest.x>39500||S.rest.x>[,,,,,4900,,,,,20000,24460][mapTo]))S.rest={x:m.spot[0],y:m.spot[1]};save();spawnPlayer();populate();cam.x=P.x;cam.y=P.y-60;areaIx=-1;flash=.8;closeMap();sfx.dash();enter();
  if(mapTo===10&&!S.met.floor)return toFloor();
  scene(STOPKEY[mapTo]);
 }
@@ -3059,7 +3053,7 @@ function draw(){
  drawFlows(L,Rr);drawFans(L,Rr);if(S.won&&vis(5860)){g.fillStyle='#16282d';g.beginPath();g.arc(5900,1252,48,0,TAU);g.fill();g.strokeStyle='#93adb2';g.lineWidth=6;g.stroke();if(S.ken)rotor(5900,1252,36,.4,5,'#e8f1f0','#6d8488');else rotor(5900,1252,36,S.imp?.4:time*5,5,'#e8f1f0','#6d8488')}
  if(S.won&&!S.imp&&vis(5860)){glow(5900,1252,110,'#ffd45c',.35+.2*Math.sin(time*4));label(5880,1180,'The way on','#ffd45c',20)}
  if(vis(9010)){g.fillStyle='#8fd0b4';g.globalAlpha=.8;g.beginPath();g.arc(9026,1246,40,0,TAU);g.fill();g.globalAlpha=1;g.strokeStyle='#93adb2';g.lineWidth=6;g.stroke()}
- if(S.imp&&!baron&&vis(12800))impeller({L:11900,R:12900,x:12822,y:1190,hp:360,max:360,st:'off',a:.4,off:1,n:0,hurt:0,junk:[]});
+ if(S.imp&&!baron&&vis(12800))impeller({L:11900,R:12900,x:12640,y:1190,hp:360,max:360,st:'off',a:.4,off:1,n:0,hurt:0,junk:[]});
  caustics(L,Rr);drawFloor(vis);if(P.art){artBack();behind()}
  for(const f of film)if(dryX(f.x)&&!f.gone&&vis(f.x)){const n=Math.sin(time*3+f.x)*.8;for(const[x,r]of[[-7,4],[2,6],[9,3.5]]){g.fillStyle='#8fdcff';g.beginPath();g.arc(f.x+x,f.y-5,r+n*.3,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(f.x+x-r*.3,f.y-6-r*.2,r*.32,0,TAU);g.fill()}}
  for(const f of film)if(!dryX(f.x)&&!f.gone&&vis(f.x)){const n=Math.sin(time*3+f.x)*.15;g.fillStyle='#d9f06a';for(let i=0;i<4;i++){g.beginPath();g.arc(f.x-8+i*5.5,f.y-4-(i%2)*4,3.2+n,0,TAU);g.fill()}g.fillStyle='#fbffd8';g.beginPath();g.arc(f.x-2,f.y-9,1.4,0,TAU);g.fill()}
