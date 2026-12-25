@@ -23,7 +23,7 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | Esc or P | Pause |
 | M | Sound on, music off, sound off |
 
-A yellow arrow in the first tank leads to old Takeshi, up in the moss canopy. He teaches new claw techniques each time you molt. Combos grow to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know.
+Old Takeshi turns up along the way, a while after each molt, with one new claw technique at a time. Combos grow from three to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know.He brings Steven, a moss ball, to try it on. Gary sells better goods, at worse prices, the higher your grade.
 
 Gamepads work too: plug one in and press any button on it. If a button does the wrong thing, open **Options**, choose **Set up gamepad** and press the buttons you want. The layout is remembered for that gamepad.
 
@@ -38,6 +38,10 @@ In the main and pause menus: 30 or 60 frames a second, sharpness, frame counter,
 ## Two players
 
 Choose **Two players** in the main menu for split screen on one device. Online play with a code only works in the version hosted on claude.ai.
+
+## Bosses
+
+Every boss and level guardian has three stages. Hits only count while its guard is down: make worms charge into something solid, let fish dive and get stuck, and knock pebbles at hydras from a distance.
 
 ## Chapters
 
