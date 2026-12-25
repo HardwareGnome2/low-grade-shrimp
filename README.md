@@ -23,7 +23,7 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | Esc or P | Pause |
 | M | Sound on, music off, sound off |
 
-Old Takeshi turns up along the way, a while after each molt, with one new claw technique at a time. Combos grow from three to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know.He brings Steven, a moss ball, to try it on. Gary sells better goods, at worse prices, the higher your grade.
+Old Takeshi turns up along the way, a while after each molt, with one new claw technique at a time. Combos grow from three to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know. He brings Steven, a moss ball, to try it on. Gary sells better goods, at worse prices, the higher your grade.
 
 Gamepads work too: plug one in and press any button on it. If a button does the wrong thing, open **Options**, choose **Set up gamepad** and press the buttons you want. The layout is remembered for that gamepad.
 
