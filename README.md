@@ -16,8 +16,8 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | Space | Jump, then two swim kicks |
 | J or X | Pinch |
 | K or Shift | Tail-flick, once learned |
-| L | Secret art, once learned and the spirit gauge is full |
-| Hold L | Net Loss at SS grade: the Keeper's net, two-minute cooldown |
+| L | Secret art, once learned and the spirit gauge is full. L again skips the show |
+| Hold L | Super Shellfish at SS grade, two-minute cooldown |
 | E | Talk, rest, molt |
 | Q | Wear your old shell, once found |
 | Esc or P | Pause |
@@ -74,7 +74,7 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Sizes, food needed, movement, enemy health | `SIZE`, `NEED`, `MOVE`, `FOES` |
 | Enemy species and how long they stay dead | `SPECIES`, `BACK` |
 | Combat techniques | `LESSONS`, `attack()` |
-| Secret arts and claws | `ARTS`, `claw()` |
+| Secret arts and claws | `ARTS`, `ACTS` (the letter, the horse, the cousin, the headband), `RESTING` (unused ones), `claw()` |
 | Level layout | `solids`, `ROOMS`, `SPAWNS`, `FILM`, `CRUMB` |
 | World map | `STOPS`, `BENDS`, `drawMap()` |
 | Currents and blades | `flows`, `fans` |
