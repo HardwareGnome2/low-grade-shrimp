@@ -61,6 +61,23 @@ Enemies drop cards, elites drop shiny ones, bosses leave one each, and the rest 
 
 A breeding sim in the main and pause menus. Its clock only runs while the game is open. Keep the water clean, breed real Neocaridina and Caridina varieties with recessive colour genes, fill orders, pay the rent and enter Takeshi's weekly show. Drag plants, food and equipment from the shop into the tank and move them about. There are 14 plants and eight grades of food. Shrimp gather to eat while it sinks and stop when they are full, and leftovers foul the water. Some cards from the Stock List help in the shop, and show wins send shiny cards back.
 
+## Minigames
+
+Under **Minigames** in the main and pause menus. Each one has a shiny card for the Stock List that can only be won there, and the full set of eight comes with a small horse.
+
+| Game | What you do |
+|---|---|
+| Horse Racing | Bet crumbs on six horses. One of them is a worm |
+| Whack-a-Kenneth | Pinch Kenneth when he pops out of a pipe. Not Takeshi |
+| Strongly Worded | Pick the rudest polite reply before the time runs out |
+| Barry's Getaway | Jump the rocks, take the cash, stay out of the shadow |
+| Shrimp Idol | A rhythm game, sung by the best shrimp in your shop |
+| Moon Defence | Send the moon's rocks back until it apologises |
+| Keeper's Hand | Eat crumbs and act natural among forty shrimp. One or two players |
+| Steven Bowling | Five frames. Steven is the ball |
+
+Only Horse Racing uses crumbs. The tunes in Shrimp Idol are traditional or by Beethoven, and in the public domain.
+
 ## Test arena
 
 Choose **Test arena** in the main menu to try combat at any grade, against any enemy level or any of the three bosses. It has a practice dummy, a damage readout, hitboxes, slow motion and an immortal mode. Nothing in it touches your saved game.
@@ -86,6 +103,7 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Card backstories | `STORY` |
 | Secret art cutscene and its sounds | `drawSigns()`, `POSE`, `kabuki()` |
 | The Shrimp Shop | `Farm` |
+| Minigames | `Arcade` |
 | Exploration music | `SONGS` |
 | Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` (`duelImp`, `duelKen`) and `score()` |
 
