@@ -1146,8 +1146,7 @@ addEventListener('keydown',e=>{
   if(d){e.preventDefault();mapMove(d)}else if(e.code==='Escape')mapBack();else if((e.code==='Enter'||e.code==='Space'||e.code==='KeyE')&&!e.repeat&&document.activeElement.id!=='mapBack'){e.preventDefault();mapEnter()}return;
  }
  if(mode==='title'||mode==='pause'){
-  const d={ArrowDown:1,KeyS:1,ArrowUp:-1,KeyW:-1}[e.code];if(!d)return;e.preventDefault();
-  walkFocus(mode==='title'?'#mainMenu button':'#pause button',d);return;
+  const d={ArrowDown:'down',KeyS:'down',ArrowUp:'up',KeyW:'up',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'}[e.code];if(!d||e.target?.type==='range'&&(d==='left'||d==='right'))return;e.preventDefault();padNav(d);return;
  }
  if(mode==='end')return;
  if(mode==='talk'){
@@ -1220,22 +1219,35 @@ function padHelp(p){
  const nm=b=>isSony(p)?sonyName(p,b):b[0]!=='b'?'stick or pad':std&&+b.slice(1)<4?pos[+b.slice(1)]+' button':std&&{4:1,5:1,8:1,9:1}[b.slice(1)]?{4:'left shoulder',5:'right shoulder',8:'Select',9:'Start'}[b.slice(1)]:'button '+(+b.slice(1)+1);
  $('#padHelp').textContent=(isSense(p)?'DualSense. ':'')+[['jump','Jump'],['pinch','Pinch'],['dash','Flick'],['act','Act'],['art','Art'],['shell','Shell'],['pause','Menu'],['map','World map']].filter(([k])=>m[k]?.length&&(k!=='map'||isSony(p))).map(([k,n])=>`${n}: ${nm(m[k][0])}`).join('. ')+'.';
 }
-function padItems(){const r=mode==='album'?'#album':mode==='title'?'#title':mode==='pause'?'#pause':mode==='options'?'#options':mode==='end'?'#end':'#shop';return[...document.querySelectorAll(`${r} button,${r} input`)].filter(e=>!e.disabled&&e.offsetParent)}
+function padItems(){const r=mode==='album'?'#album':mode==='title'?'#title':mode==='pause'?'#pause':mode==='options'?'#options':mode==='end'?'#end':mode==='farm'?'#farm':'#shop';return[...document.querySelectorAll(`${r} button,${r} input`)].filter(e=>!e.disabled&&e.offsetParent)}
 function padFirst(){const a=padItems();(a.find(e=>e.matches('.main'))||a[0])?.focus()}
+// The button that really lies that way on screen. Up and down go round at the ends, left and right stay in the row
+function toward(L,el,k){
+ const box=e=>e.getBoundingClientRect(),a=box(el),down=k==='down'||k==='right',side=k==='left'||k==='right',[s,e,S,E]=side?['left','right','top','bottom']:['top','bottom','left','right'];
+ const pick=(from,lo,hi)=>{let best=null,q=1e9;for(const o of L){if(o===el)continue;const b=box(o),gap=down?b[s]-from:from-b[e];if(gap<-6)continue;const off=Math.max(0,b[S]-hi,lo-b[E]);if(side&&off>0)continue;const v=Math.max(0,gap)+off*2+Math.abs(b[S]-lo)*.02;if(v<q-.01){q=v;best=o}}return best};
+ return pick(down?a[e]:a[s],a[S],a[E])||(side?null:pick(down?-1e6:1e6,a[S],a[E]));
+}
+let padBox=null; // where the highlight was, for when a menu redraws itself and drops it
+function padKeep(){
+ const e=document.activeElement;if(e&&e!==document.body&&e.offsetParent){if(e.matches('button,input'))padBox=e.getBoundingClientRect();return}
+ if(!padOn||!['title','pause','options','farm','album'].includes(mode)&&!shopOpen)return;
+ const L=padItems();if(!L.length)return;if(!padBox||mode==='title'||mode==='pause')return padFirst();
+ const far=e=>{const b=e.getBoundingClientRect();return Math.hypot(b.left-padBox.left,b.top-padBox.top)};L.reduce((a,b)=>far(b)<far(a)?b:a).focus({preventScroll:true});
+}
 function padNav(k){
- const a=padItems(),at=a.indexOf(document.activeElement),el=a[at];
- if(k==='up'||k==='down'){if(a.length)at<0?padFirst():a[(at+(k==='down'?1:-1)+a.length)%a.length].focus()}
- else if(el?.type==='range'&&(k==='left'||k==='right')){el.value=+el.value+(k==='left'?-5:5);el.dispatchEvent(new Event('input',{bubbles:true}))}
+ const a=padItems(),el=document.activeElement;if(!a.length)return;if(!a.includes(el))return padFirst();
+ if(el.type==='range'&&(k==='left'||k==='right')){const n=(el.max||100)-(el.min||0)>20?5:+el.step||1;el.value=+el.value+(k==='left'?-n:n);el.dispatchEvent(new Event('input',{bubbles:true}));return}
+ toward(a,el,k)?.focus();
 }
 function padPress(k){
  if(k==='sound')return $('#mute').click();
  if(k==='map'){if(mode==='map')mapBack();else if(!lab&&(mode==='play'||mode==='pause')){if(mode==='play')pause(true);$('#mapBtn').click()}return}
  if(mode==='play'){if(k==='pause')pause(true);else if(k==='up')held.up=true;else press(k);return} // up never jumps here: there is a button for that
  if(mode==='story'){if(k==='right'||k==='jump'||k==='pinch')storyGo(1);else if(k==='left')storyGo(-1);else if(k==='act'||k==='pause')stopStory();return}
- if(mode==='farm'){if(WAYS.includes(k))Farm.focusMove(k);else if(k==='act'||k==='pause')Farm.close();else if(k==='jump'||k==='pinch')document.activeElement?.click();return}
+ if(mode==='farm'){if(WAYS.includes(k))padNav(k);else if(k==='act'||k==='pause')Farm.close();else if(k==='jump'||k==='pinch')document.activeElement?.click();return}
  if(mode==='album'){if(WAYS.includes(k))cardNav(k);else if(k==='act'||k==='pause')closeAlbum();else if(k==='jump'||k==='pinch')document.activeElement?.click();return}
  if(mode==='map'){if(WAYS.includes(k))mapMove(k);else if(k==='dash'){const L=$('#mapParts').children,i=[...L].findIndex(b=>b.dataset.id===mapPart);L[(i+1)%L.length]?.click()}else if(k==='act')mapBack();else if(k==='jump'||k==='pinch'||k==='pause')mapEnter();return}
- if(mode==='options'){if(keyAsk)return takeKey();if(k==='act'||k==='pause')return closeOptions();if((k==='left'||k==='right')&&document.activeElement?.type!=='range')k=k==='left'?'up':'down'}
+ if(mode==='options'){if(keyAsk)return takeKey();if(k==='act'||k==='pause')return closeOptions()}
  if(k==='pause'&&mode==='pause')return pause(false);
  if(mode==='talk'&&!shopOpen){if(['act','jump','pinch'].includes(k))nextLine();return}
  if(k==='act'){if(shopOpen)closeTalk();else if(mode==='pause')pause(false);return}
@@ -1246,7 +1258,7 @@ function pollPad(now){
  const all=padList().filter(q=>q.index!==p2Pad);
  // Follow whichever device had a button newly pressed: some mice and drivers pose as gamepads, and Steam or
  // DS4Windows can show one controller twice. So stay with a device that was used a moment ago, and never lose a press.
- const fresh=all.filter(q=>{const was=padSeen[q.index],is=q.buttons.some(b=>b.pressed);padSeen[q.index]=is;return is&&!was});
+ const fresh=all.filter(q=>{const was=padSeen[q.index],push=q.mapping==='standard'&&q.axes.slice(0,2).some(v=>Math.abs(v)>.6),is=q.buttons.some(b=>b.pressed)||was!==undefined&&push;padSeen[q.index]=is;return is&&!was}); // the stick counts too
  let p=all.find(q=>q.index===padIx)||null;padCur=p;
  if(!p&&padIx>=0){padIx=-1;for(const k in padWas)if(padWas[k])release(k);padWas={};padUsed(false);if(wiz)endSetup();if(mode==='play')pause(true);for(const b of document.querySelectorAll('.padSet'))b.hidden=true;showRum();$('#padHelp').textContent='Plug one in and press any button on it'}
  const hit=fresh.find(q=>q.index!==padIx);
@@ -1262,6 +1274,7 @@ function pollPad(now){
  }
  if(!p)return;
  if(wiz)return setupStep(p);
+ padKeep();
  const m=padMap(p);
  for(const k in m){
   const d=m[k].some(b=>padDown(p,b)),w=padWas[k];padWas[k]=d;if(d)padAt=now;
