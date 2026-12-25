@@ -2,7 +2,7 @@
 
 A darkly comic exploration platformer with RPG levelling, set in a neglected aquarium. You start as a see-through C-grade crystal shrimp. Eat, pinch, molt and rise until somebody finally notices.
 
-Contains dark humour and dead siblings.
+May contain traces of horse.
 
 **Live:** https://hardwaregnome2.github.io/low-grade-shrimp/
 
