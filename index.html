@@ -93,7 +93,8 @@ button.main:hover{background:#ee4640}
 
 .veil{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:14px;padding:24px max(6vw,20px);overflow:auto;touch-action:auto}
 #title{background:linear-gradient(90deg,#0c3230f2 0%,#0c3230cc 34%,#0c323000 68%)}
-#title h1{font-size:clamp(46px,8vw,92px);max-width:6em}
+#title h1{font-size:clamp(38px,min(6.4vw,12vh),84px);max-width:none}
+:is(#title,#pause) .menu{grid-template-columns:1fr 1fr;gap:7px;width:min(430px,100%)}:is(#title,#pause) .menu button{font-size:17px;min-height:38px;padding:5px 14px}:is(#title,#pause) .menu .main{grid-column:1/-1;font-size:19px;min-height:44px}#pause{gap:10px}#pause .vol{gap:4px 14px}
 #title p{margin:0;max-width:27em;font-size:20px}
 #title dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin:4px 0;font-size:17px;max-width:27em}
 dt{font-weight:600;color:var(--leaf)}dd{margin:0}
@@ -296,7 +297,7 @@ body:has(#talk:not([hidden])>#shop:not([hidden])) #got{top:12px;bottom:auto;righ
 @media(orientation:landscape){
  .phone #title{padding:12px max(4vw,14px)}.phone #title h1{font-size:36px;max-width:none}.phone #title p{font-size:15px;max-width:34em}
  .phone :is(#title,#pause) .menu{grid-template-columns:1fr 1fr;width:min(480px,100%);gap:7px}.phone :is(#title,#pause) .menu button{font-size:17px;padding:6px 14px;min-height:42px}
- .phone #pause{justify-content:flex-start}.phone #pause h1{font-size:28px;order:-2}.phone #pause .menu{order:-1}.phone #pause>p{display:none}.phone #toast{top:14%}
+ .phone #pause{justify-content:flex-start}.phone #pause h1{font-size:28px}.phone #pause>p{display:none}.phone #toast{top:14%}
  .phone #talk:has(#shop:not([hidden])){width:calc(100vw - 16px);padding:7px 12px}.phone #shop{grid-template-columns:repeat(3,minmax(0,1fr));margin:5px 0 0}.phone #shop button{padding:5px 10px;gap:8px;font-size:15px}.phone #shop em{font-size:12.5px}
  .phone #mapCard{bottom:6px;width:calc(100vw - 12px);padding:6px 12px;gap:0 12px;border-radius:12px;grid-template-columns:minmax(0,1fr) auto}.phone #mapCard h2{font-size:20px}.phone #mapCard p{font-size:14px;line-height:1.15;min-height:0}
  .phone #mapCard .row{display:flex;flex-wrap:nowrap;gap:6px;grid-row:1/3;grid-column:2}.phone #mapCard .row button{font-size:15px;padding:6px 12px;min-height:42px}
@@ -365,8 +366,8 @@ body:has(#talk:not([hidden])>#shop:not([hidden])) #got{top:12px;bottom:auto;righ
 
 <section id="pause" class="veil" hidden>
  <h1>Paused</h1><p>The tank holds its breath. It mostly does that anyway.</p>
- <dl id="moves"></dl><div class="vol"></div>
  <div class="menu"><button class="main" id="resume">Resume</button><button id="mapBtn">World map</button><button class="albumBtn">The Stock List</button><button class="filmBtn">Cutscenes</button><button class="farmBtn">The Shrimp Shop</button><button class="optBtn">Options</button><button id="quit">Main menu</button></div>
+ <div class="vol"></div><dl id="moves"></dl>
 </section>
 
 <section id="turn" class="veil" aria-label="Turn your phone" hidden>
