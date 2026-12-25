@@ -74,7 +74,7 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Sizes, food needed, movement, enemy health | `SIZE`, `NEED`, `MOVE`, `FOES` |
 | Enemy species and how long they stay dead | `SPECIES`, `BACK` |
 | Combat techniques | `LESSONS`, `attack()` |
-| Secret arts and claws | `ARTS`, `ACTS` (the letter, the horse, the cousin, the headband), `RESTING` (unused ones), `claw()` |
+| Secret arts and claws | `ARTS`, `ACTS` (the letter, the horse, the cardboard dragon, the cousin, the headband), `RESTING` (unused ones), `claw()` |
 | Level layout | `solids`, `ROOMS`, `SPAWNS`, `FILM`, `CRUMB` |
 | World map | `STOPS`, `BENDS`, `drawMap()` |
 | Currents and blades | `flows`, `fans` |
