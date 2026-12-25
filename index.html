@@ -860,7 +860,7 @@ function kabuki(c,out,t,n=0,st=0){ // same clock as the hands: a gong to open, a
 }
 /* Voices: every line comes out as a quick, high gibberish. Each speaker has a pitch. */
 let voice=null;
-const VOICE=[['You',760,'triangle'],['Takeshi',470,'triangle'],['Cat',250,'sawtooth'],['Impeller',170,'square'],['Kenneth',270,'triangle'],['Keeper',330,'triangle'],['Baron',430,'square'],['Pip',1150,'triangle'],['Dolores',380,'triangle'],['Otto',640,'triangle'],['Gary',560,'square'],['Sheila',700,'sawtooth'],['Vacuum',150,'sawtooth'],['Cressida',880,'triangle'],['Crispin',820,'triangle'],['Phil',520,'triangle'],['Mourner',360,'triangle'],['Steven',0]];
+const VOICE=[['You',760,'triangle'],['Takeshi',470,'triangle'],['Cat',250,'sawtooth'],['Impeller',170,'square'],['Kenneth',270,'triangle'],['Barry',215,'square'],['Keeper',330,'triangle'],['Baron',430,'square'],['Pip',1150,'triangle'],['Dolores',380,'triangle'],['Otto',640,'triangle'],['Gary',560,'square'],['Sheila',700,'sawtooth'],['Vacuum',150,'sawtooth'],['Cressida',880,'triangle'],['Crispin',820,'triangle'],['Phil',520,'triangle'],['Mourner',360,'triangle'],['Steven',0]];
 function babble(text,who=''){
  if(voice){try{voice.stop()}catch{}voice=null}
  if(!ac||muted||!text||!vol.voice)return;
@@ -4633,7 +4633,7 @@ addEventListener('pagehide',()=>Farm.save());window.shrimpFarm=Farm; // test han
    It ends by calling finish(). Betting and saving happen here, in the main save; best scores have a drawer of their own. */
 const Arcade=(()=>{
 const KEYA='low-grade-shrimp-arcade',VW=960,VH=540;
-let A={best:{},runs:{},card:{}},from='title',st='lobby',cur=null,L=0,T=0,R=VW,B=VH,sc=1,ox=0,oy=0,t=0,pts=[],flo=[],jolt=0,duo=false,said=['',0];
+let A={best:{},runs:{},card:{},mail:{},beat:{}},from='title',st='lobby',cur=null,L=0,T=0,R=VW,B=VH,sc=1,ox=0,oy=0,t=0,pts=[],flo=[],jolt=0,duo=false,said=['',0];
 const mossy={base:'#bcc4a8',dark:'#6c7458',band:'#8a5a44',a:.8,bands:[[10,2],[0,2],[-9,2],[-18,2]]},any=(a,b)=>a+Math.random()*(b-a),rnd=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v)},shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const box=(x,y,w,h,r,f,s,lw=3)=>{g.beginPath();g.roundRect(x,y,w,h,r);outl(f,s,lw)};
 const font=(s,w=600,big)=>{g.font=big?`700 ${s}px "Grenze Gotisch",Georgia,serif`:`${w} ${s}px Grenze,Georgia,serif`};
@@ -4959,30 +4959,223 @@ HIGH=[
 SORRY=['“Dear customer. I am sorry. For the crumb, the prices and my face. Yours, Gary. P.S. That will be 4 crumbs for the paper.”','“Dear customer. You have won. I have told my children that I was in a war.”','“Dear customer. I take it all back. There is a small fee for taking things back.”','“Dear customer. I now see that I am the problem. My mother has seen it since the egg.”','“Dear customer. Please accept this voucher for 0% off.”','“Dear customer. I am sorry you were offended by winning.” He is new to this.','“Dear customer. I have nothing left to say.” There were six more pages.'],
 MINE=['“Dear Gary. You are a fine snail and I was wrong about your mother.” He has had it printed on a mug.','“Dear Gary. I am sorry. You are not a slug. You have a shell.” He has put up a plaque.','“Dear Gary. I was rude, and worse, I was not good at it.” He reads it to customers.','“Dear Gary. Your prices are fair.” Nobody has ever sunk so low. There are fish below you, taking pictures.','“Dear Gary. You win. Please stop sending me flowers.” He sent the bill for the flowers.','“Dear Gary. I will buy the hat.” You do not know what the hat costs. He does.'],
 DEAR=['Dear valued customer,','Dear Sir or Shrimp,','To whom it may concern,','Dear you,','Dear occupant,','My dear shrimp,','Dear unpaid bill,','Dear number 412,'],YOURS=['Yours, Gary','Warmly, Gary','Yours for a fee, Gary','Kind regards, Gary','Sent slowly, Gary','Sincerely, mostly, Gary','Best wishes (2 crumbs), Gary'];
+/* The other four. Each has letters, manners and one unfair rule of their own */
+const POST={
+tak:{'':[
+["I have walked this tank for a hundred years.", "Then you must have found the way out by now. Do use it.", "A hundred years of glory, master!", "Walk into the filter, grandad."],
+["The student must first empty his cup.", "I did. It tasted of your lesson.", "Fill me up, master!", "I will empty it on your head."],
+["Silence is a great teacher.", "It is. And it has never charged me for a lesson.", "You are the greatest teacher!", "Then be silent, you old fossil."],
+["I ate my best friend.", "I heard. He had been hoping for lunch, not to be it.", "You must miss him so much.", "You disgusting old cannibal."],
+["The bamboo bends, but it does not break.", "You bend too. But we can all hear it.", "How wise! How true!", "I will break you both."],
+["I can catch a fly with two claws.", "Well done. The rest of us use a door.", "That is amazing, master!", "You have the brain of the fly."],
+["I once stood on one leg for nine days.", "I know. We thought somebody should say something. Nobody did.", "Teach me the leg, please!", "You have ten legs, you show-off."],
+["Pain is only in the mind.", "Then you must be very comfortable.", "I will remember that for ever.", "Let us test that on your face."],
+["You have much to learn.", "I have. I am waiting for somebody who can teach it.", "So much! Please begin!", "You have much to shut."],
+["In my day, we ate gravel.", "And look what it did for you.", "You were so brave!", "Eat some more, then."],
+["A true warrior fears nothing.", "So I hear. Will he be joining us?", "You are that warrior!", "Then come here, wrinkles."],
+["I have forgotten more than you will ever know.", "I believe you. You had soup in your ear this morning.", "Your mind is an ocean!", "You have forgotten your teeth."],
+["My left claw is called Mercy.", "How lovely. Is the right one called Nap?", "What a beautiful name!", "Mine is called Slap."],
+["I meditate for six hours each day.", "We know. We have been putting a blanket on you.", "You are so calm and pure.", "That is called sleeping, you old goat."],
+["The journey is more important than the end.", "I agree. But you have been in the doorway since noon.", "I will walk beside you!", "End yours, then."],
+["I will answer your question with a question.", "Lovely. And will there be an answer before you die?", "Your questions are gifts!", "I will answer it with a kick."],
+["A tree falls. Nobody hears it. Did it fall?", "Yes. It landed on your last student.", "My mind is open now!", "I hope it falls on you."],
+["I have trained nine great masters.", "You have. They all say that they trained themselves.", "I hope to be the tenth!", "I will send nine flowers."],
+["You strike like a falling leaf.", "Thank you. You teach like a fallen one.", "I am so sorry, master.", "You smell like compost."],
+["Moss does not ask why it is moss.", "No. But it has asked me who you are.", "I want to be like the moss!", "Moss is cleverer than you."],
+["I do not need money.", "That is lucky. I have seen what people pay you.", "You are above such things!", "Good, because you are not worth any."],
+["I was once struck by lightning.", "I had wondered. Did they ever find the rest?", "And you lived! A legend!", "It should have aimed better."],
+["My beard is a sign of wisdom.", "It is an antenna, master. And it is asleep.", "I bow to your beard!", "There is food in it. Pig."],
+["I could defeat you with my eyes closed.", "You would have to notice that they were open first.", "I would thank you for it!", "I will close them for you."],
+["Every scar on my shell tells a story.", "They do. Most of them start with a staircase.", "Tell me every one!", "I will add a chapter."],
+["The wise shrimp speaks little.", "What do the wise ones say about you?", "I hang on every word.", "Then belt up."],
+["I once waited eleven years for a perfect moment.", "How sad. It was a Tuesday. You were in the bath.", "Such patience!", "I waited one minute and I hate you."],
+["I see all things.", "Then you must have seen everybody leave.", "You are all-knowing!", "You could not see a whale."],
+["My haiku: Old pond. Shrimp jumps in. Splash.", "Very moving. I can see why the shrimp jumped.", "I am weeping, master.", "My haiku: Shut. Your. Face."],
+["Your mind is a cup without a bottom.", "And yours is a bottom without a cup.", "Then I shall learn to hold!", "You are a bottom."]],
+/* losing */
+d:[
+["I must sit down for a moment.", "Of course. We will tell you when it is spring.", "Take my chair! Take my bed!", "Sit on a hook."],
+["I have not felt this since the Great Pea.", "Was the pea also right?", "Oh, master! Forgive me!", "I will put you in a pod."],
+["Perhaps it is time that I retired.", "Oh. We had the party last year. You slept through it.", "No! The world needs you!", "Perhaps you should have died."],
+["You have wounded an old shrimp.", "I am sorry. I took you for an antique.", "I will never forgive myself.", "Good. Here comes another one."]],
+/* winning */
+g:[
+["Your anger makes you weak.", "And yet your wisdom made me angry. What a team.", "I am weak, master!", "Your face makes me angry."],
+["I have not even started to try.", "I know. Your students mention it in their letters.", "Please go gently on me!", "Start, then, you raisin."],
+["Kneel, and I will forgive you.", "I would, but then who would help you up?", "I am already kneeling!", "Kneel on a nail."],
+["The lesson is over.", "Oh good. There was one in there, then?", "Thank you for the lesson!", "So are you."]]},
+cre:{'':[
+["I do not gossip, darling.", "No. You just think out loud, at parties, with names.", "You are the soul of kindness!", "You have a mouth like a drain."],
+["I come from a very old family.", "I have met them. I would not say old. I would say off.", "I can tell, my lady!", "A very old family of turnips."],
+["I never eat before eight.", "How strict. What did your husband die of?", "So elegant!", "You eat like a pig in a bin."],
+["I could not possibly wear red twice.", "No. The first time was enough for all of us.", "You look good in anything!", "You look like a boiled bum."],
+["People say I have a cold heart.", "They are unfair. Nobody has ever found it.", "Your heart is pure gold!", "They say worse than that, witch."],
+["This water is simply not what I am used to.", "I know. The last lot was in a toilet.", "You deserve champagne!", "Then go and drown in it."],
+["One simply must have standards.", "One must. It is brave of you to keep them so far from home.", "You set them for all of us!", "Yours are in the gutter with you."],
+["I was the beauty of the tank, you know.", "I can believe it. Who was the other one?", "You still are!", "When? Before eyes?"],
+["Do come to tea. It will be only us.", "How lovely. Were the others allowed to choose?", "It is a dream come true!", "I would rather drink the bucket."],
+["I named all my children.", "You did. And then you added sauce.", "You are such a loving mother!", "You ate them, you monster."],
+["I cannot stand cheap things.", "That must make mornings very hard.", "You have such fine taste!", "You are a cheap thing."],
+["My skin is all natural.", "It is. Nature does make mistakes.", "It is as smooth as silk!", "So is a toad’s bottom."],
+["I have had three husbands.", "I heard. Were any of them filling?", "How lucky those men were!", "Three idiots and a buffet."],
+["I do hate to be the centre of attention.", "You hide it well. Behind the band, I think.", "But you deserve it!", "Then get off the table, cow."],
+["I am a size six.", "You are. In rooms.", "You look like a size two!", "Six what? Tonnes?"],
+["I always say what I think.", "Yes. It is lovely when it only takes a second.", "Your thoughts are pearls!", "You think like a brick."],
+["My voice was trained in Paris.", "It was. It must have got off the lead since.", "Sing for us, please!", "You sound like a trodden cat."],
+["Is that what you are wearing?", "Yes. I thought one of us should dress for our age.", "I will change at once!", "Is that your face?"],
+["I have been told that I am hard to please.", "Who told you? He has not been seen since.", "You only want the best!", "You are hard to look at."],
+["I am far too busy to be jealous.", "Of course. There are so many people to get round to.", "You have nothing to envy!", "You are green, you hag."],
+["Beauty is a gift.", "It is. I am sorry about the post.", "And you were given so much!", "Send yours back, ugly."],
+["I only drink bottled water.", "Yes. I have seen the bottles. They were not water.", "Very wise, my lady.", "You drink like a drain."],
+["You must meet my dear friend, Lady Prudence.", "I did. She calls you something else.", "Any friend of yours!", "Is she a bag too?"],
+["I was in a magazine once.", "I remember. It was swatting at you.", "I have it on my wall!", "Bin Weekly, was it?"],
+["I never forget a face.", "I envy you. I have been trying with yours.", "I am so glad you know mine!", "I will never forget your backside."],
+["One hears such terrible things about you.", "One does. They are nearly as good as the true ones about you.", "I am so ashamed, my lady.", "One can stick it up one’s nose."],
+["My uncle was a duke.", "He was. We all got out of his way.", "I knew it, your grace!", "Your uncle was a duck."],
+["I do all my own cleaning.", "I would never have said so to your face.", "You make it look so easy!", "Start with your filthy mind."],
+["I have the figure of a girl.", "You should give it back. She must be worried.", "You really do!", "You have the figure of a bus."],
+["We simply must do this again.", "We must. I will be free when one of us is dead.", "Every day, if you like!", "I would sooner eat my own leg."]],
+/* losing */
+d:[
+["I feel quite faint.", "Yes. You have been for years, darling. We were being nice.", "Quick, take my arm!", "Fall over, then, you old bat."],
+["I have never been spoken to like this.", "No. They usually wait until you have left the room.", "I am a beast! Forgive me!", "Get used to it, cow."],
+["Where are my smelling salts?", "You are wearing them. We can all tell.", "I will run and fetch them!", "You are smelling enough."],
+["I shall have to lie down in a dark room.", "Please do. It is your best light.", "I will fan you all night!", "Stay there and rot."]],
+/* winning */
+g:[
+["Oh, you poor little thing.", "Thank you. I got it from standing near you.", "You are so good to me!", "Oh, you fat old thing."],
+["Shall I have somebody carry you home?", "How kind. Is he the one who carries your face?", "Yes, please, my lady!", "Shall I have somebody bury you?"],
+["You are quite out of your depth, darling.", "I am. It is so shallow up here with you.", "I am drowning in your grace!", "I will hold you under."],
+["This was hardly a challenge.", "I know. It is so nice to see you finally win something.", "You are far above me!", "Challenge this, trout."]]},
+bar:{'':[
+["Nice shell. Shame if something happened to it.", "Something happened to yours, and you still go out. You are so brave.", "Please do not hurt me, sir!", "I will rip your head off."],
+["I know a guy.", "I know him too. He says he does not.", "You know everybody, boss!", "I know a guy who hates you."],
+["My chain is solid gold.", "It is lovely. It has turned your neck such a rich green.", "It is so shiny, boss!", "It is a toilet chain, you muppet."],
+["You owe the family, kid.", "I sent the family a mirror. Now you owe them an apology.", "I will pay double, sir!", "I owe the family a kicking."],
+["I do not get angry. I get even.", "That is good. I thought you got lost.", "Please do not get either!", "Get stuffed."],
+["They call me Big Barry.", "They do. They are being kind about the rest of you.", "You are huge, sir!", "I call you Big Bum."],
+["I never talk to the police.", "I know. They told me. They were very relieved.", "You are so loyal!", "They would not listen to a git like you."],
+["I run this side of the tank.", "I wondered who did. I will send somebody to help.", "And you run it so well!", "You could not run a tap."],
+["This car does nought to sixty.", "It does. The sixty is minutes, I think.", "It is the best car ever!", "It is a clam, you clown."],
+["Keep your friends close and your enemies closer.", "Is that why you live by yourself in a big house?", "Can I be your friend?", "Come closer, then. I have a brick."],
+["I did three years inside.", "Inside what, Barry? Was it the cupboard again?", "You were so brave in there!", "They should have kept you."],
+["Somebody is going to sleep with the fishes.", "Barry. We all sleep with the fishes. It is a fish tank.", "Not me! Please, not me!", "You smell like you already did."],
+["Nobody leaves the family.", "I know. I saw how they had to tunnel.", "I never want to leave!", "I would leave you in a skip."],
+["I dress to kill.", "You do. Two people have laughed so hard already.", "You look so sharp, boss!", "You dress like a cheap lamp."],
+["I am a legitimate businessman.", "Yes. I love how you say it. Did somebody write it on your claw?", "The most honest one I know!", "You are a crook in a bad hat."],
+["You want to know what is in the boot?", "I can guess. Is it the engine?", "Whatever you say, sir!", "Your brain? No, too small."],
+["Loyalty is everything to me.", "I am glad. Your last four partners said so, in court.", "I am loyal for life!", "You would sell your mum for chips."],
+["I made him an offer he could not refuse.", "He did tell us. It was half your sandwich.", "You are so generous!", "I refuse your stupid face."],
+["My boys are outside.", "I know. They asked if it was safe to go home.", "Do they want some tea?", "I will knock them out too."],
+["I got a hat like this for each day of the week.", "And you still chose that one. You are a real tough guy.", "You look good in all of them!", "Seven bad hats, one ugly head."],
+["People go quiet when I walk in.", "They do. It takes a moment to stop laughing without a noise.", "It is respect, boss!", "They are trying not to be sick."],
+["I got eyes all over this tank.", "I know. And not one of them noticed your trousers.", "You see everything, sir!", "I will poke them all out."],
+["Nobody makes a fool out of me.", "No. We were told that it came like that.", "You are no fool, boss!", "You did that yourself, fool."],
+["I grew up on the streets.", "You grew up in the plant pot, Barry. Your mother sends cake.", "You are a real fighter!", "You should have grown a brain."],
+["I do not leave fingerprints.", "You do not have fingers. But well done.", "You are a master!", "You leave a smell, though."],
+["Do you know who I am?", "No. Shall we ask somebody? Is there a label in your coat?", "Yes, sir! Big fan, sir!", "Yes. A complete plonker."],
+["I whacked a guy last week.", "I heard. He says sorry for standing where you fell.", "I am sure he deserved it!", "I will whack you with a pan."],
+["My cigar costs more than your house.", "I am sure it does. Will you tell him that it is a twig?", "It smells wonderful!", "Eat it, you puffed-up sausage."],
+["I got a heart of stone.", "How sad. And it has already reached the head.", "You are secretly so sweet!", "I got a stone for your window."],
+["We can do this the easy way or the hard way.", "You had better take the easy way. You found the stairs so hard.", "The easy way! Please!", "I pick the violent way."]],
+/* losing */
+d:[
+["Hey. Come on. That one hurt.", "I am sorry. I know a guy you can talk to.", "I love you, big guy!", "Good. Cry into your silly hat."],
+["Do not tell the boys I cried.", "I would never. They were stood behind you.", "Come here for a cuddle!", "I am telling everybody, crybaby."],
+["I want my mum.", "She is on the phone. She says that you should lose with grace.", "She would be so proud of you!", "She wants a better son."],
+["The chain is painted, all right? It is painted!", "Oh, Barry. We know. It is on your chest. And the sofa.", "I still think it is lovely!", "So is your car, you fraud."]],
+/* winning */
+g:[
+["You finished, kid?", "Nearly. I was waiting for you to get to the end of the last one.", "Yes, boss. Sorry, boss.", "I will finish you."],
+["Kiss the ring.", "I would love to. Which one is it? They all look so plastic.", "Kiss, kiss, kiss!", "Kiss my tail."],
+["I almost feel bad for you.", "Do not strain it. You only just got it out of the box.", "You are so kind, sir!", "I feel sick at you."],
+["This is my town now.", "Lovely. The bins go out on Monday.", "All hail Big Barry!", "It is a dump, and so are you."]]},
+ken:{'':[
+["Nobody has written to me for eleven months.", "I know. We had a rota to make sure.", "I am so sorry, dear Kenneth!", "I wish it was twelve."],
+["I am writing a book about the bucket.", "I look forward to the end of it. Of you, I mean. The book too.", "I will read every page!", "Go back in it."],
+["Did you miss me?", "I did. But I will aim better next time.", "Every single day!", "Like a hole in the head."],
+["I have been told that I have a gap in my CV.", "I have seen the CV. The gap was my favourite part.", "You are so talented!", "You have a gap in your head."],
+["Do we exist when nobody is looking?", "You should know. How has it been?", "You exist to me!", "Try not to, loser."],
+["They spelled my name wrong on the memorial.", "They did. They are very sorry, Keith.", "That is terrible! I will fix it!", "I would have written “Good”."],
+["My widow has remarried.", "She has. We all went. It was so nice to see her smile.", "You will find love again!", "She has better taste now."],
+["I feel invisible.", "Sorry, did somebody say something?", "I see you, Kenneth!", "I wish you were, with that face."],
+["I have made a list of everyone who did not look for me.", "It is a good list. I am proud to be on it.", "I looked everywhere, I promise!", "I made a list of people who care. Blank."],
+["I made friends with a sponge.", "I heard. He took it all in. Then he asked to be moved.", "What a lucky sponge!", "Even the sponge hated you."],
+["Is a shell full, or is it just not empty yet?", "In your case, Kenneth, we did knock.", "You are so deep!", "Yours is full of rubbish."],
+["I waved at the net. It did not wave back.", "It has standards, Kenneth.", "I will wave at you!", "I hope it gets you next time."],
+["I had a dream that I was awake.", "That must have been nice for you both.", "You are such a poet.", "I had a dream you shut up."],
+["Time is only a circle.", "It must be. This letter was dull last week too.", "You amaze me, Kenneth!", "I will punch you in the circle."],
+["I hugged a stranger today.", "He told me. He has since moved to a jar.", "I wish it were me!", "Keep your damp legs off people."],
+["I am my own best friend.", "I am so sorry. I hear that he is seeing others.", "And I am your second best!", "You could do better. So could he."],
+["If I am not me, then who am I?", "I would ask for a list. Do not rush this.", "You are perfect as you!", "A bore, whoever you are."],
+["I still sleep in the bottle cap.", "We know. We did put the lid on. It did not help.", "You can sleep in my bed!", "Sleep in a frying pan."],
+["I have started to say “hello” to myself.", "How nice. Did you have to be introduced?", "Hello from me as well!", "I bet you ignore you too."],
+["What is the opposite of a shrimp?", "Somebody that you have not told this to yet.", "What a great question!", "Whatever it is, I like it more."],
+["I have so much love to give.", "Have you tried a skip?", "Give it to me! All of it!", "Give it to the cat."],
+["I went to the party, but nobody spoke to me.", "Oh, that was you? We thought it was the coats.", "I would have danced with you!", "We hid when you came in."],
+["I tried to join a school of fish.", "I heard. They closed the school.", "They missed out!", "Even fish are not that thick."],
+["I think that the void is looking at me.", "It is. It asked me if you were always like this.", "Let me hold your hand!", "It is looking away, trust me."],
+["My therapist says that I should write more letters.", "Yes. I have asked her to stop.", "She is right! Write more!", "Your therapist is a rock."],
+["Is this my real voice?", "I hope not. For both of our sakes.", "It is a lovely voice!", "It is a whine."],
+["I counted the pebbles again.", "Good. Were any of them listening?", "You are so clever! How many?", "Count my claws in your eye."],
+["Do you think that I matter?", "I do. You are matter, Kenneth. That is about as far as it goes.", "More than anybody!", "No. Next question."],
+["It is my birthday. Or yesterday was. Or nobody’s.", "I know. We had cake. We did not know how to tell you.", "Happy birthday, dear Kenneth!", "I got you nothing. Enjoy it."],
+["Thank you for reading this far.", "I did not. But you are welcome.", "I never want it to end!", "I used it to wipe the glass."]],
+/* losing */
+d:[
+["That was the nicest thing that anybody ever said to me.", "I know. I checked with everybody.", "Oh, Kenneth. I love you!", "Then you are sadder than I thought."],
+["You hit me like you mean it.", "I do. I wanted you to have something real.", "I never meant to hurt you!", "I will hit you with a chair."],
+["I will keep this letter under my pillow.", "Do. It may make a noise, so that you feel less alone.", "I will write you one a day!", "Choke on it in the night."],
+["Please do not stop.", "Oh, Kenneth. It is so sad when you make it a treat.", "I will be here for ever!", "Weirdo."]],
+/* winning */
+g:[
+["Am I winning? I have never done this before.", "It does not suit you. Ask anybody. If they will talk to you.", "Yes! I am so proud of you!", "No, you big wet lettuce."],
+["Oh no. Are you all right?", "I am fine. It is only your company. It will pass.", "No! Hold me, Kenneth!", "Get off me, you leech."],
+["Winning feels very empty.", "You have brought your own, I think. It was like that before.", "Then I will fill it with love!", "So does your skull."],
+["Shall I lose, so that you will stay?", "You always do, Kenneth. And nobody ever has.", "I will always stay!", "Lose your voice instead."]]}};
+const FOE=[
+{id:'gar',n:'Gary',rule:'No tricks. He charges extra for those.',c:'#c9973f',hp:100,time:1,to:'he',dear:DEAR,yours:YOURS},
+{id:'tak',n:'Takeshi',rule:'You get a third less time. He has waited long enough.',c:'#8f9a78',hp:100,time:.67,dear:['Foolish student,','Young one,','Grasshopper. No. Shrimp,','To the noisy one,'],yours:['In stillness, Takeshi','With one claw, Takeshi','From the mountain, Takeshi','Breathe out, Takeshi'],
+ good:['He is meditating. He is crying, but he is meditating.','The master has asked for a cushion.','A single petal fell. Then he did.','He bowed. He has not come back up.','He has gone to shout at a waterfall.','Steven saw it. Steven will never forget.'],nice:['He has added you to his prayers. And his menu.','He says that your heart is open. Like a door. He is in.','He will now tell you about the pea. All of it.','He has made you head student. There is a mop.'],bad:['He caught it with two claws and handed it back.','Anger. He eats that for breakfast.','That was a noise, not a lesson.','The bamboo looked away.'],
+ sorry:['\u201cStudent. Today, I was the gravel.\u201d He has given you his second-best mop.','\u201cYou have surpassed me. Please leave the school. There is only one chair.\u201d','\u201cI have found inner peace. It was under all the things you said.\u201d'],mine:['\u201cMaster. I was a leaf, and you were the leaf blower.\u201d He nodded for an hour.','\u201cMaster. I will listen to the story of the pea.\u201d It has eleven parts.']},
+{id:'cre',n:'Cressida',rule:'Kindness costs you double. She can smell it.',c:'#d8484a',hp:100,time:1,dear:['Darling,','My poor dear,','Dear whoever you are,','Sweetie,'],yours:['Kisses, not yours, Cressida','Do sit up straight, Cressida','With pity, Cressida','Air kiss, Cressida'],
+ good:['She dropped her tea. It was somebody else\u2019s tea.','She laughed far too long.','She has gone to powder something.','She called you \u201cfun\u201d. That is her worst word.','Her fan broke. It was a servant.','There was a gasp. She had hired it.'],nice:['Oh, darling. How embarrassing for you.','She read it out at the party. In your voice.','She has patted you on the head. By post.','She wept with joy, and sold tickets.'],bad:['How common. She has burned it with tongs.','She has had the envelope washed.','Ladies fainted, in order of rank.','She has heard worse, at better parties.'],
+ sorry:['\u201cDarling. You win. I have told everybody that I let you.\u201d','\u201cDarling. I am sorry. It is my first one, so do frame it.\u201d','\u201cDarling. I have never been so hurt. Are you free on Thursday?\u201d'],mine:['\u201cMy lady. My shell is last year\u2019s, and so am I.\u201d She has it on a cushion.','\u201cMy lady. You were right about my mother.\u201d She has not even met her.']},
+{id:'bar',n:'Barry',rule:'He loves swearing. It gives him dignity back.',c:'#ff8ac8',hp:100,time:1,dear:['Listen, kid,','Hey, you,','To the mark,','Dear wise guy,'],yours:['Capisce? Barry','You did not get this from me, Barry','Regards from the boys, Barry','Burn this, Barry'],
+ good:['He took off his hat. Out of respect for himself.','He asked his guy what it meant.','The boys laughed. The boys are in trouble.','He has turned the car round to think.','His cigar went out by itself.','He said \u201cfair\u201d, in a small voice.'],nice:['You are family now. You owe him nine favours.','He pinched your cheek. By post.','He has put you in charge of the boot.','He is telling everybody that you are his guy.'],bad:['Now THAT is a letter. He feels great.','He laughed, and got it tattooed.','That is how his mother says good morning.','He has read it to the boys. They cheered.'],
+ sorry:['\u201cKid. You got me. I know a guy, and it is you.\u201d','\u201cKid. I am going straight.\u201d He then hit a rock. The road had a bend.','\u201cKid. Take the car. It is not mine, so be quick.\u201d'],mine:['\u201cDear Mr Barry, sir. It is a very nice chain.\u201d It went green as he read it.','\u201cDear boss. I will wash the car.\u201d You have seen what is in the car.']},
+{id:'ken',n:'Kenneth',rule:'Half his dignity is gone already. But he likes this.',c:'#bfe9ff',hp:55,time:1,dear:['Dear friend? Friend,','Hello. It is Kenneth,','Dear anybody,','To the voice outside,'],yours:['Still here, Kenneth','Thank you, Kenneth','Is this how you end one? Kenneth','Yours, if you want, Kenneth'],
+ good:['\u201cThank you,\u201d said Kenneth.','He asked if you could sign it.','\u201cThat is so true,\u201d he said. He wrote it down.','He has thanked you twice. It is unbearable.','\u201cYou noticed me,\u201d he said.','He would like to hear it again, slower.'],nice:['He has moved in.','He has brought a bag. And the sponge.','He is telling you about chapter one.','You are in his will. It is a bottle cap.'],bad:['\u201cThat was a bit strong,\u201d said Kenneth. \u201cThank you.\u201d','He has heard that one, from his mother.','He nodded. Even the void winced.','He says that the bucket had better manners.'],
+ sorry:['\u201cThank you. I have lost, and somebody was there to see it.\u201d It is the best day of his life.','\u201cSorry. Same time tomorrow? Or tonight? I am outside.\u201d','\u201cI apologise for everything, in alphabetical order. Aardvarks.\u201d It goes on.'],mine:['\u201cDear Kenneth. You matter.\u201d He has it on a flag.','You lost to Kenneth. Nobody has ever done that. Kenneth has asked if you are all right.']}];
+let foe=FOE[0],fi=0;
 let last='',dear='',yours='',q=null,opts=[],sel=0,tl=0,tm=0,me=0,him=0,ph='ask',pt=0,verdict='',shake2=[0,0],n=0,ink=0;
 const GOOD=['He had to sit down.','He read it twice. Then he sat down.','His eye stalks went in.','He has cancelled lunch.','He laughed. Then he stopped.','He has asked what you meant. Twice.','He thanked you. It hit him at the door.','He has closed the shop for the afternoon.','He read it to his mother. She clapped.','His shell went a bit pale.','He is looking it up in a dictionary.','The postman stayed to watch.','He has written “ouch” on the back.','Somewhere, a kettle whistled.'],NICE=['Too kind. He has framed it.','Far too nice. He read it to his friends.','He is blushing. You have lost.','He has put it on the fridge.','He thinks you are friends now.','He has named a sandwich after you.','He is on his way over with a cake.','He read it in the bath. With candles.','That was a love letter.'],BAD=['That is just swearing. The post office sent it back.','Rude, but not polite. The postman cried.','Not a letter. A noise.','The paper left the room.','Your teacher would like a word.','He has handed it to the police. They laughed.','Too much. A lady fainted.','True, but we do not say it.','You forgot the polite part. All of it.'],LATE=['You ran out of ink. And time. Mostly time.','You sent an empty envelope. He loved it.','The post has gone. So has the moment.','You thought of the perfect reply. In the bath, on Thursday.'];
-const ask=()=>{const PILE={d:LOW,g:HIGH,'':QS},fresh1=N=>PILE[N].map((_,i)=>N+i).filter(k=>!A.mail[k]);let N=him<=34?'d':me<=34?'g':'',left=fresh1(N);if(!left.length){N='';left=fresh1(N)} // no letter comes twice until the big pile has been read
- if(!left.length){A.mail={};left=fresh1(N).filter(k=>k!==last)}last=pick(left);A.mail[last]=1;keep();q=PILE[N][+last.slice(N.length)];dear=pick(DEAR);yours=pick(YOURS);opts=shuffle([0,1,2]);sel=0;n++;tm=tl=Math.max(8,14.5-n*.6)+(owns('a-letter')?2:0);ph='ask';ink=0;babbled(q[0],'Gary')};
+const ask=()=>{const PILE=POST[foe.id]||{d:LOW,g:HIGH,'':QS},tag=foe.id==='gar'?'':foe.id,fresh1=N=>PILE[N].map((_,i)=>tag+N+i).filter(k=>!A.mail[k]);let N=him<=foe.hp*.34?'d':me<=34?'g':'',left=fresh1(N);if(!left.length){N='';left=fresh1(N)} // no letter comes twice until the big pile has been read
+ if(!left.length){for(const k of['','d','g'])PILE[k].forEach((_,i)=>delete A.mail[tag+k+i]);left=fresh1(N).filter(k=>k!==last)}last=pick(left);A.mail[last]=1;keep();q=PILE[N][+last.slice(tag.length+N.length)];dear=pick(foe.dear);yours=pick(foe.yours);opts=shuffle([0,1,2]);sel=0;n++;tm=tl=Math.max(8,14.5-n*.6)*foe.time+(owns('a-letter')?2:0);ph='ask';ink=0;babbled(q[0],foe.n)};
+const choose=i=>{if(ph!=='pick')return;fi=i;foe=FOE[i];him=foe.hp;sfx.heavy();ask()};
 function send(i){
  if(ph!=='ask'||ink<.35)return;sel=i;const k=i<0?3:opts[i],fast=tl/tm;ph='said';pt=2.1;
- if(k===0){const d=Math.round(13+fast*10);him-=d;verdict=pick(GOOD);shake2[1]=.5;pop(790,150,`-${d} dignity`,'#ffd45c');sfx.art();jar(6)}else{const d=k===1?14:k===2?20:16;me-=d;verdict=k===1?pick(NICE):k===2?pick(BAD):pick(LATE);shake2[0]=.5;pop(170,150,`-${d} dignity`,'#ff8577');sfx.hurt()}
+ if(k===0){const d=Math.round((13+fast*10)*(foe.id==='ken'?.6:1));him-=d;verdict=pick(foe.good||GOOD);shake2[1]=.5;pop(790,150,`-${d} dignity`,'#ffd45c');sfx.art();jar(6)}else{const d=k===1?foe.id==='cre'?28:14:k===2?foe.id==='bar'?12:20:16;me-=d;if(k===2&&foe.id==='bar'){const u=Math.min(15,foe.hp-him);him+=u;if(u)pop(790,150,`+${u} dignity`,'#ff9ac8')}verdict=k===1?pick(foe.nice||NICE):k===2?pick(foe.bad||BAD):pick(LATE);shake2[0]=.5;pop(170,150,`-${d} dignity`,'#ff8577');sfx.hurt()}
 }
-return{id:'letter',card:'a-letter',n:'Strongly Worded',line:'A duel by post. Gary has bought a stamp.',how:'Choose the rudest reply that is still polite, before the time runs out. Up and down to choose, pinch to post it.',touch:'Tap the rudest reply that is still polite, before the time runs out.',goal:'Win with at least half of your dignity',score:n=>`Best: won with ${n}% dignity`,music:'parlour',
- start(){me=him=100;n=0;shake2=[0,0];ask()},
- step(dt){for(const i of[0,1])shake2[i]=Math.max(0,shake2[i]-dt);ink+=dt;if(ph==='ask'){tl-=dt;if(tl<=0)send(-1)}else{pt-=dt;if(pt<=0){if(him<=0||me<=0){const w=him<=0;finish(w?'Gary apologises in writing':'You apologise in writing',pick(w?SORRY:MINE),w?Math.max(1,Math.round(me)):0,w&&me>=50)}else ask()}}},
- press(k){if(k==='up'||k==='down'){if(ph==='ask'){sel=(sel+(k==='up'?2:1))%3;sfx.talk()}}else if(k==='pinch'||k==='jump'||k==='act'){if(ph==='ask')send(sel);else pt=Math.min(pt,.05)}},
- code(c){const m=/^(Digit|Numpad)([1-3])$/.exec(c);if(!m)return false;if(ph==='ask')send(+m[2]-1);return true},
- down(x,y){if(ph!=='ask'){if(pt<1.5)pt=.01;return}for(let i=0;i<3;i++)if(inBox(x,y,110,318+i*68,740,60))send(i)},
+const won1=w=>{let s=pick(w?foe.sorry||SORRY:foe.mine||MINE);if(w){const all=()=>FOE.every(f=>A.beat[f.id]),was=all();A.beat[foe.id]=Math.max(A.beat[foe.id]||0,1,Math.round(me));keep();if(!was&&all())s+=' That is all five. The post office has thanked you, and closed.'}return s};
+const face=(f,x,y,z,d,sad)=>{g.save();g.translate(x,y);const own1=f.id==='bar'||f.id==='ken';g.scale(own1?z:d*z,z);if(f.id==='gar')gary({x:-4,y:0});else if(f.id==='bar'){g.scale(.62,.62);cousin(0,0,1.9,d,t,{})}else if(f.id==='ken'){g.scale(.72,.72);kenneth({x:0,y:-34,dir:d,st:'idle',t:0,hurt:0,hp:2,max:2,calm:1})}else shrimp(g,0,0,1,1,2,t,{coat:f.id==='tak'?mossy:COAT[2],worry:sad?1:0});g.restore()};
+return{id:'letter',card:'a-letter',n:'Strongly Worded',line:'A duel by post. Five rivals. One stamp each.',how:'Pick a rival. Then choose the rudest reply that is still polite, before the time runs out. Up and down to choose, pinch to post it.',touch:'Pick a rival. Then tap the rudest reply that is still polite, before the time runs out.',goal:'Win with at least half of your dignity',score:n=>`Best: won with ${n}% dignity`,music:'parlour',
+ start(){me=100;him=foe.hp;n=0;shake2=[0,0];ph='pick'},
+ step(dt){for(const i of[0,1])shake2[i]=Math.max(0,shake2[i]-dt);ink+=dt;if(ph==='pick')return;if(ph==='ask'){tl-=dt;if(tl<=0)send(-1)}else{pt-=dt;if(pt<=0){if(him<=0||me<=0){const w=him<=0;finish(w?`${foe.n} apologises in writing`:'You apologise in writing',won1(w),w?Math.max(1,Math.round(me)):0,w&&me>=50)}else ask()}}},
+ press(k){if(ph==='pick'){if(k==='up'||k==='down'){fi=(fi+(k==='up'?4:1))%5;sfx.talk()}else if(k==='pinch'||k==='jump'||k==='act')choose(fi)}else if(k==='up'||k==='down'){if(ph==='ask'){sel=(sel+(k==='up'?2:1))%3;sfx.talk()}}else if(k==='pinch'||k==='jump'||k==='act'){if(ph==='ask')send(sel);else pt=Math.min(pt,.05)}},
+ code(c){const m=/^(Digit|Numpad)([1-5])$/.exec(c);if(!m)return false;if(ph==='pick'){choose(+m[2]-1);return true}if(+m[2]>3)return true;if(ph==='ask')send(+m[2]-1);return true},
+ down(x,y){if(ph==='pick'){for(let i=0;i<5;i++)if(inBox(x,y,130,92+i*86,700,78))choose(i);return}if(ph!=='ask'){if(pt<1.5)pt=.01;return}for(let i=0;i<3;i++)if(inBox(x,y,110,318+i*68,740,60))send(i)},
  draw(){
-  sky('#6a3f5c','#4a2a4a','#22132a');plank(296,'#7a4a2c','#a86e42');for(let i=0;i<9;i++){g.fillStyle='#ffffff08';g.fillRect(L+i*130,T,60,296-T)}
-  const j=k=>shake2[k]>0?Math.sin(t*70)*7*shake2[k]*2:0;shrimp(g,120+j(0),292,1.7,1,S.stage,t,{pinch:ink<.3&&ph==='said',worry:me<40?1:0,mad:me>=40?.8:0});g.save();g.translate(862+j(1),292);g.scale(-1.75,1.75);g.scale(-1,1);gary({x:-4,y:0});g.restore();
-  put('You',L+30,T+84,18,'#fff','left',700);bar(L+30,T+92,190,me/100,'#a9cf4f');put('Gary',R-30,T+84,18,'#fff','right',700);bar(R-220,T+92,190,him/100,'#d8322f');
+  sky('#6a3f5c','#4a2a4a','#22132a');plank(296,'#7a4a2c','#a86e42');for(let i=0;i<9;i++){g.fillStyle='#ffffff08';g.fillRect(L+i*130,T,60,(ph==='pick'?B:296)-T)}
+  if(ph==='pick'){g.fillStyle='#2a1628';g.fillRect(L-9,290,R-L+18,B-280);put('Who has annoyed you today?',480,62,36,'#ffd45c','center',700,true);FOE.forEach((f,i)=>{const y=92+i*86,on=i===fi;box(130,y,700,78,12,on?'#1d5a50':'#0e3a36',on?'#ffd45c':'#ffffff22',on?3:1.5);g.save();g.beginPath();g.rect(134,y+3,150,72);g.clip();face(f,208,y+66,f.id==='gar'?1.15:1.12,1);g.restore();put(f.n,300,y+33,27,f.c,'left',700,true);put(f.rule,300,y+61,19,'#e6efe0','left');if(A.beat[f.id])put('\u2713 '+A.beat[f.id]+'%',812,y+33,20,'#a9cf4f','right',700)});return}
+  const j=k=>shake2[k]>0?Math.sin(t*70)*7*shake2[k]*2:0;shrimp(g,120+j(0),292,1.7,1,S.stage,t,{pinch:ink<.3&&ph==='said',worry:me<40?1:0,mad:me>=40?.8:0});face(foe,862+j(1),292,1.75,foe.id==='gar'?1:-1,him<foe.hp*.4);
+  put('You',L+30,T+84,18,'#fff','left',700);bar(L+30,T+92,190,me/100,'#a9cf4f');put(foe.n,R-30,T+84,18,'#fff','right',700);bar(R-220,T+92,190,him/100,'#d8322f');
   g.save();g.translate(480,166);g.rotate(-.012);box(-250,-122,500,216,4,'#f6ecd2','#c9b487',2);g.strokeStyle='#c9b48766';g.lineWidth=1.5;for(let i=0;i<5;i++){g.beginPath();g.moveTo(-226,-50+i*30);g.lineTo(226,-50+i*30);g.stroke()}put(dear,-222,-84,22,'#5b3a22','left',700);const o=q[0],m=Math.min(o.length,Math.floor(ink*55));lay(o.slice(0,m),-222,-46,440,26,'#2b1c12','left',600);put(yours,222,72,20,'#5b3a22','right',700);g.restore();
   bar(280,278,400,tl/tm,tl/tm<.3?'#ff6a4a':'#ffd45c');
   opts.forEach((k,i)=>{const y=318+i*68,on=i===sel,said1=ph==='said';box(110,y,740,60,10,said1&&k===0?'#3f7a2c':said1&&on?'#8a2a26':on?'#1d5a50':'#0e3a36',on||said1&&k===0?'#ffd45c':'#ffffff22',on?3:1.5);font(23,600);const s=Math.min(23,23*690/g.measureText(q[k+1]).width);put(q[k+1],480,y+38,s,'#f3f7e6')});
-  if(ph==='said'){box(480-300,232,600,40,10,'#0c3230f2');put(verdict,480,260,23,him<=0||shake2[1]>0||GOOD.includes(verdict)?'#ffd45c':'#ff9d8f')}},
+  if(ph==='said'){box(480-300,232,600,40,10,'#0c3230f2');put(verdict,480,260,23,him<=0||shake2[1]>0||(foe.good||GOOD).includes(verdict)?'#ffd45c':'#ff9d8f')}},
  icon(){sky('#6a3f5c','#4a2a4a','#22132a');plank(440,'#7a4a2c','#a86e42');g.save();g.translate(690,440);g.scale(4.4,4.4);gary({x:0,y:0});g.restore();g.save();g.translate(280,250);g.rotate(-.1);box(-170,-120,340,250,8,'#f6ecd2','#c9b487',6);put('Dear Sir,',-140,-50,64,'#2b1c12','left',700);g.strokeStyle='#2b1c12';g.lineWidth=9;for(let i=0;i<3;i++){g.beginPath();g.moveTo(-140,0+i*38);g.lineTo(120-i*40,0+i*38);g.stroke()}g.restore()},
- dbg:{get right(){return opts.indexOf(0)},send,get ph(){return ph},get me(){return[me,him]},get q(){return q},QS,LOW,HIGH}};
+ dbg:{get right(){return opts.indexOf(0)},send,choose,FOE,POST,get foe(){return foe},get ph(){return ph},get me(){return[me,him]},get q(){return q},QS,LOW,HIGH}};
 })();
 
 /* 4. Barry's Getaway */
@@ -5210,7 +5403,7 @@ function worm(x,y,z,p){ // a planaria, standing up for once
 /* ---------- The hall: choosing, starting, pausing, winning ---------- */
 const GAMES=[horses,whack,letters,getaway,idol,moon,handGame,bowl],$a=$('#arcade'),panel=$('#arcPanel');let thumbs=null,winCard=false,isBest=false,stick=null;
 const touchy=()=>document.body.classList.contains('touch')&&!padOn;
-function load1(){A={best:{},runs:{},card:{},mail:{}};try{const q=stored(KEYA);if(plain(q))for(const k in A)if(plain(q[k]))A[k]=q[k]}catch{}}
+function load1(){A={best:{},runs:{},card:{},mail:{},beat:{}};try{const q=stored(KEYA);if(plain(q))for(const k in A)if(plain(q[k]))A[k]=q[k]}catch{}}
 function keep(){try{localStorage.setItem(slot(KEYA),JSON.stringify(A))}catch{}}
 function best(n){if(n>(A.best[cur.id]||0)){A.best[cur.id]=n;isBest=true;keep()}}
 function award(){winCard=!own[cur.card];give(cur.card);A.card[cur.id]=1;keep()} // copies after the first make spares, like any other card

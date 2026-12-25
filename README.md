@@ -69,7 +69,7 @@ Under **Minigames** in the main and pause menus. Each one has a shiny card for t
 |---|---|
 | Horse Racing | Bet crumbs on six horses. One of them is a worm |
 | Whack-a-Kenneth | Pinch Kenneth when he pops out of a pipe. Not Takeshi |
-| Strongly Worded | Pick the rudest polite reply before the time runs out |
+| Strongly Worded | Pick the rudest polite reply before the time runs out. Five rivals: Gary, Takeshi, Cressida, Barry and Kenneth |
 | Barry's Getaway | Jump the rocks, take the cash, stay out of the shadow |
 | Shrimp Idol | A rhythm game, sung by the best shrimp in your shop |
 | Moon Defence | Send the moon's rocks back until it apologises |
