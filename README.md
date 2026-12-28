@@ -41,7 +41,7 @@ Choose **Two players** in the main menu for split screen on one device. Online p
 
 ## Bosses
 
-Every boss and level guardian has three stages. Hits only count while its guard is down: make worms charge into something solid, let fish dive and get stuck, and knock pebbles at hydras from a distance.
+Every boss and level guardian has three stages. Hits only count while its guard is down: and each of the fifteen level guardians has its own trick for getting there: ring a bell for the blind one, freeze when Grandmother looks, pull the chain on Linda, and so on. The game tells you the trick when you meet them.
 
 ## Chapters
 
