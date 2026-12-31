@@ -52,6 +52,7 @@ Each map has one gold portal, at its very end, that leads to the next one. Use t
 1. **The neglected tank**, up to Baron Flourish.
 2. **The Intake and The Bucket.** Beat the Baron, then look behind his favourite glass. Ride the currents, feed the Impeller until it chokes, and meet Kenneth.
 3. **The Carpet and Under the Sofa.** Out of the water, past a devout vacuum cleaner and a bored cat.
+4. **The Show Tank.** Velvet, spotlights and three ropes. Step into the light and never do the same thing twice, then win Best in Show against Lord Percival. If you have already beaten the cat, it is stop 13 on the world map.
 
 ## The Stock List
 
@@ -91,7 +92,8 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | Level layout | `solids`, `ROOMS`, `SPAWNS`, `FILM`, `CRUMB` |
 | World map | `STOPS`, `BENDS`, `drawMap()` |
 | Currents and blades | `flows`, `fans` |
-| Bosses | `stepBaron()`, `stepImp()`, `stepKen()` |
+| Bosses | `stepBaron()`, `stepImp()`, `stepKen()`, `stepPercy()` |
+| The Show Tank and the ending | `ROPES`, `stepShow()`, `applaud()`, `stepSill()`, `drawSill()` |
 | Cards, set rewards and hidden cards | `CARDS`, `SETS`, `PICTURE`, `STASH` |
 | Dialogue | `SNOB`, `PEOPLE`, `WARES`, `EPITAPH` |
 | Maps between the main ones, and the order of the road | `WINGS`, `LOOK`, `ROAD`, `LAND` |
