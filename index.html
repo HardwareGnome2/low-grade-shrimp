@@ -700,6 +700,10 @@ const SAVES=[]; // where somebody lets you rest, along the way: [x, dry land]
   const free=x=>safe.every(c=>Math.abs(x-c)>=R0);if(free(q[1]))continue;
   const m=mapOf(q[1]);let to=0;if(fish)for(let d=20;d<700&&!to;d+=20)for(const x of[q[1]+d,q[1]-d])if(!to&&x>m.a+120&&x<m.b-120&&free(x)&&!solids.some(r=>x+40>r.x&&x-40<r.x+r.w&&q[2]+30>r.y&&q[2]-30<r.y+r.h))to=x;
   if(to)q[1]=to;else SPAWNS.splice(i,1)}
+ for(const q of SPAWNS){if(q[6])continue;const fish=q[0]==='guppy',y=q[2],at=(x,p=0)=>solids.some(r=>r.t!=='void'&&(fish?x+30>r.x&&x-30<r.x+r.w&&y+26>r.y&&y-26<r.y+r.h:x+p>r.x&&x-p<r.x+r.w&&y-4>r.y&&y-30<r.y+r.h));
+  if(!q[4]){if(at(q[1],10))for(let d=10;d<500;d+=10){const x=[q[1]+d,q[1]-d].find(x=>!at(x,10)&&mapOf(x)===mapOf(q[1]));if(x!==undefined){q[1]=x;break}}continue}
+  const runs=[];let s=null;for(let x=q[4];x<=q[5]+4;x+=4){const ok=x<=q[5]&&!at(x,24);if(ok&&s===null)s=x;if(!ok&&s!==null){runs.push([s,x-4]);s=null}}
+  const best=runs.find(v=>v[1]-v[0]>70&&q[1]>=v[0]&&q[1]<=v[1])||runs.sort((a,b)=>b[1]-b[0]-a[1]+a[0])[0];if(best){[q[4],q[5]]=best;q[1]=clamp(q[1],...best)}}
  for(let i=FILM.length-1,k=0;i>=0;i--)if(!dryX(FILM[i][0])&&FILM[i][0]<SX&&k++%5<2)FILM.splice(i,1);
 })();
 function groundY(x){ // the top you would stand on, at this x
@@ -733,7 +737,7 @@ const lab=false,dealt={push(){}},stored=k=>JSON.parse(localStorage.getItem(k));
 const BX=()=>lab?2000:0; // the Baron's arena, shifted into the quarantine tank
 let mode='title',time=0,play=0,foes=[],film=[],crumbs=[],shots=[],bits=[],words=[],baron=null,gateShut=false;
 let S,P,cam={x:90,y:1200,z:1.5},PL=[],cams=[],coop=null,OX=0,OY=0,shake=0,stop=0,areaIx=-1,feedAt=50,hintAt=0;
-const fresh=()=>({stage:0,xp:0,crumbs:0,hpUp:0,atk:0,dash:false,shell:false,shells:[],rest:{x:170,y:1300},met:{},relic:false,won:false,imp:false,ken:false,ropes:0,best:false,chute:0,deaths:0,play:0,took:{},leaf:false,hpBought:0,moves:{},dead:{},eaten:{},chain:1,at:{},been:{},v:2,steps:0,since:0,saved:{}});
+const fresh=()=>({stage:0,xp:0,crumbs:0,hpUp:0,atk:0,dash:false,shell:false,shells:[],rest:{x:170,y:1300},met:{},relic:false,won:false,imp:false,ken:false,ropes:0,best:false,ended:false,chute:0,deaths:0,play:0,took:{},leaf:false,hpBought:0,moves:{},dead:{},eaten:{},chain:1,at:{},been:{},v:2,steps:0,since:0,saved:{}});
 const fret=p=>{const r=p.hp/maxHp();return r>.5?0:clamp(.18+(.5-r)/.38*.82,0,1)}; // how worried the eyebrows look
 const ready=()=>!lab&&S.stage<4&&S.xp>=NEED[S.stage]&&!P.tiny;
 function moltHere(x){
@@ -1835,7 +1839,7 @@ const PHIL=['Who is there? Is that you, Denise? Denise has been dead for a month
 const CHAMPS={...Object.fromEntries(WINGS.map(w=>[w.id,[w.bossName.split(',')[0]+' is beaten','The gold portal at the far right is open.']])),knotty:['Old Knotty is no more','He splits, he wriggles, he is lunch. The gold portal at the far right is open.'],mother:['Mother Hydra has been weeded','Both heads agree, for once. The gold portal at the far right is open.'],blob:['The Blob is broken up','The bloom clears a little. The gold portal at the far right is open.']};
 function beatChamp(f){S[f.champ]=true;S.steps++;cheer=time+6;P.hp=maxHp();P.ki=100;save();hud();$('#boss').hidden=true;champNear=null;const[t,d]=CHAMPS[f.champ];setTimeout(()=>toast(t,d),900);give(sleeve())}
 let champNear=null;
-const REMOTES=[35695,36950];
+const REMOTES=[35695,37062];
 function things(){
  if(lab)return[];
  const a=PEOPLE.filter(p=>!p.when||p.when());
@@ -2583,7 +2587,7 @@ const FLOOR={
 function edgeTurn(f){if(f.x<f.a){f.x=f.a;f.dir=1}if(f.x>f.b){f.x=f.b;f.dir=-1}}
 let gabAt=0,mutter=null,mutterAt=5;
 // Said out loud, in a bubble: no need to stop for it. Several lines follow one another
-function murmur(p,lines,wait=0){const q=[lines].flat(),go=()=>{const t=q.shift();mutter={x:p.x,y:p.y-(p.oto?112:78),t,q,go,near:1,end:time+1.5+t.length*.05};babble(t,p.oto?'Otto':p.cri?'Crispin':p.id==='mourn'?'Mourner':'Takeshi')};mutterAt=time+16;wait?setTimeout(go,wait*1000):go()}
+function murmur(p,lines,wait=0){const q=[lines].flat(),go=()=>{if(mode==='title'||mode==='map')return;const t=q.shift();mutter={x:p.x,y:p.y-(p.oto?112:78),t,q,go,near:1,end:time+1.5+t.length*.05};babble(t,p.oto?'Otto':p.cri?'Crispin':p.id==='mourn'?'Mourner':'Takeshi')};mutterAt=time+16;wait?setTimeout(go,wait*1000):go()}
 function chatter(){ // people mutter to themselves while you are still some way off
  if(baron||lab||time<mutterAt)return;const p=PEOPLE.find(p=>(!p.when||p.when())&&Math.abs(p.x-P.x)>95&&Math.abs(p.x-P.x)<300&&Math.abs(p.y-P.y)<170);if(!p)return;
  const k=p.id.replace(/\d+$/,'');if(!MUTTER[k])return;mutterAt=time+13+Math.random()*9;mutter={x:p.x,y:p.y-74,t:deal('mutter-'+k,MUTTER[k]),end:time+3.2};
@@ -2878,6 +2882,7 @@ function drawChamp(f,seen1=()=>true){ // pebbles, the reach of a stinger, and wh
  if(f.kind==='hydra'&&f.reach&&f.st!=='tired'){g.strokeStyle=f.st==='wind'||f.st==='lash'?'#ff7a6a':'#ffb0a0';g.lineWidth=2;g.globalAlpha=f.st==='wind'?.9:.35;g.setLineDash([7,9]);g.beginPath();g.arc(f.x,f.y-f.h*.5,f.reach,Math.PI,TAU);g.stroke();g.setLineDash([]);g.globalAlpha=1}
  if(f.open>0)for(let i=0;i<4;i++){const q=time*4+i*TAU/4;g.fillStyle='#ffd45c';g.beginPath();g.arc(f.x+Math.cos(q)*(22+f.w*.35),top-16+Math.sin(q)*7,4,0,TAU);g.fill()}
 }
+const stuckFish=(f,x,y)=>solids.some(r=>r.t!=='void'&&hit(x-f.w/2,y-f.h/2,f.w,f.h,r.x,r.y,r.w,r.h));
 function stepFoe(f,dt){
  f.t+=dt;f.hurt=Math.max(0,f.hurt-dt);f.sayT-=dt;if(f.kind==='dummy')return;
  if(f.champ)return stepChamp(f,dt);
@@ -3083,7 +3088,7 @@ function applaud(q,k,m=1){
 }
 function clapping(v){if(time<(clapping.t||0))return;clapping.t=time+.16;for(let i=0;i<3;i++)setTimeout(()=>band?.hush(.07,v,'bandpass',1300+Math.random()*900),i*45)}
 function stepShow(dt){ // the ropes: nobody passes one that is still up
- if(here.id!=='show'){if(baron?.kind==='percy'&&baron.drop)toppled(dt);return}
+ if(here.id!=='show'){if(baron?.kind==='percy'&&baron.drop)toppled(dt);else if(S.best&&!S.ended&&!baron&&P.ground)sill();return}
  ROPES.forEach((r,i)=>{
   if(S.ropes>i)return;const lx=lightX(r),low=S.stage<(r.grade||0);r.quiet+=dt;
   for(const q of alive()){
@@ -3098,8 +3103,8 @@ function stepShow(dt){ // the ropes: nobody passes one that is still up
 function confetti(x,y,n){for(let i=0;i<n;i++)bits.push({x:x+Math.random()*160-80,y:y+Math.random()*60,vx:Math.random()*160-80,vy:-Math.random()*60,r:2+Math.random()*3,c:['#ffd45c','#ff8fb8','#8fd6ff','#fff6e0'][i%4],d:1+Math.random()})}
 const showGoalText=()=>here.id==='podium'?(S.best?'You are the talk of the tank. The tank is not large.':'Vary your moves to win the crowd. When he bows, pinch.'):S.ropes<2?'Step into the light and show off. Never the same move twice.':S.stage<4?'Double S and above from here. The dressing room is just before the last rope.':S.ropes<3?'One more rope. Follow the light.':'The stage is through the gold portal at the far right.';
 function dressUp(){ // whatever grade you arrive as, you go on stage as an SS
- const n='Cressida, backstage';
- talk([[n,S.stage<2?'You came here like THAT? How brave. How brown.':'Grade '+GRADES[S.stage]+'. Very nice. For the back row.'],[n,'Get behind the curtain and take everything off. I will hold your legs.']],()=>{for(const q of PL)q.tiny=false;moltHere(DRESSING);if(P.molt>0){S.stage=3;hud()}});
+ const n='Cressida, backstage',who=P;
+ talk([[n,S.stage<2?'You came here like THAT? How brave. How brown.':'Grade '+GRADES[S.stage]+'. Very nice. For the back row.'],[n,'Get behind the curtain and take everything off. I will hold your legs.']],()=>as(who,()=>{moltHere(DRESSING);if(P.molt>0){for(const q of PL)q.tiny=false;S.stage=3;hud()}}));
 }
 /* ---------- Lord Percival, who has never lost ---------- */
 const makePercy=(L,R)=>({kind:'percy',L,R,cx:(L+R)/2,x:R-230,y:1262,dir:-1,hp:700,max:700,st:'idle',t:0,n:0,hurt:0,clap:0,walk:0,lamp:null,drop:0,tip:0,shown:0});
@@ -3150,7 +3155,7 @@ function stepSill(dt){
 }
 const skipSill=()=>{if(mode==='sill'&&sillT>.8)sillDone()};
 function sillDone(){
- sillT=-1;mode='end';baron=null;document.body.classList.remove('sill');give('sss',!!own.sss);S.rest={x:LAND.podium[0],y:1300};save();const m=Math.floor(play/60),s=Math.floor(play%60);$('#pad').style.visibility='hidden';
+ sillT=-1;mode='end';baron=null;S.ended=true;document.body.classList.remove('sill');give('sss',!!own.sss);S.rest={x:LAND.podium[0],y:1300};save();const m=Math.floor(play/60),s=Math.floor(play%60);$('#pad').style.visibility='hidden';
  endCard('Continues in Shrimp Out of Water','You reached the top of shrimp society. It has velvet, applause, and a very good view of the garden. The view has whiskers.',`Best in Show. Grade ${GRADES[S.stage]}, ${m} min ${s} s, ${S.deaths} ${S.deaths===1?'death':'deaths'}, pea ${S.relic?'found':'not found'}. The end of Prawn to Be Wild. Your save is still here if you want to go back.`,'To the map',()=>{spawnPlayer();populate();return openMap(12)});
 }
 addEventListener('keydown',e=>{if(mode==='sill'&&!e.repeat){e.preventDefault();skipSill()}});cv.addEventListener('pointerdown',skipSill);
@@ -3212,7 +3217,7 @@ function step(dt){
  for(const q of PL.length?PL:[P]){if(q.down){stepDown(q,dt);continue}as(q,()=>stepPlayer(dt));if(mode!=='play')break;if(!lab)as(q,passBy);q.x=clamp(q.x,here.a+SIZE[worn()][0]/2,here.b-SIZE[worn()][0]/2)}
  for(const i of IN)for(const k in i.edge)delete i.edge[k];if(inShow(P.x)&&!lab)stepShow(dt);if(mode!=='play')return;chatter();
  if(mode!=='play')return;
- for(const f of foes){if(f.hp<=0)continue;const q=nearest(f.x,f.y);if(Math.abs(f.x-q.x)<900){as(q,()=>stepFoe(f,dt));f.x=clamp(f.x,here.a+f.w/2,here.b-f.w/2);if(mode!=='play')return}}
+ for(const f of foes){if(f.hp<=0)continue;const q=nearest(f.x,f.y);if(Math.abs(f.x-q.x)<900){const ox=f.x,oy=f.y;as(q,()=>stepFoe(f,dt));if(f.kind==='guppy'&&!f.champ&&stuckFish(f,f.x,f.y)&&!stuckFish(f,ox,oy)){if(!stuckFish(f,f.x,oy))f.y=oy;else{if(stuckFish(f,ox,f.y))f.y=oy;f.x=ox}}f.x=clamp(f.x,here.a+f.w/2,here.b-f.w/2);if(mode!=='play')return}}
  foes=foes.filter(f=>f.hp>0);
  if(!lab&&!baron)for(const q of alive())for(const[flag,a,b,go,top]of DENS)if(!S[flag]&&q.x>a&&q.x<b&&!(q.y<=top)){
   for(const o of PL)if(o!==q&&!o.down&&o.x<a-60){Object.assign(o,{x:q.x-40,y:q.y,vx:0,vy:0,safe:1,dive:null,rush:null,dashT:0});puff(o.x,o.y-14,14,'#bfe0ff',120);word(o.x,o.y-62,'Dragged along','#bfe0ff',1.8)} // nobody is left outside the gate
@@ -6204,7 +6209,7 @@ function sendHost(n){
   b:baron?Object.fromEntries(Object.entries(baron).filter(([k,v])=>typeof v!=='function'&&!(v instanceof Set)&&k!=='box').map(([k,v])=>[k,r1(v)])):null,
   s:shots.slice(0,24).map(o=>[r1(o.x),r1(o.y),r1(o.vx),r1(o.vy),o.dust?1:0,o.junk??null,o.wave?1:0,o.card||0]),
   c:crumbs.filter(c=>!c.gone&&Math.abs(c.x-focus.x)<900).slice(0,30).map(c=>[c.x|0,c.y|0,c.card||0,c.foil?1:0]),
-  g:film.filter(f=>f.gone&&Math.abs(f.x-focus.x)<1200).map(f=>f.id),t:mode==='talk'&&!$('#talk').hidden?[$('#talk h2').textContent,$('#talk p').textContent]:0,o:lastToast,hr:here.id,gs:gateShut,dr:r1(drain),lt:r1(Math.min(99,time-lit))};
+  g:film.filter(f=>f.gone&&Math.abs(f.x-focus.x)<1200).map(f=>f.id),t:mode==='talk'&&!$('#talk').hidden?[$('#talk h2').textContent,$('#talk p').textContent]:0,o:lastToast,hr:here.id,gs:gateShut,dr:r1(drain),lt:r1(Math.min(99,time-lit)),pl:Math.round(play*100)/100,rc:here.id==='show'?ROPES.map(q=>r1(q.clap)):0};
  for(const f of near){st.f.push(FK.map(k=>r1(f[k])));if(JSON.stringify(st).length>3700){st.f.pop();break}}
  coop.R.presence({st}).catch(()=>{});
 }
@@ -6230,7 +6235,7 @@ function guestStep(dt){
  if(hp.presence.st)applySnap(hp.presence.st,dt);
 }
 function applySnap(st,dt){
- Object.assign(S,st.S);areaIx=st.a;gateShut=st.gs||false;{const m=MAPS.find(m=>m.id===st.hr);if(m&&m!==here){goTo((m.a+m.b)/2);film=FILM.map(([x,y],id)=>({x,y,id,gone:false})).filter(f=>inside(f.x))}}drain=st.dr||0;lit=time-(st.lt??99);const k=Math.min(1,dt*14);
+ Object.assign(S,st.S);if(st.pl!==undefined&&Math.abs(st.pl-play)>.02)play=st.pl;if(st.rc)ROPES.forEach((q,i)=>q.clap=st.rc[i]||0);areaIx=st.a;gateShut=st.gs||false;{const m=MAPS.find(m=>m.id===st.hr);if(m&&m!==here){goTo((m.a+m.b)/2);film=FILM.map(([x,y],id)=>({x,y,id,gone:false})).filter(f=>inside(f.x))}}drain=st.dr||0;lit=time-(st.lt??99);const k=Math.min(1,dt*14);
  st.p.forEach((a,i)=>{const q=PL[i]||(PL[i]=newShrimp(i)),o={};PK.forEach((key,j)=>o[key]=a[j]);const ox=q.x,oy=q.y;Object.assign(q,o);q.dive=o.dive?{}:null;q.rush=o.rush?{}:null;q.art=null;if(Math.hypot(o.x-ox,o.y-oy)<300){q.x=lerp(ox,o.x,k);q.y=lerp(oy,o.y,k)}});
  const byU=new Map(foes.map(f=>[f.u,f]));
  foes=st.f.map(a=>{const o={};FK.forEach((key,j)=>o[key]=a[j]);const f=byU.get(o.u);if(!f)return o;const ox=f.x,oy=f.y;Object.assign(f,o);if(Math.abs(o.x-ox)<200){f.x=lerp(ox,o.x,k);f.y=lerp(oy,o.y,k)}return f});
