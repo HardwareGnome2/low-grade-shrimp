@@ -23,7 +23,7 @@ Use the link above, or open `index.html` in a browser. There is nothing to insta
 | Esc or P | Pause |
 | M | Sound on, music off, sound off |
 
-Old Takeshi turns up along the way, a while after each molt, with one new claw technique at a time. Combos grow from three to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know. He brings Steven, a moss ball, to try it on. Gary sells better goods, at worse prices, the higher your grade.
+Old Takeshi turns up along the way, a while after each molt, with one new claw technique at a time. Combos grow from three to six strikes, the claw changes shape with every grade, and each grade has its own secret art. The pause menu lists the ones you know. He brings Steven, his best student, to try it on. Steven is a moss ball. Nobody has noticed. Gary sells better goods, at worse prices, the higher your grade.
 
 Gamepads work too: plug one in and press any button on it. If a button does the wrong thing, open **Options**, choose **Set up gamepad** and press the buttons you want. The layout is remembered for that gamepad.
 
@@ -41,7 +41,7 @@ Choose **Two players** in the main menu for split screen on one device. Online p
 
 ## Bosses
 
-Every boss and level guardian has three stages. Hits only count while its guard is down: and each of the fifteen level guardians has its own trick for getting there: ring a bell for the blind one, freeze when Grandmother looks, pull the chain on Linda, and so on. The game tells you the trick when you meet them.
+Every boss and level guardian has three stages and its own battle music. Hits only count while its guard is down, and each of the fifteen level guardians has its own trick for getting there: ring a bell for the blind one, freeze when Grandmother looks, pull the chain on Linda, and so on. The game tells you the trick when you meet them.
 
 ## Chapters
 
@@ -78,10 +78,6 @@ Under **Minigames** in the main and pause menus. Each one has a shiny card for t
 
 Only Horse Racing uses crumbs. The tunes in Shrimp Idol are traditional or by Beethoven, and in the public domain.
 
-## Test arena
-
-Choose **Test arena** in the main menu to try combat at any grade, against any enemy level or any of the three bosses. It has a practice dummy, a damage readout, hitboxes, slow motion and an immortal mode. Nothing in it touches your saved game.
-
 ## Changing things
 
 Everything is in `index.html`: drawing, sound and game rules, with no libraries.
@@ -105,6 +101,7 @@ Everything is in `index.html`: drawing, sound and game rules, with no libraries.
 | The Shrimp Shop | `Farm` |
 | Minigames | `Arcade` |
 | Exploration music | `SONGS` |
+| Guardian music | `THEMES` |
 | Boss music | `WAR_CH`, `WAR_TUNE`, `TRACKS` (`duelImp`, `duelKen`) and `score()` |
 
 ## Credits

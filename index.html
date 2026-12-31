@@ -103,20 +103,14 @@ dt{font-weight:600;color:var(--leaf)}dd{margin:0}
 .menu{display:grid;gap:9px;width:min(330px,100%)}.menu button{text-align:left;padding-left:20px}
 #pause{background:#0c3230dd;align-items:center}#pause .menu button{text-align:center;padding-left:18px}
 @media(max-width:960px){#boss{bottom:74px}}
-#lab{position:absolute;right:16px;top:14px;width:236px;background:var(--plate);border-radius:14px;padding:4px 14px;z-index:3;font-size:16px;max-height:calc(100% - 130px);overflow:auto;touch-action:auto}
-#lab summary{min-height:40px;line-height:40px;font-weight:600;cursor:pointer;color:var(--leaf)}
-#lab p{margin:2px 0 4px;color:var(--soft);font-size:15px}
-#lab .g{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-#lab button{flex:1 1 auto;min-height:38px;padding:4px 9px;font-size:15px;border-radius:8px}
 #combo{position:absolute;left:22px;top:132px;pointer-events:none;text-shadow:0 2px 10px #06201e;transform-origin:left top}
 #combo b{font:700 52px/1 "Grenze Gotisch",Georgia,serif;color:#ffd45c}#combo span{display:block;font-size:20px;line-height:1.1}
 .vol{display:grid;grid-template-columns:auto minmax(0,190px);gap:2px 14px;align-items:center;font-size:17px}
 .vol input{width:100%;min-width:0;height:36px;accent-color:var(--red);touch-action:auto}
 #pause dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;margin:0;font-size:17px;max-width:30em}
-#lab button.on{background:var(--leaf);color:#12302c}
 #menuBtn{position:absolute;right:158px;bottom:16px;font-size:15px;padding:6px 14px;background:var(--plate);z-index:3}
 .touch #menuBtn{bottom:auto;top:108px;right:152px}
-@media(max-width:640px){.touch #menuBtn{top:150px}.touch #lab{top:202px;width:200px;max-height:calc(100% - 460px)}}
+@media(max-width:640px){.touch #menuBtn{top:150px}}
 #end{background:#0c3230ee;align-items:center;text-align:center}
 #end h1{font-size:clamp(38px,6vw,68px)}
 #end p{margin:0;max-width:32em;font-size:20px}
@@ -180,7 +174,7 @@ dt{font-weight:600;color:var(--leaf)}dd{margin:0}
 #got{position:absolute;right:18px;bottom:78px;width:146px;z-index:7;pointer-events:none;text-align:center;font-weight:600;text-shadow:0 1px 5px #06201e;transition:transform .35s,opacity .35s;transform:translateX(185px);opacity:0}#got.on{transform:none;opacity:1}#got .card{margin-bottom:6px}
 body:has(#album:not([hidden])) :is(#mute,#got){display:none}
 .farmBtn{--i:var(--grow)}.arcBtn{--i:var(--dice)}
-#arcade{position:absolute;inset:0;z-index:6;touch-action:none}body.arcade :is(#title,#pause,#hud,#hud2,#goal,#menuBtn,#mute,#boss,#combo,#pad,#stickZone,#lab){display:none!important}body.arcade :is(#toast,#got){z-index:9}
+#arcade{position:absolute;inset:0;z-index:6;touch-action:none}body.arcade :is(#title,#pause,#hud,#hud2,#goal,#menuBtn,#mute,#boss,#combo,#pad,#stickZone){display:none!important}body.arcade :is(#toast,#got){z-index:9}
 #arcField{position:absolute;inset:0;touch-action:none}#arcHall{position:absolute;inset:0;background:#0c3230;overflow:auto;padding:18px 26px 26px;touch-action:pan-y}#arcade:not([data-st=lobby]) #arcHall,#arcade[data-st=lobby] :is(#arcPanel),#arcade:not([data-st=run]) #arcLeave,#arcade[data-st=run] #arcPanel{display:none}
 #arcHall header{display:flex;align-items:center;gap:18px;padding-bottom:14px}#arcHall h1{font-size:clamp(32px,5vw,52px)}#arcStat{flex:1;margin:0;color:var(--soft)}
 #arcList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1500px}@media(max-width:1000px){#arcList{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#arcList{grid-template-columns:minmax(0,1fr)}}
@@ -210,7 +204,7 @@ body:has(#album:not([hidden])) :is(#mute,#got){display:none}
 .ghost{position:fixed;width:110px;z-index:9;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg);box-shadow:0 8px 24px #0009;border:2px solid #ffd45c}.ghost.in{opacity:0}
 .gr{float:right;background:#2b5d54;border-radius:5px;padding:0 6px;font-size:14px}.gS{background:#a8831c}.gSS{background:#b8502a}.gSSS{background:linear-gradient(90deg,#b82a5a,#7a3ac0)}.gC{background:#5a5a50}
 #farmPane .offer.has{grid-template-columns:92px minmax(0,1fr);column-gap:10px;align-items:start}#farmPane .offer.has .pic{grid-row:span 3}
-#farmTick{display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap;color:#ffd45c}#farmTick[hidden]{display:none}#farmTick input{width:120px;accent-color:#ffd45c;touch-action:auto}#farmTick b{min-width:3.6em}
+
 #farmPane blockquote{margin:2px 0 8px;padding:8px 12px;border-left:4px solid #c08a3e;background:#123f3a;border-radius:0 10px 10px 0;font-style:italic}
 #farmPane .selbar{position:sticky;top:0;background:var(--plate);padding-bottom:4px;z-index:1;border-bottom:1px solid #23544c}
 #farmPane .perks{margin:4px 0;padding-left:18px}#farmPane .perks li{color:var(--soft);margin:3px 0}#farmPane .perks li.on{color:var(--foam)}#farmPane .perks li.on b{color:#ffd45c}
@@ -227,8 +221,6 @@ body:has(:is(#album,#farm):not([hidden])) :is(#title,#pause){visibility:hidden}
 body:has(#map:not([hidden])) #mute{display:none}
 /* Menus cover the whole screen, so the sound button moves on top of them */
 body:has(:is(#title,#pause):not([hidden])) #mute{z-index:6;top:16px;bottom:auto}
-#adminGate{width:min(440px,100%);display:grid;gap:6px}#adminGate input{flex:1;font:600 20px/1 Grenze,Georgia,serif;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid #2b5d54;background:#0c3230;color:var(--foam);touch-action:auto;user-select:text;-webkit-user-select:text}#adminSay{font-size:16px;margin:0;color:var(--soft)}
-#admin{width:min(440px,100%);display:grid;gap:8px}#admin .g{display:flex;flex-wrap:wrap;gap:7px}#admin button{font-size:16px;padding:6px 13px}#admin button[aria-pressed=true]{background:var(--leaf);color:#12302c}#admin p{font-size:16px;margin:0}
 #map .node{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:none;padding:0}#map .node:disabled{opacity:1}
 #mapCard{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));background:var(--plate);border-radius:16px;padding:12px 20px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center}
 #mapCard h2{font-size:28px;color:var(--leaf)}#mapCard p{margin:0;font-size:17px;min-height:2.7em}#mapParts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}#mapParts[hidden]{display:none}#mapParts button{font-size:16px;padding:6px 12px;line-height:1.15;text-align:left}#mapParts small{display:block;font-size:13px;opacity:.8}#mapParts [aria-pressed=true]{background:var(--leaf);color:#0c3230}
@@ -251,7 +243,7 @@ body:has(:is(#title,#pause):not([hidden])) #mute{z-index:6;top:16px;bottom:auto}
 #money,.cost{--i:var(--crumb)}#money::before,.cost::before{background:var(--crumb) center/contain no-repeat;-webkit-mask:none;mask:none}
 #net{--i:var(--net)}#boss{--i:var(--skull)}
 #menuBtn{--i:var(--menu)}#mute{--i:var(--sound)}#mute[data-s="1"]{--i:var(--fx)}#mute[data-s="2"]{--i:var(--mute)}
-#go,#resume{--i:var(--play)}#again{--i:var(--again)}#labBtn{--i:var(--flask)}.optBtn{--i:var(--sliders)}#devBtn{--i:var(--key)}.padSet{--i:var(--pad)}.padRum{--i:var(--buzz)}#mapBtn{--i:var(--map)}.albumBtn{--i:var(--cards)}.filmBtn{--i:var(--pages)}#quit{--i:var(--home)}
+#go,#resume{--i:var(--play)}#again{--i:var(--again)}.optBtn{--i:var(--sliders)}.padSet{--i:var(--pad)}.padRum{--i:var(--buzz)}#mapBtn{--i:var(--map)}.albumBtn{--i:var(--cards)}.filmBtn{--i:var(--pages)}#quit{--i:var(--home)}
 #pad button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1}#pad button[hidden]{display:none}
 #pad button::before{width:24px;height:24px;margin:0 0 3px}
 #pad [data-k=left],#pad [data-k=right],#pad [data-k=up],#pad [data-k=down],#pad [data-k=jump]{--i:var(--arrow)}
@@ -324,7 +316,7 @@ body:has(#talk:not([hidden])>#shop:not([hidden])) #got{top:12px;bottom:auto;righ
 .lefty #stickZone{left:auto;right:0}
 .lefty #pad [style*="right:14px"]{right:auto!important;left:14px}.lefty #pad [style*="right:82px"]{right:auto!important;left:82px}
 .phone.bigtext #talk p{font-size:21px}.phone.bigtext :is(#goal,#money,#net,#hud2,#toast small,#shop em,#talk small){font-size:16px}
-.bigtext #talk p{font-size:25px}.bigtext #talk h2{font-size:30px}.bigtext :is(#talk small,#shop em,#goal,#lab p,.vol){font-size:20px}.bigtext :is(#toast small,#mapCard p,#title p,#end p,#pause p,#pause dl,#got){font-size:23px}.bigtext :is(#money,#net,#hud2){font-size:21px}.bigtext #farm :is(p,li,button,#farmStat,#farmLog){font-size:19px}.bigtext .opt{font-size:21px}.bigtext .opt small,.bigtext #optGrid p{font-size:18px}
+.bigtext #talk p{font-size:25px}.bigtext #talk h2{font-size:30px}.bigtext :is(#talk small,#shop em,#goal,.vol){font-size:20px}.bigtext :is(#toast small,#mapCard p,#title p,#end p,#pause p,#pause dl,#got){font-size:23px}.bigtext :is(#money,#net,#hud2){font-size:21px}.bigtext #farm :is(p,li,button,#farmStat,#farmLog){font-size:19px}.bigtext .opt{font-size:21px}.bigtext .opt small,.bigtext #optGrid p{font-size:18px}
 </style>
 </head>
 <body>
@@ -350,20 +342,13 @@ body:has(#talk:not([hidden])>#shop:not([hidden])) #got{top:12px;bottom:auto;righ
 </div>
 <button id="menuBtn" hidden>Menu</button>
 <button id="mute">Sound on</button>
-<details id="lab" open hidden><summary>Test tools, never saved</summary>
- <p>Your grade</p><div class="g" id="labGrade"></div>
- <p>Enemy level (new species at 3 and 5)</p><div class="g" id="labLevel"></div>
- <p>Drop in</p><div class="g" id="labSpawn"></div>
- <p>Rules</p><div class="g" id="labRules"></div>
- <p id="labRead"></p>
-</details>
 
 <div id="talk" hidden><h2></h2><p></p><div id="shop" hidden></div><small></small></div>
 
 <section id="title" class="veil">
  <h1>Prawn to Be Wild</h1>
  <p>You are a C-grade crystal shrimp in a neglected tank. Eat, pinch, molt and rise, until somebody finally notices. May contain traces of horse.</p>
- <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button class="albumBtn">The Stock List</button><button class="filmBtn">Cutscenes</button><button class="farmBtn">The Shrimp Shop</button><button class="arcBtn">Minigames</button><button id="labBtn">Test arena</button><button id="coopBtn" aria-expanded="false">Two players</button><button class="optBtn">Options</button></div>
+ <div class="menu" id="mainMenu"><button class="main" id="go">New game</button><button id="again" hidden>Start over</button><button class="albumBtn">The Stock List</button><button class="filmBtn">Cutscenes</button><button class="farmBtn">The Shrimp Shop</button><button class="arcBtn">Minigames</button><button id="coopBtn" aria-expanded="false">Two players</button><button class="optBtn">Options</button></div>
  <div id="coop" hidden>
   <p>Two shrimp, one tank, one shared grade. You molt together, or not at all.</p>
   <div class="row"><button id="coopLocal">Split screen, this device</button></div>
@@ -395,11 +380,6 @@ body:has(#talk:not([hidden])>#shop:not([hidden])) #got{top:12px;bottom:auto;righ
   <section><h2>Touch</h2><div id="opt-touch"></div></section>
   <section><h2>Keyboard</h2><div id="opt-keys"></div><div class="row"><button id="keyReset" hidden>Back to the usual keys</button></div><p>Press a key's name to change it. Esc or P pauses. M changes the sound.</p></section>
   <section><h2>Gamepad</h2><p id="padHelp">Plug one in and press any button on it</p><div class="row"><button class="padSet" hidden>Set up gamepad</button><button class="padRum" hidden></button></div></section>
-  <section id="devBox"><h2>Developer</h2>
-   <form id="adminGate"><label for="adminPass">Code</label><div class="row"><input id="adminPass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Unlock</button></div><p id="adminSay" class="fine" aria-live="polite">Staff only. The staff is one snail, and he is not telling.</p></form>
-   <div class="menu"><button id="devBtn" aria-expanded="false" hidden>Developer tools</button></div>
-   <div id="admin" hidden></div>
-  </section>
  </div>
 </section>
 
@@ -410,7 +390,7 @@ body:has(#talk:not([hidden])>#shop:not([hidden])) #got{top:12px;bottom:auto;righ
 
 <section id="storyBox" aria-label="Card story" hidden><canvas id="storyCv"></canvas><p id="storyText" class="sr" aria-live="polite"></p><div id="storyNav"><button id="storyClose">Close</button></div></section>
 <section id="farm" aria-label="The Shrimp Shop" hidden>
- <header><h1>The Shrimp Shop</h1><p id="farmStat"></p><label id="farmTick" hidden>Tick speed <input type="range" min="0" max="8" step="1" value="1"><b></b></label><button id="farmBack">Back</button></header>
+ <header><h1>The Shrimp Shop</h1><p id="farmStat"></p><button id="farmBack">Back</button></header>
  <div id="farmView"><div id="farmTanks" role="tablist" aria-label="Tanks"></div><canvas id="farmCv" aria-label="The tank. Tap a shrimp to choose it."></canvas></div>
  <div id="farmSide"><nav id="farmTabs"></nav><div id="farmPane" aria-live="polite"></div><ol id="farmLog"></ol></div>
 </section>
@@ -727,13 +707,7 @@ function garyFavour(){
  return false;
 }
 /* ---------- State ---------- */
-let lab=false;const rules={god:false,slow:false,boxes:false,ki:true};let labLv=1,dealt=[],taken=0;
-// Admin tools play on a copy of the save and the cards, so the real ones are never touched
-const ADMINKEY='low-grade-shrimp-admin';
-// The admin password is kept as a hash. This only stops the curious: anyone who can edit the page can get past it.
-const GATE=809873686571407,gateHash=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(const ch of'little guy:'+t.trim().toLowerCase()){const c=ch.charCodeAt(0);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return 4294967296*(2097151&b)+(a>>>0)};
-let admin={on:false,grade:-1};try{admin={...admin,...JSON.parse(localStorage.getItem(ADMINKEY))}}catch{}if(admin.pass!==GATE)admin.on=false;
-const slot=k=>admin.on?k+'-admin':k,stored=k=>JSON.parse(localStorage.getItem(slot(k))??localStorage.getItem(k)),cheat=k=>lab?rules[k]:admin.on&&!!admin[k];
+const lab=false,dealt={push(){}},stored=k=>JSON.parse(localStorage.getItem(k));
 const BX=()=>lab?2000:0; // the Baron's arena, shifted into the quarantine tank
 let mode='title',time=0,play=0,foes=[],film=[],crumbs=[],shots=[],bits=[],words=[],baron=null,gateShut=false;
 let S,P,cam={x:90,y:1200,z:1.5},PL=[],cams=[],coop=null,OX=0,OY=0,shake=0,stop=0,areaIx=-1,feedAt=50,hintAt=0;
@@ -750,7 +724,7 @@ function moltHere(x){
 }
 const maxHp=()=>coop?.mode==='guest'&&S.mh?S.mh:4+S.stage+S.hpUp+perk('residents')+perk('cr'), worn=()=>P.tiny?0:S.stage, power=()=>1+worn()+S.atk+perk('vermin');
 const KEY='low-grade-shrimp-1'; // the game's first name, kept so old saves still load
-const save=()=>{if(gone||lab||coop?.mode==='guest')return;try{S.play=play;localStorage.setItem(slot(KEY),JSON.stringify(S))}catch{}};
+const save=()=>{if(gone||lab||coop?.mode==='guest')return;try{S.play=play;localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const plain=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 // Saves from before the maps grew: every place in them moves along with the ground it stood on
 const GREW=[[1440,2200],[3240,2600],[4770,2200],[11640,2000],[14830,1900],[19870,2400],[24345,2400],[29130,2600],[32900,2600],[36450,2600]],
@@ -797,7 +771,7 @@ function populate(){
 }
 // Enemies keep pace with your grade, so old haunts fill with new species
 const levelOf=i=>{const a=SPAWNS[i][3];if(a==='champ')return Math.min(6,Math.max(SPAWNS[i][6].lv-(S.stage?0:1),S.stage+1));return a==='elite'?Math.min(6,S.stage+2):clamp(S.stage+a-2,a,6)};
-function hatch(i){const a=SPAWNS[i],c=a[6],f=mk(a[0],a[1],a[2],levelOf(i),a[4],a[5],a[3]==='elite'||!!c);f.id=i;if(c){if(c.id==='knotty'){f.w=84;f.h=44}f.champ=c.id;f.title=c.name;f.hp=f.max=Math.round([90,170,260,360,480][S.stage]*(.8+c.lv*.05));for(const k of['k','w','h'])f[k]*=1.3;if(BUILD[c.id]){[f.w,f.h]=BUILD[c.id];f.k=1.4}}return f}
+function hatch(i){const a=SPAWNS[i],c=a[6],f=mk(a[0],a[1],a[2],levelOf(i),a[4],a[5],a[3]==='elite'||!!c);f.id=i;if(c){if(c.id==='knotty'){f.w=84;f.h=44}f.champ=c.id;f.title=c.name;f.hp=f.max=Math.round([90,170,260,360,480][S.stage]*(.8+c.lv*.05)*STURDY);for(const k of['k','w','h'])f[k]*=1.3;if(BUILD[c.id]){[f.w,f.h]=BUILD[c.id];f.k=1.4}}return f}
 function restock(){
  SPAWNS.forEach((a,i)=>{if(S.dead[i]&&inside(a[1])&&play>=S.dead[i]&&!(a[6]&&S[a[6].id])&&Math.abs(a[1]-P.x)>850&&!(sensei&&Math.abs(a[1]-sensei.x)<350)){delete S.dead[i];foes.push(hatch(i))}});
  for(const f of film)if(f.gone&&play>=(S.eaten[f.id]||0)&&Math.abs(f.x-P.x)>700)f.gone=false;
@@ -941,6 +915,117 @@ const WAR_CH=[[38,62,65,69],[38,62,65,69],[34,62,65,70],[36,60,64,67],[38,62,65,
 const WAR_TUNE=[[[0,74,6],[6,77,2],[8,81,8]],[[0,79,3],[3,77,3],[6,76,2],[8,77,4],[12,74,4]],[[0,74,6],[6,77,2],[8,82,8]],[[0,81,3],[3,79,3],[6,77,2],[8,79,8]],[[0,81,6],[6,79,2],[8,86,8]],[[0,84,3],[3,82,3],[6,81,2],[8,82,8]],[[0,82,4],[4,81,4],[8,79,4],[12,77,4]],[[0,76,8],[8,73,4],[12,76,4]]];
 const SWOON_TUNE=[[[0,81,4],[4,86,4],[8,85,2],[10,83,2]],[[0,81,6],[6,78,6]],[[0,79,4],[4,83,4],[8,81,2],[10,79,2]],[[0,78,6],[6,76,6]]];
 const SWOON_CH=[[38,62,66,69],[35,62,66,71],[43,62,67,71],[45,61,64,67]];
+/* A battle piece for every guardian. n: steps in a bar. Each section has four chords (bass, then the tones), a tune
+   ('step note length' per bar) and lines: [instrument, kind, pattern, volume, length or pitch, octave shift].
+   Kinds: d drum, b steps above the bass note (hex), c the whole chord, a one chord tone. A list of patterns goes round bar by bar. */
+const THEMES={
+ // Big Gerald: a music box that has been wound too far
+ w0:{bpm:138,n:12,A:{lead:['kalimba'],also:'marimba',ch:[[36,60,64,67],[33,57,60,64],[41,57,60,65],[43,59,62,67]],
+   t:['0 76 2,2 77 1,3 79 3,6 84 2,8 83 1,9 79 3','0 81 2,2 79 1,3 76 3,6 72 2,8 74 1,9 76 3','0 77 2,2 79 1,3 81 3,6 84 2,8 81 1,9 77 3','0 79 2,2 77 1,3 74 3,6 71 2,8 74 1,9 67 3'],
+   l:[['tuba','b','0.....7.....',.22,3],['uke','c','...x.....x..',.045],['kick','d','x.....x.....',.5],['clap','d','...x.....x..',.12],['hat','d','x.xx.xx.xx.x',.035]]},
+  B:{lead:['horn'],also:'kalimba',ch:[[36,60,63,67],[32,56,60,63],[41,56,60,65],[43,59,62,65]],
+   t:['0 75 3,3 75 3,6 79 2,8 77 1,9 75 3','0 72 3,3 72 3,6 75 2,8 74 1,9 72 3','0 77 2,2 75 1,3 77 3,6 80 2,8 79 1,9 77 3','0 79 2,2 78 1,3 79 3,6 83 6'],
+   l:[['chug','b','0.00.00.00.0',.32],['tuba','b','0.....0.....',.2,4],['kick','d','x..x..x..x..',.55],['crack','d','......x.....',.34],['hat','d','x.xx.xx.xx.x',.05]]}},
+ // Auntie Polyp: a tango, very close, no way out
+ w1:{bpm:118,n:16,A:{lead:['reed'],also:'strings',ch:[[33,57,60,64],[38,57,62,65],[40,56,59,62],[33,57,60,64]],
+   t:['0 76 3,3 75 1,4 76 4,8 72 3,11 71 1,12 69 4','0 77 3,3 76 1,4 74 4,8 81 4,12 77 4','0 76 3,3 74 1,4 71 4,8 68 3,11 71 1,12 74 4','0 72 3,3 71 1,4 69 8'],
+   l:[['tuba','b','0..0..7.0..0..7.',.2,2],['pizz','c','0...x.x.....x.x.',.05],['strings','c','x...x...x...x.x.',.02,1],['snare','d','x..o..x.....x.oo',.16],['kick','d','x.......x.......',.45]]},
+  B:{lead:['strings'],also:'brass',ch:[[41,57,60,65],[43,59,62,67],[36,60,64,67],[40,56,59,62]],
+   t:['0 81 6,6 84 2,8 81 4,12 77 4','0 79 6,6 83 2,8 79 4,12 74 4','0 76 6,6 79 2,8 84 4,12 79 4','0 80 4,4 76 4,8 74 4,12 71 4'],
+   l:[['tuba','b','0..0..7.0..0..7.',.2,2],['guitar','b','0.......0.......',.24,3],['cembalo','a','1.2.3.2.1.2.3.2.',.03,1,12],['crack','d','....x.......x...',.3],['kick','d','x..x..x.x..x..x.',.5],['snare','d','..............oo',.16]]}},
+ // Old Knotty: a swamp blues, dug up from below
+ knotty:{v:1.1,bpm:96,n:12,A:{lead:['horn'],also:'reed',ch:[[40,56,62,64],[33,55,61,64],[40,56,62,64],[35,57,63,66]],
+   t:['0 64 2,2 67 1,3 69 2,5 70 1,6 71 5','0 69 2,2 67 1,3 64 2,5 62 1,6 64 5','0 64 2,2 67 1,3 69 2,5 70 1,6 71 2,8 74 1,9 76 3','0 75 3,3 74 2,5 71 1,6 69 2,8 67 1,9 66 3'],
+   l:[['chug','b','0.07.79.97.7',.32],['tuba','b','0.....0.....',.18,3],['kick','d','x....ox.....',.55],['crack','d','...x.....x..',.3],['hat','d','x.xx.xx.xx.x',.05]]},
+  B:{lead:['reed','horn'],also:'horn',ch:[[33,55,61,64],[33,55,61,64],[40,56,62,64],[35,57,63,66]],
+   t:['0 76 5,6 79 2,8 76 1,9 73 3','0 74 2,2 73 1,3 69 3,6 67 2,8 69 1,9 64 3','0 71 5,6 74 2,8 71 1,9 67 3','0 69 2,2 70 1,3 71 3,6 75 6'],
+   l:[['chug','b','0.07.7a.a7.7',.32],['horn','c','..x.....x...',.026,1],['bass','b','0.....7.....',.2,4],['kick','d','x.....x..x..',.55],['crack','d','...x.....x..',.34],['clap','d','...x.....x..',.12]]}},
+ // The Pale One: five beats in the dark, and a ping that comes back
+ w2:{v:1.1,bpm:132,n:20,A:{lead:['flute'],also:'choir',ch:[[38,57,62,65],[39,58,63,67],[38,57,62,65],[36,55,60,63]],
+   t:['0 74 6,8 75 4,12 74 6','0 79 6,8 77 4,12 75 6','0 74 4,4 77 4,8 81 8','0 79 4,4 77 4,8 75 4,12 72 6'],
+   l:[['strings','b','0.c.7.c.0.c.0.c.7.c.',.034,1],['bass','b','0...........0...7...',.2,4],['kalimba','a','3...................',.12,1,24],['drum','d','x.....x...x.....x...',.4,62],['tick','d','....x.......x.....x.',.12,900]]},
+  B:{lead:['choir'],also:'brass',ch:[[43,58,62,67],[39,58,63,67],[36,55,60,63],[38,57,62,66]],
+   t:['0 82 8,12 79 6','0 82 4,4 79 4,8 75 10','0 84 8,8 82 4,12 79 6','0 78 4,4 81 4,8 86 10'],
+   l:[['chug','b','0.0.7.0.0.7.0.0.7.7.',.32],['bass','b','0...........0...7...',.2,4],['strings','a','1.2.3.2.1.2.3.2.3.2.',.03,1,12],['kick','d','x.....x...x.....x...',.55],['crack','d','....x.......x.....x.',.28],['hat','d','x.x.x.x.x.x.x.x.x.x.',.035]]}},
+ // Mother Hydra: two heads, two tunes, one argument
+ mother:{bpm:140,n:16,A:{lead:['reed','flute'],also:'kalimba',ch:[[40,55,59,64],[38,57,62,66],[40,55,59,64],[36,55,60,64]],
+   t:['0 64 2,2 67 2,4 71 2,6 69 2,8 67 2,10 64 4','0 78 2,2 81 2,4 86 2,6 83 2,8 81 2,10 78 4','0 64 2,2 67 2,4 71 2,6 74 2,8 76 6','0 84 2,2 83 2,4 79 2,6 76 2,8 79 6'],
+   l:[['drum','d','x..x..x.x..x.xx.',.42,78],['drum','d','..o.x.o...o.x.oo',.26,220],['tick','d','x.x.x.x.x.x.x.x.',.07,5200],['bass','b','0.....0.7.....0.',.2,3],['marimba','a','1.3.2.3.1.3.2.3.',.07]]},
+  B:{lead:['flute','flute'],also:'brass',ch:[[33,57,60,64],[36,55,60,64],[43,59,62,67],[35,59,63,66]],
+   t:['0 81 3,3 79 3,6 76 2,8 72 3,11 74 3,14 76 2','0 79 3,3 76 3,6 72 2,8 76 8','0 83 3,3 81 3,6 79 2,8 74 3,11 76 3,14 79 2','0 78 3,3 75 3,6 71 2,8 75 8'],
+   l:[['drum','d','x..x..x.x..x..x.',.46,70],['drum','d','....x..o....x.xo',.32,200],['chug','b','0..0..0.0..0..7.',.3],['choir','c','x...............',.03,15],['hat','d','x.xxx.xxx.xxx.xx',.035]]}},
+ // Fang: seven eighths, a typewriter and a deadline
+ w3:{v:1.35,bpm:144,n:14,A:{lead:['marimba'],also:'pizz',ch:[[38,57,62,65],[36,55,60,64],[34,58,62,65],[33,57,61,64]],
+   t:['0 74 1,1 74 1,2 77 2,4 81 2,6 79 1,7 77 1,8 76 2,10 77 2,12 74 2','0 72 1,1 72 1,2 76 2,4 79 2,6 77 1,7 76 1,8 74 2,10 76 2,12 72 2','0 70 1,1 70 1,2 74 2,4 77 2,6 76 1,7 74 1,8 77 2,10 82 2,12 81 2','0 81 2,2 79 2,4 76 2,6 73 2,8 76 2,10 69 4'],
+   l:[['tick','d',['x.xxx.x.xx.x.x','xx.x.xxx.x.xx.'],.13,3300],['kalimba','a',['','','','............3.'],.14,1,24],['pizz','b','0...7...0.7.c.',.18,1],['kick','d','x.......x.....',.5],['snare','d','....x.......x.',.15]]},
+  B:{lead:['strings'],also:'marimba',ch:[[43,58,62,67],[38,57,62,65],[43,58,62,67],[33,57,61,64]],
+   t:['0 82 4,4 79 4,8 74 2,10 79 4','0 81 4,4 77 4,8 74 2,10 77 4','0 82 4,4 86 4,8 82 2,10 79 4','0 81 2,2 79 2,4 76 2,6 73 2,8 69 6'],
+   l:[['chug','b','0.000.000.0.00',.32],['bass','b','0.......0.....',.18,5],['tick','d','x.xxx.x.xx.x.x',.11,3300],['kick','d','x..x....x..x..',.55],['crack','d','....x.......x.',.32],['marimba','a','1.2.3.2.1.2.3.',.07,1,12]]}},
+ // The Blob: a polka for somebody who has eaten the band
+ blob:{v:0.78,bpm:116,n:16,sw:.2,A:{lead:['horn'],also:'marimba',ch:[[34,58,62,65],[34,58,62,65],[41,57,60,63],[34,58,62,65]],
+   t:['0 74 2,2 77 2,4 82 3,8 81 2,10 82 2,12 77 3','0 74 2,2 77 2,4 82 3,8 86 4,12 82 3','0 81 2,2 79 2,4 77 2,6 75 2,8 72 2,10 75 2,12 81 3','0 82 3,4 77 3,8 70 4'],
+   l:[['tuba','b','0...7...0...7...',.3,2.4],['horn','c','..x...x...x...x.',.022,.8],['kick','d','x...x...x...x...',.42],['snare','d','..o...o...o...oo',.14],['drum','d','............x...',.24,48]]},
+  B:{lead:['whistle'],also:'horn',ch:[[39,58,63,67],[34,58,62,65],[36,58,60,64],[41,57,60,63]],
+   t:['0 79 4,4 75 2,6 79 2,8 82 6','0 77 4,4 74 2,6 77 2,8 82 6','0 76 4,4 72 2,6 76 2,8 79 4,12 82 3','0 81 2,2 82 2,4 81 2,6 79 2,8 77 2,10 75 2,12 72 3'],
+   l:[['tuba','b','0...7...0...7.b.',.3,2.4],['uke','c','..x...x...x...x.',.05],['reed','c','..x...x...x...x.',.012,1],['kick','d','x...x...x...x...',.5],['clap','d','....x.......x...',.17],['hat','d','x.x.x.x.x.x.x.x.',.04]]}},
+ // The Green Uncle: a sea shanty from the end of the wedding
+ w4:{bpm:126,n:12,A:{lead:['reed'],also:'flute',ch:[[38,57,62,65],[36,55,60,64],[38,57,62,65],[33,57,60,64]],
+   t:['0 74 2,2 74 1,3 74 2,5 76 1,6 77 2,8 76 1,9 74 3','0 72 2,2 72 1,3 72 2,5 74 1,6 76 2,8 74 1,9 72 3','0 74 2,2 76 1,3 77 2,5 79 1,6 81 3,9 81 3','0 79 2,2 77 1,3 76 2,5 74 1,6 72 2,8 71 1,9 69 3'],
+   l:[['tuba','b','0.....7.....',.2,3],['reed','c','...x.....x..',.013,1.5],['drum','d','x.....x.....',.45,58],['clap','d','...x.....x..',.15],['snare','d','x.oo.oo.oo.o',.06]]},
+  B:{lead:['whistle'],also:'strings',ch:[[41,57,60,65],[36,55,60,64],[38,57,62,65],[33,57,60,64]],
+   t:['0 81 3,3 84 3,6 81 2,8 79 1,9 77 3','0 79 3,3 84 3,6 79 2,8 77 1,9 76 3','0 77 2,2 79 1,3 77 2,5 76 1,6 74 3,9 81 3','0 76 2,2 74 1,3 72 2,5 71 1,6 69 6'],
+   l:[['guitar','b','0.....0.....',.24,3],['tuba','b','0..7..0..7..',.18,2],['choir','c','x.....x.....',.028,5],['kick','d','x..o..x..o..',.52],['crack','d','...x.....x..',.26],['hat','d','x.xx.xx.xx.x',.045]]}},
+ // The Butler: a harpsichord study, served hot
+ w5:{v:1.3,bpm:150,n:16,A:{lead:['cembalo'],also:'pizz',lv:2,ch:[[43,58,62,67],[36,60,63,67],[38,57,62,66],[43,58,62,67]],
+   t:['0 79 2,2 78 2,4 79 1,5 81 1,6 82 2,8 79 2,10 74 2,12 70 2,14 74 2','0 75 2,2 74 2,4 75 1,5 77 1,6 79 2,8 75 2,10 72 2,12 67 2,14 72 2','0 74 1,1 76 1,2 78 2,4 81 2,6 79 1,7 78 1,8 78 2,10 74 2,12 69 2,14 74 2','0 70 2,2 69 2,4 67 4,8 79 4,12 82 3'],
+   l:[['pizz','b','0...7...c...7...',.2,1],['bass','b','0...7...c...7...',.17,2.5],['strings','c','x.......x.......',.026,5],['tick','d','x.x.x.x.x.x.x.x.',.08,2400],['kick','d','x.......x.......',.45],['snare','d','....x.......x...',.12]]},
+  B:{lead:['strings'],also:'brass',lv:1.3,ch:[[39,58,63,67],[34,58,62,65],[36,60,63,67],[38,57,62,66]],
+   t:['0 87 4,4 86 2,6 84 2,8 82 4,12 79 4','0 86 4,4 84 2,6 82 2,8 77 4,12 74 4','0 84 4,4 82 2,6 79 2,8 75 4,12 79 4','0 78 4,4 81 4,8 84 4,12 81 4'],
+   l:[['cembalo','a','1232123212321232',.028,1,12],['chug','b','0.000.000.000.00',.3],['bass','b','0...............',.18,12],['kick','d','x.x...x.x.x...x.',.52],['crack','d','....x.......x...',.32],['hat','d','x.x.x.x.x.x.x.x.',.045]]}},
+ // The Lodger: smoky, late, and not on the lease
+ w6:{bpm:126,n:16,sw:.32,A:{lead:['horn'],also:'marimba',ch:[[40,55,59,64],[36,55,60,64],[33,57,60,64],[35,57,63,66]],
+   t:['2 71 1,3 70 1,4 71 4,10 67 2,12 64 4','2 72 1,3 71 1,4 72 4,10 67 2,12 64 4','2 76 1,3 75 1,4 76 4,10 72 2,12 69 4','0 75 3,3 78 3,6 81 2,8 78 2,10 75 2,12 71 3'],
+   l:[['pizz','b','0...7...c...7...',.24,1],['bass','b','0...7...c...7...',.16,2.5],['hat','d','x...x.x.x...x.x.',.06],['snare','d','....x..o....x...',.1],['marimba','c','......x.......x.',.04]]},
+  B:{lead:['reed'],also:'brass',ch:[[33,57,60,64],[40,55,59,64],[42,57,60,64],[35,57,63,66]],
+   t:['0 84 6,6 81 2,8 76 6','0 83 6,6 79 2,8 76 6','0 81 3,3 78 3,6 76 2,8 72 6','0 81 2,2 78 2,4 75 2,6 71 2,8 78 6'],
+   l:[['tuba','b','0.0.7.0.0.0.7.7.',.2,1.5],['horn','c','x.....x.........',.03,1.3],['kick','d','x.....x.x.......',.5],['crack','d','....x.......x...',.28],['hat','d','x.x.x.x.x.x.x.x.',.055],['chug','b','0.....0.0.......',.3]]}},
+ // Grandmother Polyp: slow, enormous, and still knitting
+ w7:{bpm:84,n:16,A:{lead:['brass'],also:'choir',ch:[[36,60,63,67],[32,56,60,63],[41,56,60,65],[31,59,62,67]],
+   t:['0 75 6,6 74 2,8 72 8','0 75 4,4 77 4,8 80 8','0 80 4,4 77 4,8 72 8','0 74 8,8 71 8'],
+   l:[['guitar','b','0.......0.0.....',.3,3.5],['reed','c','x...............',.013,15],['bass','b','0...............',.2,13],['kick','d','x.....x.x.......',.62],['crack','d','........x.......',.36],['tick','d','x.xox.xox.xox.xo',.12,5600],['crash','d',['x...............','','',''],.12]]},
+  B:{lead:['choir'],also:'brass',lv:1.5,ch:[[36,60,63,67],[34,58,62,65],[32,56,60,63],[31,59,62,67]],
+   t:['0 84 8,8 79 8','0 82 8,8 77 8','0 80 4,4 79 4,8 75 8','0 79 6,6 77 2,8 74 4,12 71 4'],
+   l:[['chug','b','0.0.0.0.0.0.0.0.',.34],['guitar','b','0...............',.28,6],['cembalo','a','1.2.3.2.1.2.3.2.',.045,1,12],['bass','b','0...............',.2,13],['kick','d','xxx.xxx.xxx.xxx.',.42],['crack','d','........x.......',.38],['tick','d','x.xox.xox.xox.xo',.1,5600]]}},
+ // Linda: she went round the bend, and there was a dance floor
+ w8:{bpm:122,n:16,A:{lead:['strings'],also:'brass',lv:1.4,ch:[[41,56,60,65],[37,56,61,65],[39,58,63,67],[36,55,60,64]],
+   t:['0 84 2,3 82 1,4 80 2,6 77 2,10 80 2,12 84 3','0 85 2,3 84 1,4 80 2,6 77 2,10 80 2,12 85 3','0 87 2,3 85 1,4 82 2,6 79 2,10 82 2,12 87 3','0 88 4,4 84 4,8 79 2,10 76 2,12 72 3'],
+   l:[['tuba','b','0.c.0.c.0.c.0.c.',.19,1],['uke','c','..x..x....x..x..',.05],['kick','d','x...x...x...x...',.58],['clap','d','....x.......x...',.2],['hat','d','..x...x...x...x.',.11],['hat','d','xx.xxx.xxx.xxx.x',.03]]},
+  B:{lead:['brass'],also:'whistle',ch:[[34,58,61,65],[39,58,63,67],[32,56,60,63],[36,55,60,64]],
+   t:['0 77 2,2 77 2,4 82 4,8 85 6','0 79 2,2 79 2,4 82 4,8 87 6','0 84 3,3 80 3,6 75 2,8 80 6','0 79 3,3 76 3,6 72 2,8 76 2,10 79 2,12 84 3'],
+   l:[['tuba','b','0.c.0.c.0.c.0.c.',.19,1],['strings','c','x.....x.........',.024,4],['kalimba','a','3.2.1.2.3.2.1.2.',.05,1,24],['kick','d','x...x...x...x...',.6],['clap','d','....x.......x..x',.2],['hat','d','..x...x...x...x.',.11]]}},
+ // Barry: slow, low, and wearing too much gold
+ w9:{v:0.72,bpm:92,n:16,A:{lead:['pizz'],also:'marimba',lv:1.4,ch:[[37,56,61,64],[33,57,61,64],[42,57,61,66],[32,56,60,63]],
+   t:['0 73 2,3 76 2,6 80 3,10 78 1,11 76 2,14 73 2','0 73 2,3 76 2,6 81 3,10 80 1,11 76 2,14 73 2','0 73 2,3 78 2,6 81 3,10 80 1,11 78 2,14 73 2','0 72 2,3 75 2,6 80 3,10 78 1,11 75 2,14 72 2'],
+   l:[['bass','b','0.....0...0.....',.34,4],['kick','d','x.....x...x.....',.68],['clap','d','....x.......x...',.24],['hat','d',['x.x.x.x.x.xxx.x.','x.x.xxx.x.x.xxxx'],.07],['kalimba','a',['','..............3.'],.09,1,24]]},
+  B:{lead:['brass'],also:'choir',ch:[[37,56,61,64],[33,57,61,64],[42,57,61,66],[32,56,60,63]],
+   t:['0 85 4,4 80 4,8 76 8','0 81 4,4 76 4,8 73 8','0 78 4,4 81 4,8 85 8','0 84 8,8 80 8'],
+   l:[['bass','b','0..0..0...0..0..',.34,2.5],['chug','b','0..0..0...0..0..',.28],['pizz','a','1..2..3...2..1..',.11,1,12],['kick','d','x..x..x...x..x..',.66],['crack','d','....x.......x...',.34],['hat','d',['x.x.x.x.x.xxx.x.','xxx.x.x.x.x.xxxx'],.07]]}},
+ // The Goldfish Nobody Mentions: a galop that keeps forgetting where it was
+ w10:{v:1.2,bpm:156,n:16,A:{lead:['marimba'],also:'pizz',ch:[[36,60,64,67],[43,59,62,65],[43,59,62,65],[36,60,64,67]],
+   t:['0 79 1,1 81 1,2 79 1,3 78 1,4 79 2,6 84 2,8 76 1,9 77 1,10 76 1,11 75 1,12 76 2,14 79 2','0 74 1,1 76 1,2 74 1,3 73 1,4 74 2,6 79 2,8 71 1,9 72 1,10 71 1,11 70 1,12 71 2,14 74 2','0 77 2,2 74 2,4 71 2,6 74 2,8 79 1','8 72 1,12 78 2'],
+   l:[['tuba','b',['0...7...0...7...','0...7...0...7...','0...7...0.......',''],.22,1.6],['uke','c',['..x...x...x...x.','..x...x...x...x.','..x...x.........',''],.05],['snare','d',['x.oox.oox.oox.oo','x.oox.oox.oox.oo','x.oox.oox.......',''],.1],['tick','d',['','','','x...x...x...x...'],.2,1400]]},
+  B:{lead:['whistle'],also:'marimba',ch:[[39,58,63,67],[34,56,62,65],[39,58,63,67],[43,59,62,65]],
+   t:['0 82 1,1 84 1,2 82 1,3 81 1,4 82 2,6 87 2,8 79 1,9 80 1,10 79 1,11 78 1,12 79 2,14 82 2','0 80 2,2 77 2,4 74 2,6 77 2,8 82 4,12 80 3','0 79 2,2 82 2,4 87 4,8 86 2,10 84 2,12 82 3','0 83 2,2 79 2,4 77 2,6 74 2,8 71 3'],
+   l:[['tuba','b','0...7...0...7...',.22,1.6],['chug','b','..0...0...0...0.',.28],['horn','c','..x...x...x...x.',.02,.8],['kick','d','x...x...x...x...',.5],['snare','d','..x.o.x...x.o.xx',.13],['crash','d',['x...............','','',''],.1]]}},
+ // Whatever Lives in the Vase: twelve beats, clapping, and dead flowers
+ w11:{v:1.5,bpm:132,n:12,A:{lead:['strings'],also:'reed',lv:1.3,ch:[[33,57,60,64],[43,55,59,62],[41,57,60,65],[40,56,59,64]],
+   t:['0 76 2,2 77 1,3 76 2,5 74 1,6 72 2,8 71 1,9 69 3','0 74 2,2 76 1,3 74 2,5 72 1,6 71 2,8 69 1,9 67 3','0 72 2,2 74 1,3 72 2,5 71 1,6 69 2,8 67 1,9 65 3','0 64 1,1 65 1,2 68 1,3 71 3,6 68 2,8 65 1,9 64 3'],
+   l:[['clap','d','..x..x.x.x.x',.17],['uke','c','x.xx..x..x.x',.05],['pizz','b','0.....0..0..',.2,1],['drum','d','x....x..x...',.34,90]]},
+  B:{lead:['brass'],also:'strings',ch:[[38,57,62,65],[36,55,60,64],[41,57,60,65],[40,56,59,64]],
+   t:['0 81 6,6 77 2,8 79 1,9 81 3','0 79 6,6 76 2,8 77 1,9 79 3','0 77 6,6 72 2,8 74 1,9 77 3','0 76 2,2 77 1,3 76 2,5 74 1,6 71 2,8 68 1,9 64 3'],
+   l:[['clap','d','..x..x.x.x.x',.17],['chug','b','0.00.00.00.0',.3],['uke','c','x..x..x..x.x',.05],['choir','c','x...........',.03,11],['kick','d','x..x..x..x..',.52],['crack','d','.....x.....x',.26]]}}
+};
+for(const o of Object.values(THEMES))for(const X of[o.A,o.B])X.t=X.t.map(b=>b.split(',').map(n=>n.split(' ').map(Number)));
 function Band(ctx,dest){
  const G=(v,to)=>{const n=ctx.createGain();n.gain.value=v;n.connect(to);return n};
  const lim=ctx.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.002;
@@ -1062,7 +1147,24 @@ function Band(ctx,dest){
   for(const[a,m,l]of WAR_TUNE[bar%8])if(a===k){I.brass(t,m+T-(part===2||up?0:12),q*l*.92,.085);if(part===2)I.strings(t,m+T+12,q*l*.9,.028)}
   if(up&&part===2)I.cembalo(t,c[1+[0,1,2,1][k%4]]+T+12,q,.024);
  };
+ const fight=o=>(s,t0,q)=>{ // four bars each: tune, tune with more on top, second tune, the same with more, drums alone with the tune underneath
+  const n=o.n,bar=s/n|0,k=s%n,part=(bar/4|0)%5,X=part===2||part===3?o.B:o.A,more=part%2===1,bare=part===4,b=bar%4,c=X.ch[b],t=t0+(k%2?(o.sw||0)*q:0);
+  for(const[i,kind,pat,v,len,up=0]of X.l){
+   const p=Array.isArray(pat)?pat[b%pat.length]:pat,ch=p[k];if(!ch||ch==='.'||bare&&(kind==='a'||kind==='c'))continue;
+   if(kind==='d')I[i](t,ch==='o'?v*.45:v,len);
+   else if(kind==='b'){const m=c[0]+parseInt(ch,16);i==='chug'?I.chug(t,m,v):I[i](t,m,q*len,v)}
+   else if(kind==='c'){if(ch!=='x')continue;i==='uke'?I.uke(t,c.slice(1),v):c.slice(1).forEach(m=>I[i](t,m,q*(len||1),v))}
+   else I[i](t,c[+ch]+up,q*(len||1),v);
+  }
+  const lead=X.lead[b%X.lead.length],V={pizz:.12,kalimba:.13,flute:.095,reed:.045,cembalo:.05,choir:.055,whistle:.085,marimba:.17,horn:.085,strings:.045,brass:.08};
+  for(const[a,m,l]of X.t[b])if(a===k){
+   I[lead](t,bare?m-12:m,q*l*.93,V[lead]*(X.lv||1));
+   if(more){I[X.also](t,m,q*l*.9,V[X.also]*.4);if(k%4===0||l>2){let h=m-3;while(!c.slice(1).some(x=>(x-h)%12===0))h--;I[X.also](t,h,q*l*.9,V[X.also]*.4)}}
+  }
+  if(k===0&&b===0&&part!==4)I.crash(t,.09);if(b===3&&more&&k>=n-4)I.drum(t,.16+.07*(k-n+4),130+k*8);
+ };
  const TRACKS={
+  ...Object.fromEntries(Object.entries(THEMES).map(([n,o])=>['duel-'+n,{bpm:o.bpm,v:o.v,f:fight(o)}])),
   ...Object.fromEntries(Object.entries(SONGS).map(([n,o])=>[n,{bpm:o.bpm,f:tour(o)}])),
 
   standoff:{bpm:96,f:(s,t,q)=>{const k=s%16;if(k%8===0)I.drum(t,.45,55);if(k%8===3)I.drum(t,.25,55);if(k===0){I.choir(t,50,q*15,.04);I.choir(t,57+(s/16|0)%2,q*15,.03)}if(s%2===0)I.strings(t,38,q*1.4,.03)}},
@@ -1095,15 +1197,15 @@ function Band(ctx,dest){
   triumph:{bpm:112,f:(s,t,q)=>{const bar=(s/16|0),k=s%16,c=[[38,62,66,69],[43,62,67,71],[45,61,64,69],[38,62,66,69]][bar%4];if(k===0){c.slice(1).forEach(m=>I.choir(t,m,q*15,.035));I.bass(t,c[0],q*14,.16);if(bar%4===0)I.crash(t,.08)}if(k===0||k===6||k===8)I.drum(t,.4,70);for(const[a,m,l]of[[[0,74,3],[3,74,1],[4,78,4],[8,81,8]],[[0,83,6],[6,81,2],[8,79,8]],[[0,76,3],[3,76,1],[4,81,4],[8,85,8]],[[0,86,14]]][bar%4])if(a===k)I.brass(t,m,q*l*.92)}}
  };
  const at={};let name=null,next=0;
- return{fx,music,danger:false,vol:1,
+ return{fx,music,danger:false,vol:1,pace:1,
   hush(d,v,type,fr){if(muted)return;const t=ctx.currentTime,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),a=ctx.createGain();s.buffer=hiss;f.type=type;f.frequency.value=fr;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(f).connect(a).connect(fx);s.start(t,Math.random()*.5);s.stop(t+d+.02)},get name(){return name},TRACKS,
   play(n){
    if(n===name)return;const t=ctx.currentTime;
    if(bus){const b=bus,w=wet;for(const x of[b,w]){x.gain.cancelScheduledValues(t);x.gain.setValueAtTime(x.gain.value,t);x.gain.linearRampToValueAtTime(0,t+.5)}setTimeout(()=>{b.disconnect();w.disconnect()},4000)}
-   name=n;bus=wet=amp=null;if(!n)return;{const v={nursery:1.1,menu:.95,parlour:1.7,duel:.85,duel2:.85}[n]||1;bus=G(v,music);wet=G(v,verb)}if(/duel/.test(n))amp=rig();next=t+.06;
+   name=n;bus=wet=amp=null;if(!n)return;{const v={nursery:1.1,menu:.95,parlour:1.7,duel:.85,duel2:.85}[n]||TRACKS[n].v||1;bus=G(v,music);wet=G(v,verb)}if(/duel/.test(n))amp=rig();next=t+.06;
    if(/duel/.test(n)&&at[n])I.crash(next,.1);
   },
-  tick(ahead=.22){if(!name)return;const T=TRACKS[name],q=60/T.bpm/4;if(next<ctx.currentTime-.3)next=ctx.currentTime+.05;while(next<ctx.currentTime+ahead){T.f(at[name]=at[name]??0,next,q);at[name]++;next+=q}},
+  tick(ahead=.22){if(!name)return;const T=TRACKS[name],q=60/T.bpm/4/this.pace;if(next<ctx.currentTime-.3)next=ctx.currentTime+.05;while(next<ctx.currentTime+ahead){T.f(at[name]=at[name]??0,next,q);at[name]++;next+=q}},
   veil(on){if(on===dim)return;dim=on;veil.frequency.setTargetAtTime(on?380:20000,ctx.currentTime,on?.09:.22)}, // the music goes on in another room
   level(v){music.gain.setTargetAtTime(v*this.vol,ctx.currentTime,.15)}
  };
@@ -1115,6 +1217,11 @@ for(const b of document.querySelectorAll('.vol')){
  b.addEventListener('input',e=>{const k=e.target.dataset.k;vol[k]=+e.target.value;for(const i of document.querySelectorAll(`.vol [data-k=${k}]`))i.value=vol[k];mix();if(k==='fx')sfx.hit();if(k==='voice')babble('Hello there','Test');try{localStorage.setItem('low-grade-shrimp-sound',JSON.stringify(vol))}catch{}});
 }
 let band=null,quiet=0; // quiet: 0 all sound, 1 effects only, 2 silent
+let cheer=0,rival=null; // cheer: a little triumph after a win. rival: the guardian whose music is on
+function facing(){ // starts when somebody comes close, and lasts until the guardian is beaten or everybody has left
+ const c=lab?null:foes.find(f=>f.champ&&f.hp>0),far=c?Math.min(...alive().map(q=>Math.abs(q.x-c.x)+(Math.abs(q.y-c.y)<320?0:400))):1e9;
+ return rival=c&&far<(rival===c?950:560)?c:null;
+}
 function score(){ // which piece fits the moment
  if(mode==='arcade')return Arcade.track;
  if(optTitle()||mode==='album'&&albumFrom==='title')return'menu';
@@ -1125,12 +1232,14 @@ function score(){ // which piece fits the moment
  if(baron&&baron.kind==='cat')return baron.st==='intro'||baron.st==='eye'?'standoff':'duelCat';
  if(baron&&baron.kind!=='baron')return baron.st==='intro'?'standoff':baron.kind==='imp'?'duelImp':'duelKen';
  if(baron)return baron.st==='intro'?'standoff':baron.st==='admire'?'swoon':(baron.ph||1)>1?'duel2':'duel';
+ if(facing())return'duel-'+rival.champ;
+ if(time<cheer)return'triumph';
  return['nursery','forest','filter','parlour','parlour','forest','filter','filter','bucket','bucket','carpet','carpet','sofa','sofa','sofa','forest','bucket',...WINGS.map(w=>w.music)][Math.max(0,areaIx)]||'forest';
 }
 setInterval(()=>{
  if(!band||ac.state!=='running')return;
  band.danger=mode==='play'&&foes.some(f=>(f.elite||lab&&f.kind!=='dummy')&&Math.abs(f.x-P.x)<300&&Math.abs(f.y-P.y)<140);
- const lost=baron?.kind==='ken'&&baron.st==='rant'&&baron.hp>0;band.play(quiet?null:score());band.veil(lost);band.level(mode==='pause'||mode==='options'&&optFrom==='pause'?.3:lost?.45:mode==='talk'&&!baron?.5:.85);band.tick();
+ const lost=baron?.kind==='ken'&&baron.st==='rant'&&baron.hp>0;band.play(quiet?null:score());band.pace=rival&&/^duel-/.test(band.name)?1+.05*((rival.phase||1)-1):1;band.veil(lost);band.level(mode==='pause'||mode==='options'&&optFrom==='pause'?.3:lost?.45:mode==='talk'&&!baron?.5:.85);band.tick();
 },50);
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
@@ -1154,7 +1263,6 @@ const press=k=>{if(!held[k])edge[k]=true;held[k]=true}, release=k=>{held[k]=fals
 const MAP2={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Numpad0:'jump',Enter:'jump',Numpad1:'pinch',Period:'pinch',Numpad2:'dash',Slash:'dash',Numpad3:'art',NumpadEnter:'act',ShiftRight:'act',Numpad4:'shell'};
 const two=()=>coop&&coop.mode==='local'&&mode!=='title';
 addEventListener('keydown',e=>{
- if(e.target?.id==='adminPass'){if(e.code==='Escape')closeOptions();return}
  if(e.target?.id==='coopCode'){if(e.code==='Enter')joinOnline();return}
  if(two()&&MAP2[e.code]&&(mode==='play'||mode==='talk'&&!shopOpen)){e.preventDefault();if(e.repeat)return;const k=MAP2[e.code];if(mode==='talk'){if(['act','jump','pinch'].includes(k))nextLine();return}if(!IN[1].held[k])IN[1].edge[k]=true;IN[1].held[k]=true;return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1400,7 +1508,7 @@ const knows=k=>lab||(k==='dash'?S.dash:!!S.moves[k]),
  // One move at a time. A step is a new place to rest, or a guardian beaten: after a molt or a lesson it takes a few before the next
  trophies=()=>[...WINGS.map(w=>w.id),'knotty','mother','blob','won','imp','ken','vac','cat'].filter(k=>S[k]).length,
  owed=()=>LESSONS.find(l=>S.stage>=l.s&&!knows(l.k)),
- lesson=()=>{const l=owed();return l&&!admin.on&&S.steps<S.since+(l.k==='dash'?3:5)&&trophies()<WINGS.length+8?undefined:l},
+ lesson=()=>{const l=owed();return l&&S.steps<S.since+(l.k==='dash'?3:5)&&trophies()<WINGS.length+8?undefined:l},
  learn=L=>{if(L.k==='dash')S.dash=true;else S.moves[L.k]=1;S.since=S.steps};
 /* Takeshi walks ahead of you when he has something to teach, with Steven, who is there to be hit */
 let sensei=null; // {x, m: level, done: the move he has taught, ok: tried on Steven}
@@ -1420,27 +1528,9 @@ function cast(){ // who is about, each time a level fills up
 const WARDEN=m=>SPAWNS.some(q=>q[6]&&q[1]>m.a&&q[1]<m.b),
  HIT_HIM=['Now try it on Steven. He has agreed, in the sense that he has not objected.','Show me. On Steven. He is my best student. He is the only one who holds still.','Practise on Steven. I like Steven. He has never once asked me about Hiroshi.','Do it to Steven. Do not worry. He is mostly surface.','Steven is ready. Steven has been ready for eleven years.','Steven will be your opponent today. He has won before, on points.','Hit Steven. He finds it grounding.'],
  WELL=['Good. Steven felt that. Emotionally.','Yes. Like that. Now to something with a pulse.','Acceptable. Steven gives it a seven.','Hm. My master wept when I first did that. It was his foot.','Steven has fallen in love, or has concussion. Well done.'];
-// What Steven has to say about it
-const STEVEN={
- any:['Ooh. Left a bit.','That one tickled. The one before did not.','I am thinking about lunch.','Is this about the rent?','I used to be a much bigger ball.','Take your time. I have nowhere to be, and no way to get there.','You hit like a leaflet.','I had an itch there. Had.','Do not mind me. I am mostly water.','Somebody is upset.','Eleven years without a sick day.','I felt that in my other side.','Violence is never the answer. What was the question?','Good form. Poor manners.','I will be feeling that in the spring.','Again? You must really like me.','Mum said I would be a lawn.','That was my good side. They are all my good side.','I am rubber, you are... no, I am moss.','Do you validate parking?','I have had massages that were worse. I paid for those.','My lawyer is also a moss ball. He will not be in touch.','Did you say something? I was photosynthesising.','You are doing great. I am doing terribly.','If I had arms, I would applaud. If I had arms, I would leave.','Was that it?','Careful. I bruise like a salad.','Some people do this with pottery.','I am not angry. I am just damp.','I forgive you. I forgive you. Ow. I forgive you.'],
- combo:['One, two, three. You can count! They told me you could not.','Hello, how are you, goodbye. Rude, but efficient.'],
- c4:['You spun! Do it again. I was looking at a pebble.','Four! There are four of you? Lovely.'],
- c5:['Tha-a-a-a-t i-i-i-s n-n-nice.','I lost count, and most of my left.'],
- c6:['I saw my grandmother. She is also a ball.','I think I am two Stevens now.'],
- upper:['Oh, I am flying! No. No, I am not.','Something smells of burnt lawn. It is me.'],
- dive:['You landed on me. People usually sit.','I have a dent now. I shall keep a crumb in it.'],
- snap:['I heard that before I felt it. Now I feel it.','What? Speak up. WHAT?'],
- art:['Is there an encore?','Very moving. I moved.'],
- net:['I have been to the moon. It is also a ball. We had a lot to talk about.','That was very bright. I had no eyes, and now I have fewer.'],
- rush:['Did somebody just walk through me?','He had a briefcase. I think I have been audited.'],
- dash:['Whoosh. Lovely breeze.'],
- idle:['Hello. I am Steven.','You may hit me. People do.','Lovely weather. Wet.','I rolled here. It took a week.','Do not get up on my account.','I am between jobs. I have always been between jobs.']
-};
 function moveOf(o){return o.net?'net':o.art?'art':o.set&&o.set===P.rush?'rush':o.set&&o.set===P.dive?'dive':o.set?'snap':o.launch===360?'upper':['','','','combo','c4','c5','c6'][P.chain]||''}
-function steven(f,o){ // he never dies and he never hits back, but he does comment
+function steven(f,o){ // a moss ball: it does nothing at all. Takeshi is the one who sees a student in it
  const k=moveOf(o);f.hp=f.max;f.vx=0;f.hits=(f.hits||0)+1;
- if(f.sayT<1.1||k&&k!==f.last){f.say=deal('steven-'+(k||'any'),k&&(k!==f.last||Math.random()<.3)?STEVEN[k]:STEVEN.any);f.sayT=2.6;tone(150+Math.random()*60,.12,'triangle',.07,110)}
- if(k)f.last=k;
  if(sensei&&k&&k===sensei.done&&!sensei.ok&&Math.abs(f.x-sensei.x)<200){sensei.ok=1;murmur({x:sensei.x-60,y:1300},deal('well',WELL),1.2);ring(f.x,f.y-20,80,'#ffd45c');sfx.praise();hud()}
 }
 
@@ -1669,7 +1759,7 @@ const DOLORES=['It is very dark down here. That is the point. Nobody can see wha
 const PIP=['I climbed up the roots to get away from my siblings. Now I cannot get down. It is called a career.','The roots belong to a plant up top. It does not know we live in its feet. Please do not tell it.',['Mother Hydra is at the end. She has two heads.','One for loving you, one for eating you. They do not consult.'],'Mum said if I ate my biofilm I would grow up big. She was eaten before she could be wrong.','From up here you can see the whole tank. It is mostly regret, with a gravel finish.','You are the first one to come up here who was not falling.'];
 const PHIL=['Who is there? Is that you, Denise? Denise has been dead for a month. I keep her company.','The water went green in March. The Keeper called it a phase. So did my therapist.',['The Blob lives at the far end.','It ate so much algae it became the algae. Now it eats guppies. Keeps it in the family.'],'I cannot see a thing. It has really improved my opinion of everybody.','If you find my glasses, keep them. I do not have a face for them any more.',['Is it day? It feels like a Tuesday.','It is always Tuesday in here. Tuesday never ends. Tuesday is the algae.']];
 const CHAMPS={...Object.fromEntries(WINGS.map(w=>[w.id,[w.bossName.split(',')[0]+' is beaten','The gold portal at the far right is open.']])),knotty:['Old Knotty is no more','He splits, he wriggles, he is lunch. The gold portal at the far right is open.'],mother:['Mother Hydra has been weeded','Both heads agree, for once. The gold portal at the far right is open.'],blob:['The Blob is broken up','The bloom clears a little. The gold portal at the far right is open.']};
-function beatChamp(f){S[f.champ]=true;S.steps++;P.hp=maxHp();P.ki=100;save();hud();$('#boss').hidden=true;champNear=null;const[t,d]=CHAMPS[f.champ];setTimeout(()=>toast(t,d),900);give(sleeve())}
+function beatChamp(f){S[f.champ]=true;S.steps++;cheer=time+6;P.hp=maxHp();P.ki=100;save();hud();$('#boss').hidden=true;champNear=null;const[t,d]=CHAMPS[f.champ];setTimeout(()=>toast(t,d),900);give(sleeve())}
 let champNear=null;
 const REMOTES=[35695,36950];
 function things(){
@@ -1741,7 +1831,7 @@ function hurt(n,fx){
  P.combo=0;P.comboT=0;P.ki=Math.min(100,P.ki+RAGE.hurt);showCombo();P.dive=null;P.charge=0;P.flurry=0;flash=.5;
  if(owns('beetle')&&Math.random()<.03){P.inv=.6;word(P.x,P.y-50,'Rolled off','#cfe0d0');return false}
  if(P.soft>0)n*=2;
- if(lab||cheat('god')){taken+=n;if(cheat('god')){P.inv=.6;word(P.x,P.y-50,'would be -'+n,'#ff9a8a');sfx.hurt();return true}}P.hp-=n;P.inv=owns('hiroshi')?1.3:1.1;P.vx=sgn(P.x-fx)*240;P.vy=-180;shake=8;stop=.06;sfx.hurt();word(P.x,P.y-50,'-'+n,'#ff9a8a');puff(P.x,P.y-12,8,'#ffb4a6');hud();
+ P.hp-=n;P.inv=owns('hiroshi')?1.3:1.1;P.vx=sgn(P.x-fx)*240;P.vy=-180;shake=8;stop=.06;sfx.hurt();word(P.x,P.y-50,'-'+n,'#ff9a8a');puff(P.x,P.y-12,8,'#ffb4a6');hud();
  if(P.hp<=0)die();return true;
 }
 const EPITAPH=['The Keeper did not notice.','Your family gathered at once. With cutlery.','You are survived by four hundred siblings. Correction: three hundred and twelve.','The Keeper will blame the water. The water declined to comment.','You have gone to a better place. It is the filter.','No toilet funeral. There was not enough of you to flush.','Cressida says you moved to a larger tank. She is wearing your antennae.','Cause of death: prawn to be wild.','Rest in pieces. Gary has priced them individually.','You are now part of the nitrogen cycle. Congratulations on the promotion.','The moss will remember you. As fertiliser.','Otto saw everything. Otto is not okay.','A short life, but in places also quite boring.','You died doing what you loved: not much.','The Keeper has already bought another. It was three for two.','Somebody said a few words. The words were "are you finishing that".','Natural causes. In here, teeth are natural.'];
@@ -2101,7 +2191,7 @@ const superWait=()=>Math.max(0,Math.ceil((S.netAt||0)-play)); // saved as netAt:
 function startSuper(){
  const w=superWait();
  if(w||P.ki<100){word(P.x,P.y-64,w?`The headband is in the wash for ${w} more seconds`:'Your spirit is not ready','#f3f7e6',1.3);return}
- startArt(true);S.netAt=play+(cheat('ki')?0:SUPERWAIT);showKi();
+ startArt(true);S.netAt=play+(false?0:SUPERWAIT);showKi();
 }
 function superHit(a,last){ // the clap and the beam take everything on the screen, in front and behind
  if(!last){for(const f of a.aud)if(f===baron||f.elite||f.champ||f.kind==='dummy'){f.hurt=.12;sparks(f.x,f===baron?f.y:f.y-f.h/2,6,'#9fe0ff',P.dir)}sfx.hit(a.n+3);return}
@@ -2321,7 +2411,7 @@ function sparks(x,y,n,c,dir=0){for(let i=0;i<n;i++){const a=dir?(dir>0?0:Math.PI
 function slash(w,h,r,a0,a1,c,wide=1){fx.push({k:'arc',o:P,ox:P.dir*w*.2,oy:-h*.6,r,a0,a1,dir:P.dir,c,wide,d:.2,m:.2})}
 function attack(w,h,dt){
  const rch=27+worn()*8;
- if(cheat('ki')&&P.ki<100&&!P.art){P.ki=100;showKi()}
+ if(false&&P.ki<100&&!P.art){P.ki=100;showKi()}
  if(S.stage>3&&knows('net')){ // tap for the art, hold for the headband
   if(edge.art)P.hold=.001;
   if(P.hold>0){if(!held.art){P.hold=0;return startArt()}P.hold+=dt;if(P.hold>.45){P.hold=0;return startSuper()}}
@@ -2711,7 +2801,7 @@ function drawChamp(f,seen1=()=>true){ // pebbles, the reach of a stinger, and wh
  if(f.open>0)for(let i=0;i<4;i++){const q=time*4+i*TAU/4;g.fillStyle='#ffd45c';g.beginPath();g.arc(f.x+Math.cos(q)*(22+f.w*.35),top-16+Math.sin(q)*7,4,0,TAU);g.fill()}
 }
 function stepFoe(f,dt){
- f.t+=dt;f.hurt=Math.max(0,f.hurt-dt);f.sayT-=dt;if(f.kind==='dummy'){if(f.sayT<=0&&time>gabAt&&Math.hypot(P.x-f.x,P.y-f.y)<170){gabAt=time+9+Math.random()*8;f.say=deal('steven-idle',STEVEN.idle);f.sayT=2.6}return}
+ f.t+=dt;f.hurt=Math.max(0,f.hurt-dt);f.sayT-=dt;if(f.kind==='dummy')return;
  if(f.champ)return stepChamp(f,dt);
  if(f.up>0||f.lift>0){f.lift=Math.max(0,f.lift+f.up*dt);f.up=f.lift?f.up-900*dt:0;f.y=f.gy-f.lift}
  const[w,h]=SIZE[worn()],dx=P.x-f.x,dy=(P.y-h/2)-f.y,dist=Math.hypot(dx,dy),dmg=(f.lv>=3?2:1);
@@ -2765,6 +2855,7 @@ const BOSS={baron:'Baron Flourish, betta of independent means',imp:'The Impeller
 const bossName=()=>{$('#boss').firstChild.textContent=BOSS[baron.kind];$('#boss').hidden=false};
 
 /* Every boss has three stages. Hits only count while the guard is down, and a stage cannot be skipped */
+const STURDY=1.3; // every guardian and boss has this much more health
 const MIGHT={baron:1,imp:.95,ken:1.15,vac:1.2,cat:1},STAGES={
  baron:['Enough theatre. The second act has more knives.','He is WATCHING. I shall not lose in front of HIM.'],
  imp:['SECOND SPEED SELECTED.','THIRD SPEED. NOBODY HAS EVER NEEDED THIRD SPEED.'],
@@ -2927,10 +3018,7 @@ function win(){
   baron.hp=0;bossBar();gateShut=false;S.steps+=!S[K];S[K]=true;save();give(K,!!own[K]);puff(baron.x,baron.y,50,K==='imp'?'#c9d6da':'#bfe9ff',240);sfx.molt();shots=[];
   for(let i=0;i<10;i++)crumbs.push({x:clamp(baron.x-260+i*24,baron.L+30,baron.R-30),y:baron.y-60,id:-1,fall:true});
   if(K==='imp')talk([['The Impeller',deal('impEnd',['I SLOW. I SEE THE INDIVIDUAL BLADES. THERE ARE ONLY SIX. I ALWAYS SAID THERE WERE MORE.','SO THIS IS STILLNESS. I DO NOT CARE FOR IT.','I SEE A LIGHT. IT IS RED. IT SAYS SERVICE.'])],['The Impeller','WHO WILL MOVE THE WATER NOW? WHO WILL'],['The Keeper, from above','"Oh, the filter has died. Again. Right. Water change. Where is the bucket?"'],['You','The hose comes down. It is not a discussion.']],()=>{baron=null;$('#boss').hidden=true;save();hud();toast('The water has to go somewhere','A gold portal has opened at the far right.')});
-  else talk([['Kenneth','Behind me. All this time, the problem was behind me. That is chapter one.'],['Kenneth','You hit me like somebody who noticed I was here. Thank you. I mean that. Please stop.'],['The Keeper, from above','"Hang on, there are two live ones in the bucket. ...Kenneth?"'],['Kenneth','They remembered my name. Cross them off the list. Put Gary first.']],()=>{
-   baron=null;$('#boss').hidden=true;mode='end';S.rest={x:12400,y:1300};S.met.kenf=1;save();const m=Math.floor(play/60),s=Math.floor(play%60);
-   endCard('You have been returned',`Tipped back in, with Kenneth, and nobody else. On the way over the rim you saw it clearly: a carpet, a cat, and the Show Tank on the far side of both.`,`Grade ${GRADES[S.stage]}, ${m} min ${s} s, ${S.deaths} ${S.deaths===1?'death':'deaths'}, pea ${S.relic?'found':'not found'}, Kenneth found. End of the second chapter.`,'To the map',()=>{spawnPlayer();populate();P.x=12400;return openMap(5)});
-  });
+  else{baron=null;$('#boss').hidden=true;cheer=time+6;save();hud();toast('Kenneth needs a moment','A gold portal has opened at the far right.')}
   return;
  }
  if(lab){puff(baron.x,baron.y,50,'#8fa6ff',240);baron=null;shots=[];$('#boss').hidden=true;sfx.molt();toast('He lets you have that one','"It was only a dress rehearsal. And I wore it better."');return}
@@ -2958,14 +3046,14 @@ function step(dt){
   for(const o of PL)if(o!==q&&!o.down&&o.x<a-60){Object.assign(o,{x:q.x-40,y:q.y,vx:0,vy:0,safe:1,dive:null,rush:null,dashT:0});puff(o.x,o.y-14,14,'#bfe0ff',120);word(o.x,o.y-62,'Dragged along','#bfe0ff',1.8)} // nobody is left outside the gate
   return go();
  }
- if(baron&&!baron.fair&&!lab){baron.fair=1;baron.hp=baron.max=Math.round([170,270,430,620,840][S.stage]*MIGHT[baron.kind]);bossBar()}
+ if(baron&&!baron.fair){baron.fair=1;baron.hp=baron.max=Math.round((lab?baron.max:[170,270,430,620,840][S.stage]*MIGHT[baron.kind])*STURDY);bossBar()}
  if(!baron&&!lab){const c=foes.find(f=>f.champ&&f.hp>0&&Math.abs(f.x-P.x)<560&&Math.abs(f.y-P.y)<320);if(c){$('#boss').firstChild.textContent=c.title;$('#boss b').style.width=100*c.hp/c.max+'%';$('#boss').hidden=false;champNear=c}else if(champNear){$('#boss').hidden=true;champNear=null}}
  if(baron&&baron.roar>0){baron.roar-=dt;baron.hurt=.05*(Math.sin(time*30)>0);baron.t=0;bossBar()}else if(baron&&baron.hp>0)as(nearest(baron.x,baron.y),()=>({baron:stepBaron,imp:stepImp,ken:stepKen,vac:stepVac,cat:stepCat})[baron.kind](dt));
  if(mode!=='play')return;
  if(P.x>22790&&P.x<25900)drain+=dt;
  for(const f of fans){const on=fanOn(f);f.v=lerp(f.v,on?22:0,dt*(on?9:5));f.a+=f.v*dt;for(const q of alive())as(q,()=>{if(on&&Math.abs(P.x-f.x)<200){const[w,h]=SIZE[worn()],nx=clamp(f.x,P.x-w/2,P.x+w/2),ny=clamp(f.y,P.y-h,P.y);if(Math.hypot(nx-f.x,ny-f.y)<f.r*.88)hurt(2,f.x)}})}
  if(mode!=='play')return;
- for(const m of mine){m.x+=m.vx*dt;m.d-=dt;blow(m.x-24,m.y-22,48,44,3,{set:m.set,heavy:1,knock:380,c:'#8ff0ff'});if(Math.random()<.7)bits.push({x:m.x,y:m.y+Math.random()*16-8,vx:-m.vx*.08,vy:-20,r:2+Math.random()*3,c:'#d9f7ff',d:.4});if(walls().some(r=>hit(m.x-8,m.y-8,16,16,r.x,r.y,r.w,r.h))){m.d=0;ring(m.x,m.y,60,'#8ff0ff')}}
+ for(const m of mine){m.x+=m.vx*dt;m.d-=dt;blow(m.x-24,m.y-22,48,44,1.8,{set:m.set,heavy:1,knock:380,c:'#8ff0ff'});if(Math.random()<.7)bits.push({x:m.x,y:m.y+Math.random()*16-8,vx:-m.vx*.08,vy:-20,r:2+Math.random()*3,c:'#d9f7ff',d:.4});if(walls().some(r=>hit(m.x-8,m.y-8,16,16,r.x,r.y,r.w,r.h))){m.d=0;ring(m.x,m.y,60,'#8ff0ff')}}
  mine=mine.filter(m=>m.d>0);
  if(!lab&&play>stockAt){stockAt=play+2;restock()}
  if(mode!=='play')return;
@@ -3525,7 +3613,7 @@ function claw(c,C,st,hit,t,far,huge){ // huge: for Barry, and for gods. Everybod
 function dummy(f){
  const r=f.w/2,q=f.hurt?Math.sin(time*60)*3:0;g.save();g.translate(f.x+q,f.y-r);g.fillStyle='#2f6b2c';g.beginPath();g.arc(0,0,r,0,TAU);g.fill();g.lineCap='round';g.lineWidth=2;
  for(let i=0;i<60;i++){const a=i*2.4,d=r*Math.sqrt(i/60);g.strokeStyle=['#4f8f34','#79b13e','#2f6b2c'][i%3];g.beginPath();g.moveTo(Math.cos(a)*d,Math.sin(a)*d);g.lineTo(Math.cos(a)*(d+6),Math.sin(a)*(d+6));g.stroke()}
- for(const x of[-8,8]){g.fillStyle='#fff';g.beginPath();g.arc(x,-4,5.5,0,TAU);g.fill();g.fillStyle='#14100f';g.beginPath();g.arc(x+(P.x>f.x?1.6:-1.6),-4,2.6,0,TAU);g.fill()}g.strokeStyle='#14100f';g.beginPath();g.moveTo(-5,8);g.lineTo(5,f.hurt?10:8);g.stroke();g.restore();
+ g.restore();
 }
 function otto(p){
  g.save();g.translate(p.x,p.y-62+Math.sin(time*1.4)*1.5);g.rotate(-1.35);const t=Math.sin(time*5)*2;
@@ -3608,7 +3696,7 @@ let mapAt=0,mapTo=0,mapXY=null,mapDir=1,mapFrom=null,mapCam=null;
 $('#mapNodes').innerHTML=STOPS.map((m,i)=>`<button class="node" data-i="${i}"></button>`).join('');
 function openMap(to,from){ // from: 'play' when opened from the pause menu, so it can go back
  wake();mapFrom=from||null;mapAt=zoneOf(from?P.x:to===undefined?S.rest.x:P.x);mapTo=mapAt;mapXY={...ROUTE.find(r=>r.i===mapAt)};mapCam=null;mode='map';aside=null;
- Object.keys(held).forEach(release);for(const i of['#title','#pause','#hud','#goal','#menuBtn','#lab','#boss','#combo','#talk'])$(i).hidden=true;$('#toast').classList.remove('on');$('#pad').style.visibility='hidden';$('#map').hidden=false;
+ Object.keys(held).forEach(release);for(const i of['#title','#pause','#hud','#goal','#menuBtn','#boss','#combo','#talk'])$(i).hidden=true;$('#toast').classList.remove('on');$('#pad').style.visibility='hidden';$('#map').hidden=false;
  $('#mapBack').textContent=from?'Back':'Main menu';document.activeElement?.blur();mapPick(to??mapAt);return'map';
 }
 function mapPick(i){
@@ -3716,7 +3804,7 @@ function draw(){
  const fitZ=Math.min(H/540,W/620),big=optTitle(),tz=big?1.45:1.5-.1*S.stage-(baron?baron.kind==='imp'||baron.kind==='cat'?.34:.12:0);cam.z=lerp(cam.z,tz,glide(.05));const z=cam.z*Math.max(.55,fitZ)*(P.art?.A.front&&P.art.t>ACT0?actZoom(cam.z*Math.max(.55,fitZ)):1);
  const vw=W/z,vh=H/z;seen=vw;let tx=P.x+P.dir*30,ty=P.y-30-vh*(document.body.classList.contains('touch')?-.08:.13);if(baron)tx=lerp(P.x,baron.cx??baron.x,baron.kind==='imp'?.42:.3);
  cam.x=lerp(cam.x,tx,calm?1:glide(.09));cam.y=lerp(cam.y,ty,calm?1:glide(.09));
- const rm=here;{const side=lab&&!big&&$('#lab').open?250/z:0,lo=rm.a-50+vw/2,hi=rm.b+50+side-vw/2;cam.x+=side*.045;cam.x=hi<lo?(lo+hi)/2:clamp(cam.x,lo,hi)}cam.y=Math.min(cam.y,(document.body.classList.contains('touch')?1700:1480)-vh/2);
+ const rm=here;{const side=0,lo=rm.a-50+vw/2,hi=rm.b+50+side-vw/2;cam.x+=side*.045;cam.x=hi<lo?(lo+hi)/2:clamp(cam.x,lo,hi)}cam.y=Math.min(cam.y,(document.body.classList.contains('touch')?1700:1480)-vh/2);
  backdrop(z);
  const sh=calm||!opt.shake?0:shake;g.save();g.translate(W/2+(Math.random()-.5)*sh,H/2+(Math.random()-.5)*sh);g.scale(z,z);g.translate(-cam.x,-cam.y);
  const L0=cam.x-vw/2-80,R0=cam.x+vw/2+80,L=Math.max(L0,here.a-1),Rr=Math.min(R0,here.b+1),vis=x=>x>L&&x<Rr;
@@ -3750,7 +3838,7 @@ function draw(){
  for(const f of foes){if(P.art?.hide?.has(f))continue;if(f.champ&&(f.peb?.length||f.toy?.length||vis(f.x)))drawChamp(f,vis);/* a pebble can be in view when its owner is not */if(!vis(f.x))continue;(DUEL[f.champ]?.draw||DRAW[f.kind])(f);
   const top=f.kind==='guppy'?f.y-f.h/2-12:f.y-f.h-(f.kind==='hydra'?26:12);
   if(P.art?.A.front)continue;
-  if(f.sayT>0)bubbleText(f.x,top-6-(f.dir>0?28:0)-(f.kind==='dummy'?44:0),f.say);
+  if(f.sayT>0)bubbleText(f.x,top-6-(f.dir>0?28:0),f.say);
   else if(f.kind==='dummy')label(f.x,top,'Steven, moss ball',undefined,14);
   else if(Math.abs(f.x-P.x)<260&&!big){label(f.x,top,(f.half?f.kind==='bunny'?'Dust bunnikin':'Half a planaria':f.title?f.title:f.elite?'Elite '+f.name.toLowerCase():f.name)+', level '+f.lv,f.lv>S.stage+1?'#ffb0a0':'#f3f7e6',14);if(f.hp<f.max){g.fillStyle='#0c3230';g.fillRect(f.x-20,top+3,40,5);g.fillStyle='#ff6c5c';g.fillRect(f.x-19,top+4,38*f.hp/f.max,3)}}}
  if(baron?.roar>0&&baron.shout)bubbleText(baron.kind==='cat'?baron.cx:baron.x,(baron.kind==='cat'?900:baron.y-100),baron.shout);
@@ -3765,8 +3853,6 @@ function draw(){
  if(!big&&perk('arcade')&&!P.art)follow();
  for(const q of PL.length?[...PL.filter(q=>q!==P),P]:[P])if(!(q===P&&P.art?.A.own&&P.art.t>ACT0))as(q,()=>drawMe(big));
  if(!big){gloom(L0,R0,vh);murk(L0,R0,vh);wetBar()}
- if(lab&&rules.boxes){const B=(c,x,y,w,h)=>{g.strokeStyle=c;g.lineWidth=1.5;g.strokeRect(x,y,w,h)},[w,h]=SIZE[worn()];B('#7dff9a',P.x-w/2,P.y-h,w,h);if(P.pinch>0){const r=(27+worn()*8)*(P.chain===3?1.35:1);B('#ffe14a',P.dir>0?P.x:P.x-w/2-r,P.y-h-16,w/2+r,h+26)}if(P.dive)B('#ffe14a',P.x-w/2-8,P.y-h*.5,w+16,h*.5+22);
-  for(const f of foes)if(f.box)B('#ff5a4a',...f.box);if(baron){const[a,b]=BOX[baron.kind];if(baron.kind==='baron'&&baron.st!=='admire')B('#ff5a4a',baron.x-58,baron.y-26,116,52);if(baron.kind==='ken'&&baron.st!=='rant'&&baron.st!=='stuck')B('#ff5a4a',baron.x-36,baron.y-30,72,64);B('#ffe14a',baron.x-a,baron.y-b,a*2,b*2)}}
  for(const h of hides)if(vis(h.x))coconut(h,true);
  if(S.favour===1&&!S.derek&&vis(DEREK.x))derekShell();
  drawFx();
@@ -3782,7 +3868,7 @@ function draw(){
 // Kept apart from the save: the shrimp is mortal, the collection is not. own[id] = [copies, shiny copies, 1 if not looked at yet]
 const CARDKEY='low-grade-shrimp-cards';
 let own={},gift=null;
-function loadCards(){try{own=stored(CARDKEY);if(!plain(own))own={};for(const k in own)if(!Array.isArray(own[k])||!own[k].every(Number.isFinite))delete own[k]}catch{own={}}if(admin.on&&admin.cards)for(const c of CARDS)own[c.id]=own[c.id]||[1,0,0]}
+function loadCards(){try{own=stored(CARDKEY);if(!plain(own))own={};for(const k in own)if(!Array.isArray(own[k])||!own[k].every(Number.isFinite))delete own[k]}catch{own={}}}
 const TINT={C:'#8fa39a',B:'#7cc0e6',A:'#a9cf4f',S:'#ffcf3a',SS:'#ff8577'};
 const SETS=[['vermin','The Vermin','Pinch harder by 1'],['residents','The Residents','One more health shrimp'],['management','The Management','Spirit fills 30% faster'],['paperwork','The Paperwork','Keep all your crumbs when you die'],['floor','The Floor','Dry out half as fast'],['arcade','The Amusements','A small horse follows you'],
  ['wild','Where It All Began','Nothing. It was free',1],['R','The Reds','Reds sell for 10% more',1],['B','The Blues','Blues sell for 10% more',1],['Y','The Yellows','Yellows sell for 10% more',1],['O','The Oranges','Oranges sell for 10% more',1],['K','The Browns','Browns sell for 10% more',1],['G','The Greens','Greens sell for 10% more',1],
@@ -3827,7 +3913,7 @@ const CARDS=[
  ['a-whack','arcade','A',2,'The Welcoming Pipe','Amusement: Plumbing','Nine pipes. One Kenneth. He is not trapped. He has a season ticket.','Kenneth stays up a little longer','Portrait by the next pipe','Get 800 points in Whack-a-Kenneth.'],
  ['a-letter','arcade','A',2,'The Final Reminder','Amusement: Post, Angry','It begins \u201cDear Sir\u201d. By the third line, the paper is slightly on fire.','2 more seconds for every letter','Signed, reluctantly','Win Strongly Worded with at least half of your dignity.'],
  ['a-getaway','arcade','SS',2,'The Clam Car','Amusement: Vehicle, Hot','One careful owner. He was careful not to be seen in it.','Barry can crash one more time','The photo is from a speed camera','Drive 600 metres in Barry\u2019s Getaway.'],
- ['a-idol','arcade','S',2,'The Golden Snail','Amusement: Trophy','First prize for singing. It is only a snail that Gary painted. The snail has not noticed.','Steven gives you 1 more point','Portrait still wet','Get 22 of 30 points in Shrimp Idol.'],
+ ['a-idol','arcade','S',2,'The Golden Snail','Amusement: Trophy','First prize for singing. It is only a snail that Gary painted. The snail has not noticed.','Cressida gives you 1 more point','Portrait still wet','Get 22 of 30 points in Shrimp Idol.'],
  ['a-moon','arcade','SS',2,'The Moon','Amusement: Rock, Emotional','Four billion years old. Threw a tantrum on Thursday. Is sorry. Has brought cheese.','One more window in Moon Defence','Portrait by night','Survive all 8 waves of Moon Defence.'],
  ['a-hand','arcade','S',2,'The Net','Amusement: Weather, Sudden','It comes down from above and takes one of us. We call it Tuesday.','Look 15% less odd in Keeper\u2019s Hand','Drawn from very close','Eat 15 crumbs in Keeper\u2019s Hand and get away with it.'],
  ['a-bowl','arcade','S',2,'Steven\u2019s Trophy','Amusement: Sport, Technically','Bowler of the Year. Was the ball. Nobody has the heart to explain it to him.','Steven hits 13% harder','He sat very still, again','Score 80 in Steven Bowling.']
@@ -3857,7 +3943,7 @@ const tally=s=>{const L=CARDS.filter(c=>c.set===s);return[L.filter(c=>own[c.id])
  lucky=x=>Math.floor(x+Math.random()),    // 5% of a small number is mostly nothing, and now and then one
  perk=s=>!lab&&whole(s)?1:0;
 const extra=c=>Math.max(0,c[0]-(c[1]&&c[0]>1?2:1)),spares=()=>Object.values(own).reduce((a,c)=>a+extra(c),0);
-function keepCards(){try{localStorage.setItem(slot(CARDKEY),JSON.stringify(own))}catch{}}
+function keepCards(){try{localStorage.setItem(CARDKEY,JSON.stringify(own))}catch{}}
 function dropCard(f,y){
  if(lab||f.half||!FOES[f.kind].xp)return;const id=FLOOR[f.kind]?f.kind:f.kind+f.tier;
  if(Math.random()<(f.elite?own[id]?.[1]?.2:1:own[id]?.09:.3))crumbs.push({x:f.x,y,id:-1,fall:true,card:id,foil:!!f.elite});
@@ -4037,7 +4123,7 @@ const STORY={
  'a-idol':[['sparkle','A trophy of solid gold!'],['sweat','It moved.'],['gloom','It is Trevor. He was asleep when they painted him.'],['heart','He thinks people have simply started being nice to him.']],
  'a-moon':[['gloom','It has hung up there alone for four billion years.'],['shock','Then a shrimp hit it with a laser.'],['speed','It threw rocks. It threw a television. It threw the last of its dignity.'],['heart','Now it comes round on Fridays. It has to stay outside. It says that is fine.']],
  'a-hand':[['sparkle','A quiet morning. Forty shrimp. Nobody doing anything odd.'],['shock','THE NET.'],['rain','It took Colin. Colin had never done anything. That was his whole thing.'],['sweat','Now there are thirty-nine shrimp, all doing nothing as hard as they can.']],
- 'a-bowl':[['sparkle','Ten in a row. Down in one go. The crowd went wild.'],['heart','They gave Steven a trophy. They gave him a small hat.'],['sweat','He is the ball.'],['gloom','He has started telling people about his technique.']],
+ 'a-bowl':[['sparkle','Ten in a row. Down in one go. The crowd went wild.'],['heart','They gave Steven a trophy. They gave him a small hat.'],['sweat','He is the ball.'],['gloom','Takeshi tells everybody that he taught him the technique.']],
  cat:[['sparkle','In 2019, there was a glass on a table.'],['speed','The cat looked at it. The cat looked at you. The cat put out one paw.'],['shock','CRASH.'],['heart','It was the best day of its life. It tells the story every evening. It does the noise.']]
 };
 /* ---------- Manga between levels: [effect, words, who is in the picture, where, who is speaking] ---------- */
@@ -4110,7 +4196,7 @@ function showScene(k,done,note='Skip'){
 }
 /* The scenes you have seen can be watched again from the menu. Starting over does not lose them */
 const FILMKEY='low-grade-shrimp-scenes';let filmSeen={},films=false;try{const o=JSON.parse(localStorage.getItem(FILMKEY));if(plain(o))filmSeen=o}catch{}
-const filmOpen=k=>{if(admin.pass===GATE||filmSeen[k]||S.met['sc_'+k])return true; // developer tools show them all
+const filmOpen=k=>{if(filmSeen[k]||S.met['sc_'+k])return true;
  const i=STOPKEY.indexOf(k);return i>=0?i<reach():/^w\d/.test(k)?!!S[k]:!!S[{baron:'won',altar:'vac',edge:'cat'}[k]]}; // and saves from before the scenes get the places they had been to
 const filmList=()=>Object.keys(SCENES).filter(filmOpen);
 function fillFilms(at){
@@ -4291,7 +4377,7 @@ $('#cardBig').addEventListener('pointermove',e=>{const c=e.target.closest('.card
 const showTempo=()=>{$('#tempo b').textContent=opt.speed+'\u00d7';$('#tempo input').value=opt.speed};showTempo();
 $('#tempo input').addEventListener('input',e=>{opt.speed=+e.target.value;showTempo();keepOpt()});
 $('#albumTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){albumTab=b.dataset.tab;fillAlbum()}});
-$('#stock').addEventListener('click',e=>{if(!e.target.closest('#skinBtn'))return;skin=!skin;try{localStorage.setItem(slot(SKINKEY),JSON.stringify(skin))}catch{}const y=$('#stock').scrollTop;fillAlbum();$('#stock').scrollTop=y;$('#skinBtn').focus({preventScroll:true});sfx.charged()});
+$('#stock').addEventListener('click',e=>{if(!e.target.closest('#skinBtn'))return;skin=!skin;try{localStorage.setItem(SKINKEY,JSON.stringify(skin))}catch{}const y=$('#stock').scrollTop;fillAlbum();$('#stock').scrollTop=y;$('#skinBtn').focus({preventScroll:true});sfx.charged()});
 let shownCard=null;
 function showCard(id,quiet){
  const c=cardOf(id),o=own[id];if(quiet!==true&&shownCard===id&&$('#cardBig .card')&&!(o&&o[2]))return;shownCard=id;
@@ -4564,9 +4650,9 @@ function unplant(k,i=tank().pl[k]-1){const p=PLANTS.find(x=>x[0]===k),T=tank();i
 function addTank(){const n=F.tanks.length,o=TANKS[n-1];if(!o||n>=maxTanks()||F.money<o[2])return;F.money=r2(F.money-o[2]);F.tanks.push(newTank(o[0],o[1]));cur=n;log(`Bought ${o[0].toLowerCase()}, ${o[1]} litres. Rent goes up.`);sfx.charged();save()}
 
 /* ---------- Saving ---------- */
-function save(){if(!F||gone)return;try{localStorage.setItem(slot(KEYF),JSON.stringify(F,(k,v)=>k[0]==='_'?undefined:v))}catch{}}
+function save(){if(!F||gone)return;try{localStorage.setItem(KEYF,JSON.stringify(F,(k,v)=>k[0]==='_'?undefined:v))}catch{}}
 function load(){try{const s=stored(KEYF);if(s&&s.v===1&&[s.tanks,s.sh,s.claims,s.orders,s.log].every(Array.isArray)&&s.tanks.length){F=s;F.tanks.forEach(mend);for(const x of F.sh){if(!(x.full>=0))x.full=60;if(!(x.q>=0))x.q=40}if(!(F.money>=0)){F.debt=r2((F.debt||0)-(F.money||0));F.money=0}}}catch{}}
-function reload(){F=null;cur=0;sel.clear();dirty=true;lastHtml='';load()} // admin mode has a shop of its own
+function reload(){F=null;cur=0;sel.clear();dirty=true;lastHtml='';load()}
 
 /* ---------- The panel ---------- */
 const btn=(act,txt,o={})=>`<button data-a="${act}"${o.dis?' disabled':''}${o.p!=null?` aria-pressed="${!!o.p}"`:''}${o.c?` class="${o.c}"`:''}>${txt}</button>`;
@@ -4818,15 +4904,12 @@ $('#farm').addEventListener('click',e=>{if(performance.now()-dragged<80){e.stopP
 
 /* ---------- Wiring ---------- */
 function open(){
- if(lab)return;wake();if(!F)fresh();from=mode;mode='farm';$('#farm').hidden=false;cv=$('#farmCv');cx=cv.getContext('2d');dirty=true;lastHtml='';showTick();ui(true);
+ if(lab)return;wake();if(!F)fresh();from=mode;mode='farm';$('#farm').hidden=false;cv=$('#farmCv');cx=cv.getContext('2d');dirty=true;lastHtml='';spd=1;ui(true);
  if(!F.seen){F.seen=1;say('Welcome to the trade. I supply, you breed, I buy it back. Everybody wins. I win slightly more.');tab='gary';ui(true)}
  $('#farmBack').focus();
 }
 function close(){endDrag();$('#farm').hidden=true;mode=from;save();(mode==='pause'?$('#pause .farmBtn'):$('#title .farmBtn'))?.focus()}
 let pressing=false;
-const unlocked=()=>admin.pass===GATE;
-function showTick(){const on=unlocked();if(!on)spd=1;$('#farmTick').hidden=!on;$('#farmTick input').value=TICKS.indexOf(spd);$('#farmTick b').textContent=spd?spd+'\u00d7':'Stopped'}
-$('#farmTick input').addEventListener('input',e=>{if(!unlocked())return;spd=TICKS[+e.target.value]??1;showTick()});
 $('#farm').addEventListener('pointerdown',()=>{pressing=true},true);for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{setTimeout(()=>{pressing=false},0)},true);
 function tick(dt){if(!F)return;const on=mode==='farm';dt*=on?spd:1;F.tanks.forEach((T,i)=>foodStep(T,i,dt,on&&i===cur&&spd<=EYES));F.acc+=dt;const step=DAY/24;let n=0;while(F.acc>=step&&n<48){F.acc-=step;hour();n++}if(F.acc>=step)F.acc=0;saveT+=dt/(on?spd||1:1);if(saveT>10){saveT=0;save()}if(mode==='farm'){uiT+=performance.now()-uiL;uiL=performance.now();if(uiT>500||dirty&&uiT>160){uiT=0;dirty=true;ui()}}}
 function focusMove(k){const now=document.activeElement;if(now?.type==='range'&&(k==='left'||k==='right')){now.value=+now.value+(k==='left'?-1:1);now.dispatchEvent(new Event('input'));return}const L=[...$('#farm').querySelectorAll('button:not([disabled]),input')].filter(b=>b.offsetParent),i=L.indexOf(document.activeElement),d=k==='left'||k==='up'?-1:1;(L[(i+d+L.length)%L.length]||L[0])?.focus()}
@@ -4840,7 +4923,7 @@ $('#farmPane').onclick=$('#farmTabs').onclick=e=>{const b=e.target.closest('butt
 $('#farmTanks').onclick=e=>{const b=e.target.closest('button[data-t]');if(b)Farm.tank=+b.dataset.t};
 $('#farmCv').onclick=e=>Farm.pickAt(e);
 for(const b of document.querySelectorAll('.farmBtn'))b.onclick=()=>Farm.open();
-addEventListener('pagehide',()=>Farm.save());window.shrimpFarm=Farm; // test handle, like shrimpDebug
+addEventListener('pagehide',()=>Farm.save());
 /* ---------- The Amusements: eight minigames. All of them are played on one stage, 960 by 540, that is stretched to fit ----------
    A game is start(), step(dt), draw() and whichever of press(key, player), down(x, y), move(x, y), up(x, y), code(key code) it needs.
    It ends by calling finish(). Betting and saving happen here, in the main save; best scores have a drawer of their own. */
@@ -4939,7 +5022,7 @@ function hit(i){
  const m=M.find(m=>m.i===i&&!m.out&&m.t>.05),x=HX[i%3],y=HY[i/3|0];hits.push({x,y,d:.22});cx=i%3;cy=i/3|0;
  if(!m){run=0;sfx.clank();return}
  if(m.k==='tak'){pt=Math.max(0,pt-25);run=0;m.out=.01;pop(x,y-90,'-25','#ff8577',32);jar(8);bub=[x,y-96,pick(SORRY),t+1.7];babbled(bub[2],'Takeshi');sfx.hurt();return}
- if(m.k==='stev'){m.t=Math.max(m.t,.2);bub=[x,y-96,pick(['Steven does not mind.','...','Still here.']),t+1.1];sfx.nib();return}
+ if(m.k==='stev'){m.t=Math.max(m.t,.2);pop(x,y-90,'Moss','#a9cf4f',24);sfx.nib();return}
  if(--m.hp>0){m.t=.2;m.life+=.35;sfx.clank();dust(x,y-50,8,'#c3cfd2');return}
  run++;const mul=run>=16?3:run>=7?2:1,v=(m.k==='gold'?50:m.k==='helm'?25:10)*mul;pt+=v;m.out=.01;pop(x,y-90,'+'+v,mul>1?'#ff9a3a':'#ffd45c',24+mul*5);dust(x,y-50,14,m.k==='gold'?'#ffd45c':'#cfc7a8',240);sfx.hit(Math.min(run,12));jar(5);
  if(Math.random()<.4){bub=[x,y-96,pick(THANKS),t+1.2];babbled(bub[2],'Kenneth')}
@@ -5396,7 +5479,7 @@ const getaway=(()=>{
 let x=0,y=0,vy=0,air=false,v=0,m=0,cashN=0,hp=3,safe=0,obs=[],paws=[],nextO=0,nextP=0,roll=0,line='',lineT=-9,big=0;const GY=452;
 const SAY=['Is that cat following us?','Nice clouds. Shame about them.','I do not run. I leave.','Watch the paint.','I know a guy who knows that cat.','Left. No. There is no left.','This is a rental.'];
 const coins=()=>{const x0=1040,h=any(40,190),n=5+(Math.random()*4|0);for(let i=0;i<n;i++)obs.push({k:'cash',x:x0+i*44,y:GY-h-Math.sin(i/(n-1)*Math.PI)*46,s:i})};
-return{id:'getaway',card:'a-getaway',n:'Barry\u2019s Getaway',line:'He knows a guy. The guy knows a cat.',how:'Jump over the rocks. Hold Jump to go higher. Drive left and right, and get out of the shadow before the paw lands.',touch:'Drag anywhere to drive left and right. Tap to jump, hold it to jump higher. Get out of the shadow.',goal:'Drive 600 metres',score:n=>`Best: ${n} metres`,music:'duel',stick:true,
+return{id:'getaway',card:'a-getaway',n:'Barry\u2019s Getaway',line:'He knows a guy. The guy knows a cat.',how:'Jump over the rocks. Hold Jump to go higher. Drive left and right, and get out of the shadow before the paw lands.',touch:'Drag anywhere to drive left and right. Tap to jump, hold it to jump higher. Get out of the shadow.',goal:'Drive 600 metres',score:n=>`Best: ${n} metres`,music:'duel-w9',stick:true,
  start(){x=260;y=vy=0;air=false;v=330;m=cashN=0;hp=owns('a-getaway')?4:3;safe=1;obs=[];paws=[];nextO=1.6;nextP=5;lineT=-9;big=hp},
  step(dt){
   v=Math.min(640,v+dt*4.2);m+=v*dt/28;roll+=v*dt*.05;safe-=dt;const h=IN[0].held;x=clamp(x+((h.right?1:0)-(h.left?1:0))*dt*380,150,720);
@@ -5433,7 +5516,7 @@ const SONGS1=[
  {n:'Pond Bridge Is Falling Down',bpm:104,pick:0,ch:[48,48,43,48,48,48,43,48],m:N('67:.75 69:.25 67:.5 65:.5 64:.5 65:.5 67:1 62:.5 64:.5 65:1 64:.5 65:.5 67:1 67:.75 69:.25 67:.5 65:.5 64:.5 65:.5 67:1 62:1 67:1 64:.5 60:1.5')},
  {n:'Flow, Flow, Flow Your Filter',bpm:88,pick:0,ch:[48,48,48,48,48,48,43,48],m:N('60:1 60:1 60:.67 62:.33 64:1 64:.67 62:.33 64:.67 65:.33 67:2 72:.33 72:.33 72:.34 67:.33 67:.33 67:.34 64:.33 64:.33 64:.34 60:.33 60:.33 60:.34 67:.67 65:.33 64:.67 62:.33 60:2')},
  {n:'Ode to Algae',bpm:116,pick:0,ch:[48,43,48,43,48,43,48,48],m:N('64:1 64:1 65:1 67:1 67:1 65:1 64:1 62:1 60:1 60:1 62:1 64:1 64:1.5 62:.5 62:2 64:1 64:1 65:1 67:1 67:1 65:1 64:1 62:1 60:1 60:1 62:1 64:1 62:1.5 60:.5 60:2')}];
-let sg=null,no=0,notes=[],back=[],T0=0,end=0,run=0,top=0,sum=0,bad=0,flash1=[0,0,0,0],band1=[],mood=1,ph='sing',pt=0,marks=null,bi=0;const LX=i=>90+i*88,HIT=430,LEAD=1.55;
+let sg=null,no=0,notes=[],back=[],T0=0,end=0,run=0,top=0,sum=0,bad=0,flash1=[0,0,0,0],band1=[],mood=1,ph='sing',pt=0,marks=null,bi=0,awe='';const LX=i=>90+i*88,HIT=430,LEAD=1.55;
 const VER=[['Adequate. I have never said that before.','I have heard worse. I taught them.','Were you all singing the same song?'],['In Tokyo this would be allowed.','Brave. The word I am using is brave.','I had to look at the wall.']];
 function sound(m,when,d,kind,v,out){ // one plain note at an exact time
  if(!ac||muted||!band)return;const o=ac.createOscillator(),a=ac.createGain(),f=ac.createBiquadFilter(),w=Math.max(ac.currentTime,when);o.type=kind;o.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.value=2600;a.gain.setValueAtTime(.0001,w);a.gain.linearRampToValueAtTime(v,w+.012);a.gain.exponentialRampToValueAtTime(.0006,w+d);o.connect(f).connect(a).connect(out||band.fx);o.start(w);o.stop(w+d+.03);
@@ -5448,9 +5531,9 @@ return{id:'idol',card:'a-idol',n:'Shrimp Idol',line:'Your shrimp can sing. Nobod
  step(dt){
   if(ph==='sing'){T0+=dt;while(bi<back.length&&back[bi][0]<T0+.12){const[w,m,d,k,v]=back[bi++];if(ac&&band&&!quiet)sound(m,ac.currentTime+w-T0,d,k,v,band.music)}
    for(const n of notes)if(!n.got&&!n.no&&T0>n.t+.17){n.no=1;run=0;mood=Math.max(0,mood-.12)}for(const i in flash1)flash1[i]=Math.max(0,flash1[i]-dt);
-   if(T0>end){const a=sum/notes.length,q=top/notes.length;marks=[clamp(Math.round(a*10.4-bad*.05),0,9),clamp(Math.round(a*8+q*3-bad*.03),0,10),7+(owns('a-idol')?1:0)];ph='judge';pt=0}}
-  else{const was=pt;pt+=dt;for(const[i,w]of[[0,.6],[1,2.4],[2,4.2]])if(was<w&&pt>=w){sfx.heavy();if(i<2)babble(VER[i][marks[i]>7?0:marks[i]>4?1:2],i?'Cressida':'Takeshi')}
-   if(pt>6.4){const s=marks[0]+marks[1]+marks[2];finish(s>=22?'You are through to next week':'Thank you. We will write to you',`${s} of 30 for \u201c${sg.n}\u201d. ${s>=22?'There is no next week. It was a one-off.':'They will not write to you.'} Steven gives everybody ${marks[2]}. He is moss.`,s,s>=22)}}},
+   if(T0>end){const a=sum/notes.length,q=top/notes.length;marks=[clamp(Math.round(a*10.4-bad*.05),0,9),clamp(Math.round(a*8+q*3-bad*.03)+(owns('a-idol')?1:0),0,10),7];ph='judge';pt=0}}
+  else{const was=pt;pt+=dt;for(const[i,w]of[[0,.6],[1,2.4],[2,4.2]])if(was<w&&pt>=w){sfx.heavy();if(i>1)awe=pick(['A seven. High praise, from Steven.','Steven has spoken.','Seven. He does not give those to just anybody.','A seven. He was moved. I can tell.','I taught him to judge. I am very proud.']);babble(i>1?awe:VER[i][marks[i]>7?0:marks[i]>4?1:2],i===1?'Cressida':'Takeshi')}
+   if(pt>7){const s=marks[0]+marks[1]+marks[2];finish(s>=22?'You are through to next week':'Thank you. We will write to you',`${s} of 30 for \u201c${sg.n}\u201d. ${s>=22?'There is no next week. It was a one-off.':'They will not write to you.'} Steven gives everybody ${marks[2]}. He is moss.`,s,s>=22)}}},
  lane(l){if(ph!=='sing')return;let b=null;for(const n of notes)if(!n.got&&!n.no&&n.l===l&&Math.abs(n.t-T0)<.17&&(!b||n.t<b.t))b=n;flash1[l]=.18;
   if(!b){bad++;run=0;mood=Math.max(0,mood-.06);tone(120+l*14,.1,'square',.035,90);return}const e=Math.abs(b.t-T0);b.got=1;run++;top=Math.max(top,run);sum+=e<.085?1:.65;mood=Math.min(1,mood+.08);pop(LX(l),HIT-46,e<.085?'Lovely':'Nearly',e<.085?'#ffd45c':'#cfe0d0',20);dust(LX(l),HIT,6,'#bff5ff',130);if(ac)sound(b.m,ac.currentTime,Math.max(.25,b.d),'triangle',.26),sound(b.m+12,ac.currentTime,Math.max(.2,b.d*.7),'sine',.06)},
  press(k){const l=['left','down','up','right'].indexOf(k);if(l>=0)this.lane(l)},code(c){const m=/^(Digit|Numpad)([1-4])$/.exec(c);if(m)this.lane(+m[2]-1);return!!m},
@@ -5462,7 +5545,7 @@ return{id:'idol',card:'a-idol',n:'Shrimp Idol',line:'Your shrimp can sing. Nobod
   band1.forEach((s,i)=>{const x=548+i*136,h=singing?Math.abs(Math.sin(t*11+i*.9))*12:Math.abs(Math.sin(t*3+i))*2;shrimp(g,x,318-h,1.35,i===2?-1:1,2,t+i,{coat:s.coat,worry:mood<.4?1:0,rot:singing?-.22*(i===2?-1:1):0,walk:t*(singing?3:1)});g.strokeStyle='#cfd3dd';g.lineWidth=3;const q=x+(i===2?-1:1)*56;g.beginPath();g.moveTo(q,318);g.lineTo(q,276);g.stroke();g.fillStyle='#1b1a22';g.beginPath();g.arc(q,272,7,0,TAU);g.fill();if(singing)put('\u266a',x+Math.sin(t*3+i)*20+20,236-((t*60+i*30)%50),28,'#ffd45c');put(s.n,x,340,15,'#f3e6ff','center',700)});
   // the jury
   box(500,440,430,110,8,'#4a1c2a','#7a3a4a',3);[[570,'Takeshi',mossy],[715,'Cressida',COAT[2]],[860,'Steven',null]].forEach(([x,n,c],i)=>{if(c)shrimp(g,x+(i?0:0),440,1.1,-1,i?2:1,t*.6+i,{coat:c});else dummy({x,y:442,w:58,hurt:0});put(n,x,470,18,'#ffd45c','center',700);if(ph==='judge'&&pt>[.6,2.4,4.2][i]){const k=eout((pt-[.6,2.4,4.2][i])/.2);g.save();g.translate(x,392-k*36);g.scale(k,k);box(-32,-36,64,64,6,'#fff6e0','#2b1c12',3);put(marks[i],0,14,48,'#8a1c1c','center',700,true);g.restore()}});
-  if(ph==='judge'){if(pt>.8&&pt<2.4)speak(570,300,VER[0][marks[0]>7?0:marks[0]>4?1:2]);if(pt>2.6&&pt<4.2)speak(715,300,VER[1][marks[1]>7?0:marks[1]>4?1:2]);if(pt>4.4)speak(860,300,'...')}
+  if(ph==='judge'){if(pt>.8&&pt<2.4)speak(570,300,VER[0][marks[0]>7?0:marks[0]>4?1:2]);if(pt>2.6&&pt<4.2)speak(715,300,VER[1][marks[1]>7?0:marks[1]>4?1:2]);if(pt>4.4)speak(570,300,awe)}
   // lanes
   box(40,-40,364,B+90,0,'#0d0820dd');for(let i=0;i<4;i++){const x=LX(i);g.fillStyle=flash1[i]>0?'#ffffff33':'#ffffff0c';g.fillRect(x-40,T,80,B-T);g.beginPath();g.arc(x,HIT,34,0,TAU);g.strokeStyle='#ffffffaa';g.lineWidth=4;g.stroke();put(['\u2190','\u2193','\u2191','\u2192'][i],x,HIT+68,26,'#ffffff99')}
   if(ph==='sing')for(const n of notes){if(n.got||n.no&&T0>n.t+.35)continue;const q=(n.t-T0)/LEAD;if(q>1.15)continue;const y=HIT-q*(HIT-30),x=LX(n.l),c=['#ff8ac8','#8ff0ff','#a9cf4f','#ffd45c'][n.l];g.globalAlpha=n.no?.3:1;g.beginPath();g.arc(x,y,29,0,TAU);outl(c,'#14100f',3);g.fillStyle='#ffffffbb';g.beginPath();g.ellipse(x-9,y-11,9,5,-.6,0,TAU);g.fill();g.globalAlpha=1}
@@ -5569,18 +5652,19 @@ return{id:'hand',card:'a-hand',n:'Keeper\u2019s Hand',line:'Forty shrimp in a ta
 const bowl=(()=>{
 const FR=5,BR=.25,PR=.14;let pins=[],ball=null,ph='aim',px=0,ang=0,pw=0,rolls=[],frame=0,first=0,standing=10,drift=0,pt=0,sayS='',sayT=-9,done1=false;
 const MOOD=[[-1,'Steven is feeling very left.'],[-.5,'Steven is leaning left.'],[0,'Steven feels nothing. As usual.'],[.5,'Steven is leaning right.'],[1,'Steven is feeling very right.']];
-const SAY={strike:['I did that. By being thrown.','That was forty years of doing nothing, all at once.','Tell my rock about this.'],spare:['We got there. I say we.','Eventually. My favourite word.'],gutter:['It is quiet in here.','I have found somewhere I like.','The gutter and I understand each other.'],zero:['I went where I was thrown.','I made a new friend. It was the wall.'],some:['They were nice about it.','I felt that one. No. I did not.','I am a plant, you know.','Round again. That is a joke. I am a ball.','They all had names. Not any more.'],most:['One of them looked at me.','So close. I would have shrugged.','The rest have asked for a lawyer.']};
+const SAY={strike:['That is my student.','Eleven years of training. You just saw all of it.','He makes it look like he is not even trying.'],spare:['He likes to give them hope first.','Patience. I taught him that.'],gutter:['He has gone to be alone.','He is meditating. Leave him.','A master knows when to leave the path.'],zero:['He has spared them. Such mercy.','He was making a point. I did not catch it.'],some:['He is holding back.','Look at that focus. He has not blinked once.','He bowed to each of them.','He never talks about the ones he misses.'],most:['He let the others go. They have families.','He will be hard on himself tonight.','Nearly. Do not say that to his face.']};
+const says=x=>{sayS=x;sayT=t;babble(x,'Takeshi')};
 const rack=()=>{pins=[];for(let r=0;r<4;r++)for(let j=0;j<=r;j++)pins.push({x:(j-r/2)*.5,y:10+r*.43,vx:0,vy:0,dn:0,a:0,s:pins.length});standing=10};
 const pr=(x,y)=>{const s=1/(1+y*.11);return[480+x*330*s,112+386*s,s]};
 const total=R0=>{let s=0,i=0;for(let f=0;f<FR&&i<R0.length;f++){if(R0[i]===10){s+=10+(R0[i+1]||0)+(R0[i+2]||0);i++}else{const q=(R0[i]||0)+(R0[i+1]||0);s+=q+(q===10?R0[i+2]||0:0);i+=2}}return s};
-const reset=()=>{ph='aim';ball=null;const m=pick(MOOD);drift=m[0];sayS=m[1];sayT=t;pt=0};
+const reset=()=>{ph='aim';ball=null;const m=pick(MOOD);drift=m[0];says(m[1]);pt=0};
 const act=()=>{if(ph==='aim'){ph='ang';pt=0;sfx.nib()}else if(ph==='ang'){ph='pow';pt=0;sfx.nib()}else if(ph==='pow'){ph='roll';pt=0;const v=4.6+pw*4.4;ball={x:px,y:0,vx:Math.sin(ang)*v,vy:Math.cos(ang)*v,g:0,r:0};sfx.dash()}else if(ph==='show'&&pt>.5)pt=9};
 function score1(){const was=standing,now=pins.filter(p=>!p.dn).length,n=was-now;pins=pins.filter(p=>!p.dn);standing=now;rolls.push(n);
- const last=frame===FR-1,k=ball.g&&!n?'gutter':n===10&&was===10?'strike':!now?'spare':!n?'zero':n>6?'most':'some';sayS=pick(SAY[k]);sayT=t;pop(480,210,k==='strike'?'STRIKE':k==='spare'?'SPARE':n?`${n} down`:k==='gutter'?'Gutter':'Nothing',k==='strike'||k==='spare'?'#ffd45c':'#fff',k==='strike'?64:44);if(k==='strike'||k==='spare'){sfx.molt();jar(12)}
+ const last=frame===FR-1,k=ball.g&&!n?'gutter':n===10&&was===10?'strike':!now?'spare':!n?'zero':n>6?'most':'some';says(pick(SAY[k]));pop(480,210,k==='strike'?'STRIKE':k==='spare'?'SPARE':n?`${n} down`:k==='gutter'?'Gutter':'Nothing',k==='strike'||k==='spare'?'#ffd45c':'#fff',k==='strike'?64:44);if(k==='strike'||k==='spare'){sfx.molt();jar(12)}
  if(last){first++;const f=rolls.slice(rolls.length-first),bonus=f[0]===10||first>1&&f[0]+f[1]===10;if(first===3||first===2&&!bonus)done1=true;else if(!now)standing=0}
  else if(first===1||!now){frame++;first=0;standing=0}else first=1;
  ph='show';pt=0}
-return{id:'bowl',card:'a-bowl',n:'Steven Bowling',line:'He is round. He did not say no.',how:'Move Steven left and right. Press Jump or Pinch to set where he starts, again to set the direction, and again to set the speed. He leans with his mood.',touch:'Drag to move Steven. Tap to set the direction, then tap to set the speed. He leans with his mood.',goal:'Score 80 in five frames',score:n=>`Best: ${n}`,music:'menu',
+return{id:'bowl',card:'a-bowl',n:'Steven Bowling',line:'He is round. He did not say no.',how:'Move Steven left and right. Press Jump or Pinch to set where he starts, again to set the direction, and again to set the speed. He leans with his mood, and Takeshi can always tell.',touch:'Drag to move Steven. Tap to set the direction, then tap to set the speed. He leans with his mood, and Takeshi can always tell.',goal:'Score 80 in five frames',score:n=>`Best: ${n}`,music:'menu',
  start(){rolls=[];frame=first=0;px=0;done1=false;rack();reset()},
  step(dt){
   pt+=dt;const h=IN[0].held;
@@ -5589,7 +5673,7 @@ return{id:'bowl',card:'a-bowl',n:'Steven Bowling',line:'He is round. He did not 
     for(const p of pins){if(!b.g&&b.y<13)knock(b,p,mb,1,BR+PR);p.x+=p.vx*d;p.y+=p.vy*d;const s=Math.hypot(p.vx,p.vy);if(s>0){const k=Math.max(0,s-5.2*d)/s;p.vx*=k;p.vy*=k}if(!p.dn&&s>.32){p.dn=.01;p.a=(rnd(p.s+rolls.length)-.5)*2;if(Math.random()<.5)sfx.hit(p.s)}if(p.dn)p.dn+=d}
     for(let i=0;i<pins.length;i++)for(let j=i+1;j<pins.length;j++)knock(pins[i],pins[j],1,1,PR*2+(pins[i].dn||pins[j].dn?.05:0))}
    if(ball.y>13.4&&pt>1&&(pins.every(p=>Math.hypot(p.vx,p.vy)<.05)||pt>5)||pt>6)score1()}
-  else if(ph==='show'&&pt>1.7){if(done1){const n=total(rolls);finish(n>=80?'Steven is a natural':'Steven had a nice time',`${n} points. ${n>=80?'He has been offered a contract. He has not answered. It has been read as confidence.':'He says it is not about winning. He has never said what it is about.'}`,n,n>=80);return}if(!standing)rack();reset()}
+  else if(ph==='show'&&pt>1.7){if(done1){const n=total(rolls);finish(n>=80?'Steven is a natural':'Steven had a nice time',`${n} points. ${n>=80?'He has been offered a contract. He has not answered. It has been read as confidence.':'Takeshi says that Steven does not care about winning. Takeshi is right.'}`,n,n>=80);return}if(!standing)rack();reset()}
  },
  press(k){if(k==='jump'||k==='pinch'||k==='act')act()},down(x){if(ph==='aim'){px=clamp((x-480)/330,-.75,.75);this.drag=1}else act()},move(x){if(ph==='aim'&&this.drag)px=clamp((x-480)/330,-.75,.75)},up(){if(ph==='aim'&&this.drag)act();this.drag=0},
  draw(){
@@ -5601,7 +5685,7 @@ return{id:'bowl',card:'a-bowl',n:'Steven Bowling',line:'He is round. He did not 
   const ob=pins.map(p=>[p.y,()=>{const[x,y,s]=pr(p.x,p.y),z=s*1.32;worm(x,y,z,p)}]);
   const B0=ball||{x:px,y:0,r:0};if(!(ball&&ball.y>12.8))ob.push([B0.y,()=>{const[x,y,s]=pr(B0.x,B0.y),z=s*1.9;g.save();g.translate(x,y-46*z*.5);if(ball)g.rotate(ball.r*1.6*(ball.g?.5:1));g.scale(z,z);const P0=P;dummy({x:0,y:23,w:46,hurt:0});g.restore()}]);ob.sort((a,b)=>b[0]-a[0]);for(const o of ob)o[1]();
   if(ph==='pow'){box(820,170,46,250,10,'#06201e','#fff3',2);const h0=pw*238;box(826,414-h0,34,Math.max(6,h0),6,pw>.8?'#ff6a4a':pw>.45?'#ffd45c':'#a9cf4f');put('Speed',843,446,20)}
-  if(t-sayT<(ph==='show'?2.4:3.4))speak(clamp(ph==='show'?480:480+px*330,200,760),ph==='show'?300:404-14,sayS);
+  g.fillStyle='#5b2f1c';g.beginPath();g.roundRect(872,494,76,12,4);g.fill();shrimp(g,908,494,1,-1,1,t*.6,{coat:mossy});put('Takeshi',908,524,15,'#ffd45c','center',700);if(t-sayT<(ph==='show'?2.4:4)&&ph!=='pow')speak(840,420,sayS);
   if(ph==='aim'){const[x,y]=q(px,0);label(x-84,y-20,'\u25c0','#ffd45c',30);label(x+84,y-20,'\u25b6','#ffd45c',30)}
   // the score sheet
   const w=112,x0=L+14;let i=0;for(let f=0;f<FR;f++){const y=T+12+f*46,on=f===frame&&!done1;box(x0,y,w+44,42,7,on?'#0e3a36':'#0e3a3699',on?'#ffd45c':null,2);let s='';const a=rolls[i],b=rolls[i+1],c=rolls[i+2],ch=(v,p)=>v===undefined?'':v===10&&p===undefined?'X':p!==undefined&&p+v===10?'/':v||'-';if(f<FR-1){if(a===10){s='X';i++}else{s=ch(a)+' '+ch(b,a);i+=2}}else s=ch(a)+' '+(a===10?ch(b):ch(b,a))+' '+(b!==undefined&&(a===10&&b!==10)?ch(c,b):ch(c));put(f+1,x0+16,y+27,16,'#b9d3bd');put(s,x0+88,y+29,24,'#fff','center',700)}box(x0,T+12+FR*46,w+44,46,7,'#ffd45c');put(total(rolls),x0+78,T+12+FR*46+33,30,'#2b1c12','center',700)},
@@ -5617,7 +5701,7 @@ function worm(x,y,z,p){ // a planaria, standing up for once
 const GAMES=[horses,whack,letters,getaway,idol,moon,handGame,bowl],$a=$('#arcade'),panel=$('#arcPanel');let thumbs=null,winCard=false,isBest=false,stick=null;
 const touchy=()=>document.body.classList.contains('touch')&&!padOn;
 function load1(){A={best:{},runs:{},card:{},mail:{},beat:{}};try{const q=stored(KEYA);if(plain(q))for(const k in A)if(plain(q[k]))A[k]=q[k]}catch{}}
-function keep(){try{localStorage.setItem(slot(KEYA),JSON.stringify(A))}catch{}}
+function keep(){try{localStorage.setItem(KEYA,JSON.stringify(A))}catch{}}
 function best(n){if(n>(A.best[cur.id]||0)){A.best[cur.id]=n;isBest=true;keep()}}
 function award(){winCard=!own[cur.card];give(cur.card);A.card[cur.id]=1;keep()} // copies after the first make spares, like any other card
 function finish(h,say,n,won){isBest=false;best(n);winCard=false;if(won&&!own[cur.card])award();won?sfx.molt():sfx.die();set('over');show(h,say,won&&winCard?`You won a card: ${cardOf(cur.card).n}.`:isBest&&n?'That is your best so far.':won?'You have done it again.':`For the card: ${cur.goal.toLowerCase()}.`,[['again','Play again','main'],['hall','All minigames']])}
@@ -5693,20 +5777,20 @@ function frame(n){
 function oneFrame(n){
  const ms=n-last||0,even=Math.abs(raw-1000/60)<.7&&Math.abs(ms-1000/60)<3;keepPace(ms);df=even?1:clamp(ms*.06,.1,4);
  const own=!even&&raw>17.7&&raw<25.5&&Math.abs(ms-raw)<3&&!(coop&&coop.mode!=='local')?raw/1000:0; // a 48 or 50 Hz screen: one step a picture, a little longer, never one and then two
- acc+=(even?1/60+1e-6:Math.min(.1,ms/1000))*(lab&&rules.slow?.35:1); // a steady 60 gets exactly one step a frame
- if(lab&&(n/250|0)!==(last/250|0))readout();last=n;if(ms&&ms<250)fms+=(ms-fms)*.05;fps=1000/fms;if(opt.count&&n-fpsAt>400){fpsAt=n;$('#fps').textContent=Math.round(fps)+' FPS'}
- pollPad2(n);pollPad(n);if(coop&&coop.mode==='host')takeGuest();if(coop&&coop.mode==='guest'){guestStep(Math.min(.1,ms/1000||1/60));acc=0}else if(turning)acc=0;else if(own){acc=0;step(own*(lab&&rules.slow?.35:1))}else while(acc>=1/60){acc-=1/60;step(1/60)}drawAll();Farm.tick(Math.min(.25,ms/1000||0));if(mode==='farm')Farm.draw(Math.min(.1,ms/1000||0));if(coop&&coop.mode==='host')sendHost(n);
+ acc+=(even?1/60+1e-6:Math.min(.1,ms/1000)); // a steady 60 gets exactly one step a frame
+ last=n;if(ms&&ms<250)fms+=(ms-fms)*.05;fps=1000/fms;if(opt.count&&n-fpsAt>400){fpsAt=n;$('#fps').textContent=Math.round(fps)+' FPS'}
+ pollPad2(n);pollPad(n);if(coop&&coop.mode==='host')takeGuest();if(coop&&coop.mode==='guest'){guestStep(Math.min(.1,ms/1000||1/60));acc=0}else if(turning)acc=0;else if(own){acc=0;step(own)}else while(acc>=1/60){acc-=1/60;step(1/60)}drawAll();Farm.tick(Math.min(.25,ms/1000||0));if(mode==='farm')Farm.draw(Math.min(.1,ms/1000||0));if(coop&&coop.mode==='host')sendHost(n);
 }
-function begin(s){sensei=null;aside=null;S=Object.assign(fresh(),s);if(s&&!s.chain)S.chain=0;if(admin.on&&!lab)unlock(S);play=S.play||0;feedAt=play+50;if(!lab){const m=mapOf(S.rest.x),x=clamp(S.rest.x,m.a+40,m.b-40);if(x!==S.rest.x||m.stop<0)S.rest=m.stop<0?{x:170,y:1300}:{x,y:groundY(x)}} // a save between two levels goes to the nearer one
+function begin(s){sensei=null;aside=null;S=Object.assign(fresh(),s);if(s&&!s.chain)S.chain=0;play=S.play||0;feedAt=play+50;if(!lab){const m=mapOf(S.rest.x),x=clamp(S.rest.x,m.a+40,m.b-40);if(x!==S.rest.x||m.stop<0)S.rest=m.stop<0?{x:170,y:1300}:{x,y:groundY(x)}} // a save between two levels goes to the nearer one
  areaIx=-1;spawnPlayer();populate()}
 function wake(){if(gone)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();loadClips(ac)}band=band||Band(ac,ac.destination);mix();ac.resume()}catch{}}
 for(const e of['pointerdown','keydown'])addEventListener(e,wake,{once:true}); // browsers only allow sound after a gesture
-function enter(){wake();$('#title').hidden=true;for(const i of['#hud','#goal','#menuBtn'])$(i).hidden=false;$('#lab').hidden=!lab;$('#goal').hidden=lab;mode='play';$('#pad').style.visibility='';if(!lab&&coop?.mode!=='guest'&&S.stage===0&&!S.play&&S.rest.x===170)setTimeout(()=>{if(mode==='play')scene('nursery')},0);askTurn();document.activeElement?.blur();for(const k in edge)delete edge[k];hud();
+function enter(){wake();$('#title').hidden=true;for(const i of['#hud','#goal','#menuBtn'])$(i).hidden=false;$('#goal').hidden=lab;mode='play';$('#pad').style.visibility='';if(!lab&&coop?.mode!=='guest'&&S.stage===0&&!S.play&&S.rest.x===170)setTimeout(()=>{if(mode==='play')scene('nursery')},0);askTurn();document.activeElement?.blur();for(const k in edge)delete edge[k];hud();
  if(!lab&&coop?.mode!=='guest')for(const[k,id]of[['won','baron'],['imp','imp'],['ken','ken'],['vac','vac'],['cat','cat'],['relic','pea'],['shell','shell']])if(S[k]&&!own[id])give(id)} // older saves get what they already earned
 function menu(){ // back to, or first showing of, the main menu
- if(!lab&&mode==='pause')save();if(coop?.R)coop.R.leave().catch(()=>{});coop=null;$('#wait').hidden=true;$('#hud2').hidden=true;lab=false;rules.slow=false;const s=load();loadCards();begin(s);mode='title';
- for(const i of['#pause','#hud','#goal','#menuBtn','#lab','#boss','#combo'])$(i).hidden=true;$('#title').hidden=false;albumLabel();$('#toast').classList.remove('on');words=[];bits=[];
- const has=admin.on||s&&(s.stage||s.xp||s.crumbs||s.deaths);$('#go').textContent=has?admin.on?`Play as admin, grade ${GRADES[S.stage]}`:`Continue as grade ${GRADES[S.stage]}`:'New game';$('#again').hidden=!has;calmAgain();cam.x=P.x;cam.y=P.y-60;
+ if(!lab&&mode==='pause')save();if(coop?.R)coop.R.leave().catch(()=>{});coop=null;$('#wait').hidden=true;$('#hud2').hidden=true;const s=load();loadCards();begin(s);mode='title';
+ for(const i of['#pause','#hud','#goal','#menuBtn','#boss','#combo'])$(i).hidden=true;$('#title').hidden=false;albumLabel();$('#toast').classList.remove('on');words=[];bits=[];
+ const has=s&&(s.stage||s.xp||s.crumbs||s.deaths);$('#go').textContent=has?`Continue as grade ${GRADES[S.stage]}`:'New game';$('#again').hidden=!has;calmAgain();cam.x=P.x;cam.y=P.y-60;
 }
 const moveList=()=>LESSONS.filter(l=>knows(l.k)).map(l=>`<dt>${l.name}</dt><dd>${tip(l.how)}</dd>`).join('');
 const showGoal=()=>{for(const a of $('#goal').getAnimations())a.currentTime=0}; // on a phone the goal fades after a while, and returns when it changes or after a pause
@@ -5719,13 +5803,13 @@ function turnMyself(){ // the phone refuses, so the whole game goes into a frame
  const f=document.createElement('iframe');f.id='sideways';f.title='Prawn to Be Wild, turned sideways';f.allow='fullscreen; autoplay; gamepad';
  f.handover={S:JSON.parse(JSON.stringify({...S,play})),at:baron||lab?null:PL.map(q=>({x:q.x,y:q.y,hp:q.hp,ki:q.ki,wet:q.wet,dir:q.dir,tiny:q.tiny})),split:coop?.mode==='local',lab,quiet,arcade:mode==='arcade'};
  save();Farm.save();
- try{document.body.append(f);const d=f.contentDocument;d.open();d.write(SOURCE());d.close();if(!f.contentWindow.shrimpDebug)throw 0}
+ try{document.body.append(f);const d=f.contentDocument;d.open();d.write(SOURCE());d.close();if(!f.contentWindow.shrimpReady)throw 0}
  catch{f.remove();$('#turn p').textContent='This phone would rather you did it by hand. Check that rotation is not locked.';return}
  gone=true;try{ac?.close()}catch{}ac=band=null;$('#turn').hidden=true;f.focus();
 }
 function takeOver(q){ // the other half: carry on where the upright page stopped
  menu();fit();requestAnimationFrame(frame);while(quiet!==q.quiet)$('#mute').click();
- if(q.lab)return openLab();if(q.arcade)return Arcade.open();
+ if(q.arcade)return Arcade.open();
  if(q.split)coop={mode:'local'};begin(q.S);if(q.at)PL.forEach((p,i)=>Object.assign(p,q.at[i]));cam.x=P.x;cam.y=P.y-60;enter();for(const p of PL)p.safe=2;
 }
 $('#menuBtn').onclick=()=>{if(mode==='play')pause(true)};$('#resume').onclick=()=>pause(false);$('#quit').onclick=menu;
@@ -5739,7 +5823,7 @@ $('#again').onblur=calmAgain;addEventListener('pointerdown',e=>{if(!e.target.clo
 $('#coopBtn').onclick=e=>{const c=$('#coop');c.hidden=!c.hidden;e.currentTarget.setAttribute('aria-expanded',!c.hidden);if(!c.hidden)c.scrollIntoView({block:'nearest'})};
 $('#coopLocal').onclick=()=>{coop={mode:'local'};startCoop()};$('#coopHost').onclick=hostOnline;$('#coopJoin').onclick=joinOnline;
 /* ---------- Options ---------- */
-let optFrom='title',keyAsk=null,devOpen=false;
+let optFrom='title',keyAsk=null;
 const optTitle=()=>mode==='title'||mode==='options'&&optFrom==='title';
 const OPTS={
  pic:[['fps','Frames a second',[[30,'30'],[60,'60']]],['sharp','Sharpness',[['auto','Auto'],['high','High'],['low','Low']]],['count','Show frame counter'],['full','Full screen']],
@@ -5766,8 +5850,8 @@ function setOpt(id,v){
 function redraw(sel){drawOpts();$(sel)?.focus({preventScroll:true})}
 document.addEventListener('fullscreenchange',()=>{if(mode==='options'){const o=document.activeElement?.dataset?.o;drawOpts();if(o==='full')$(`[data-o=full][aria-pressed=true]`)?.focus({preventScroll:true})}});
 function openOptions(){
- wake();optFrom=mode;mode='options';keyAsk=null;devOpen=false;$('#title').hidden=$('#pause').hidden=true;$('#options').hidden=false;$('#options').scrollTop=0;
- drawOpts();showAdmin();$('#optBack').focus({preventScroll:true});
+ wake();optFrom=mode;mode='options';keyAsk=null;$('#title').hidden=$('#pause').hidden=true;$('#options').hidden=false;$('#options').scrollTop=0;
+ drawOpts();$('#optBack').focus({preventScroll:true});
 }
 function closeOptions(){
  keyAsk=null;$('#options').hidden=true;mode=optFrom;const p=mode==='pause'?'#pause':'#title';$(p).hidden=false;
@@ -5877,71 +5961,11 @@ function applySnap(st,dt){
  if((time*4|0)!==(applySnap.h|0)){applySnap.h=time*4;hud()}
 }
 
-/* ---------- Admin tools ---------- */
-const CHEATS=[['levels','All levels'],['moves','All moves'],['cards','All collectibles'],['bosses','Bosses back'],['god','Immortal'],['ki','Endless spirit']];
-function unlock(s){
- if(admin.grade>=0&&s.stage!==admin.grade){s.stage=admin.grade;s.xp=0}
- if(admin.levels)s.far=13;
- if(admin.moves){s.dash=s.shell=true;for(const l of LESSONS)if(l.k!=='dash')s.moves[l.k]=1}
- if(admin.cards){s.shell=true;s.crumbs=Math.max(s.crumbs,999);if(!s.relic){s.relic=true;s.hpUp+=2}}
- if(admin.bosses)s.won=s.imp=s.ken=s.vac=s.cat=false;
-}
-const allOpen=()=>admin.levels&&admin.moves&&admin.cards&&admin.grade===4;
-$('#admin').innerHTML=`<p>Admin plays a copy of your game, cards and shop. Your own are safe, and come back when you leave.</p><div class="g"><button data-k="on"></button><button data-k="all"></button></div><div class="g">${CHEATS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('')}</div><p>Grade</p><div class="g">${['Yours',...GRADES].map((n,i)=>`<button data-g="${i-1}">${n}</button>`).join('')}</div><div class="g"><button data-k="lock">Hide developer tools</button></div>`;
-function showAdmin(){
- const ok=admin.pass===GATE,home=optFrom==='title';$('#devBox').hidden=!home;$('#adminGate').hidden=ok;$('#devBtn').hidden=!ok;$('#devBtn').setAttribute('aria-expanded',ok&&devOpen);$('#admin').hidden=!(ok&&devOpen);
- $('#admin [data-k=on]').textContent=admin.on?'Back to my own game':'Play as admin';
- for(const b of document.querySelectorAll('#admin button'))b.setAttribute('aria-pressed',!admin.on&&b.dataset.k!=='on'?false:b.dataset.k==='all'?!!allOpen():b.dataset.k?!!admin[b.dataset.k]:+b.dataset.g===admin.grade);
- $('#admin [data-k=all]').textContent=allOpen()?'Everything is unlocked':'Unlock everything';
-}
-function setAdmin(renew,on=admin.on){ // a changed unlock starts again from a fresh copy of the real game
- Farm.save();admin.on=on;
- try{localStorage.setItem(ADMINKEY,JSON.stringify(admin));if(renew)for(const k of[KEY,CARDKEY])localStorage.removeItem(k+'-admin')}catch{}
- try{skin=!!stored(SKINKEY)}catch{skin=false}Farm.reload();Arcade.reload();menu();
- mode='options';optFrom='title';$('#title').hidden=true;showAdmin();
-}
-$('#devBtn').onclick=()=>{devOpen=!devOpen;showAdmin()};
-$('#adminGate').onsubmit=e=>{
- e.preventDefault();const i=$('#adminPass');if(gateHash(i.value)!==GATE){i.value='';i.focus();$('#adminSay').textContent=pick(['No. Good guess, though.','Wrong. Gary has been told.','That is not it. The door is judging you.']);sfx.clank();return}
- i.value='';admin.pass=GATE;try{localStorage.setItem(ADMINKEY,JSON.stringify(admin))}catch{}showAdmin();sfx.charged();$('#devBtn').focus();
-};
-$('#admin').onclick=e=>{
- const b=e.target.closest('button');if(!b)return;const{k,g:gr}=b.dataset;
- if(k==='on')return setAdmin(false,!admin.on);if(k==='lock'){delete admin.pass;devOpen=false;setAdmin(false,false);$('#adminPass').focus();return}
- if(k==='all'){const v=!allOpen();admin.levels=admin.moves=admin.cards=v;admin.grade=v?4:-1}else if(k)admin[k]=!admin[k];else admin.grade=+gr;
- setAdmin(k!=='god'&&k!=='ki',true);
-};
-showAdmin();
-
-/* ---------- Test arena ---------- */
-function openLab(){lab=true;labLv=1;dealt=[];taken=0;begin({stage:2,dash:true,shell:true,rest:{x:14300,y:1300}});cam.x=P.x;cam.y=P.y-60;spawn('dummy');enter();tools()}
-function spawn(k){
- if(k==='clear'){foes=[];shots=[];baron=null;$('#boss').hidden=true;dealt=[];taken=0;return}
- if(['imp','ken','vac','cat'].includes(k)){if(!baron){baron={imp:makeImp,ken:makeKen,vac:makeVac,cat:makeCat}[k](13960,15000);bossName()}return}
- if(k==='baron'){if(!baron){baron={kind:'baron',x:14700,y:1080,vx:0,vy:0,dir:-1,hp:420,max:420,st:'idle',t:0,hurt:0,hitHim:false,n:0};bossName()}return}
- if(foes.length>24)return;
- const el=k==='elite',kind=el?'planaria':k,x=clamp(P.x+P.dir*240,14050,14910),near=Math.abs(x-P.x)<120?clamp(P.x-P.dir*240,14050,14910):x;
- foes.push(mk(kind,near,kind==='guppy'?1170:1300,kind==='dummy'?1:labLv,14000,14960,el));
-}
-function tools(){
- const row=(id,a,on)=>$(id).innerHTML=a.map(([v,n])=>`<button data-v="${v}" class="${on(v)?'on':''}">${n}</button>`).join('');
- row('#labGrade',GRADES.map((n,i)=>[i,n]),v=>v===S.stage);row('#labLevel',[1,2,3,4,5,6].map(n=>[n,n]),v=>v===labLv);
- row('#labSpawn',[['planaria','Crawler'],['elite','Elite crawler'],['hydra','Stinger'],['guppy','Swimmer'],['dummy','Moss ball'],['baron','The Baron'],['imp','The Impeller'],['ken','Kenneth'],['silver','Silverfish'],['beetle','Beetle'],['bunny','Dust bunny'],['vac','The Vacuum'],['cat','The Cat'],['clear','Flush everything']],()=>false);
- row('#labRules',[['god','Immortal'],['slow','Slow motion'],['boxes','Hitboxes'],['ki','Endless spirit'],['heal','Heal']],v=>rules[v]);readout();
-}
-function readout(){dealt=dealt.filter(d=>time-d[0]<5);$('#labRead').textContent=`Pinch ${power()}. Dealing ${(dealt.reduce((a,d)=>a+d[1],0)/5).toFixed(1)} damage a second. Taken ${taken}. ${Math.round(fps)} frames a second${sharp?`, picture at ${SHARP[sharp]*100}%`:''}.`}
-$('#lab').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b){setTimeout(()=>document.activeElement?.blur());return}if(mode!=='play')return;const v=b.dataset.v,p=b.parentNode.id;
- if(p==='labGrade'){S.stage=+v;P.tiny=false;P.hp=maxHp();P.x=clamp(P.x,14000,14960)}else if(p==='labLevel')labLv=+v;else if(p==='labSpawn')spawn(v);else if(v==='heal')P.hp=maxHp();else rules[v]=!rules[v];
- tools();hud();document.activeElement?.blur();
-});
-$('#labBtn').onclick=openLab;
 $('#mute').onclick=e=>{quiet=(quiet+1)%3;muted=quiet===2;e.currentTarget.dataset.s=quiet;e.currentTarget.textContent=['Sound on','Music off','Sound off'][quiet];e.currentTarget.blur()};
 function start(d){if(d&&d.S){S=heal(d.S)||fresh();play=S.play||0;save()}menu();fit();requestAnimationFrame(frame)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>gone||lab||!S?{}:{S:{...S,play}});
 if(given)takeOver(given);else hot?.ready?hot.ready(start):start(hot?.data??{});
-// Handle for playtesting from the console
-window.shrimpDebug={SCENES,scene,travel,SETS,PICTURE,Farm,openStory:id=>openStory(id),storyTimes:()=>storyTimes(),get story(){return story},setLog(a){shotLog=a},boxOf,perk,owns,puddles,lego,springs,REMOTES,fits,things,toFloor,toSofa,openMap,SPAWNS,deal,MUTTER,BARKS,tale,CRESS,OTTO,TAKE,KENNY,MOURN,GREET,SOLD,SMELL,AWE,LAST,TAUNT,DRONE,RANT,EPITAPH,VISITS,shrimp,spawn,rules,cam,talkTo:id=>PEOPLE.find(p=>p.id===id).go(),restock,knows,get play(){return play},set play(v){play=v},Band,score,get band(){return band},get S(){return S},get P(){return P},get PL(){return PL},get coop(){return coop},IN,moltHere:x=>moltHere(x),startCoop,applySnap,get foes(){return foes},get baron(){return baron},get mode(){return mode},step,draw,press,release,nextLine,hud,held,pollPad,warp,flows,fans,get drain(){return drain},solids,unstick,FILM,CRUMB,get crumbs(){return crumbs},reach,give,CARDS,STASH,sleeve,spares,maxHp,power,get admin(){return admin},get own(){return own},set own(v){own=v}};
+window.shrimpReady=true; // the sideways frame asks for this
 }
 </script>
 </body>
