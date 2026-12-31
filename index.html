@@ -1644,15 +1644,37 @@ const KENNY=[
  'Somebody carved my name on a pebble. They spelled it "Keith".',
  'You are the only one who ever hit me like you meant it. I think about that. Not in a strange way. In a chapter nineteen way.'
 ];
-const MOURN=()=>[
+// One list for each shell you leave behind: C, B, A and S. The first entry is always what he says first
+const MOURN=i=>[[
  ['We lost someone today. So still. So hollow. It was a shell of a funeral.',S.stage>1?'You keep walking past in better and better clothes. The deceased never had the chance.':'You have their eyes. I would know. I had the rest.'],
- ['They were too young. Barely a '+GRADES[Math.max(0,S.stage-1)]+'.','They looked just like you. Same legs. Same stupid little face. Anyway. Wafer?'],
+ ['They were too young. Barely a C.','They looked just like you. Same legs. Same stupid little face. Anyway. Wafer?'],
  'I have not eaten since the funeral. I ate a great deal during it.',
- ['We asked for a moment of silence. We live under water. It went very well.'],
+ 'We asked for a moment of silence. We live under water. It went very well.',
  'They never spoke. Never moved. Best listener I ever knew. I told that shell everything.',
- ['Were you close to the deceased?','You are standing exactly like them.'],
- 'The open casket was a mistake. It was also a buffet.'
-];
+ ['Were you close to the deceased?','You are standing exactly like them.']
+],[
+ ['Another one. Same family, by the look of it. Two in one season.','Has anybody spoken to the mother? Has anybody spoken to the caterer?'],
+ 'I gave the same speech as last time. I changed the name. I did not know the name last time either.',
+ ['They were a B. They had just started to be somebody.','Not somebody you would know. But somebody.'],
+ 'The open casket was a mistake. It was also a buffet.',
+ ['You were at the last one too. I never forget a face.','You had a cheaper one.'],
+ 'I bring my own bread now. One learns.'
+],[
+ ['Three. THREE. Wherever you go, somebody is found empty.','I am not accusing you. I am asking you to tell me beforehand, so that I can skip breakfast.'],
+ ['This one was an A. A proper coat. You do not see workmanship like that.','You do not see any of it now. I had seconds.'],
+ ['Sheila sold them a policy. It does not cover being outgrown.','Nothing covers being outgrown.'],
+ 'I have started keeping an evening free. Just in case. How are you feeling?',
+ ['I wept so hard that they asked me to do weddings.','It is the same job. The food is hot.'],
+ 'They say you should remember them as they were. They were crunchy.'
+],[
+ ['Four. I have buried you four times.','Yes. I know. I have known since the second one. You have a very distinctive tail.','Please do not stop. I have a family to feed.'],
+ ['An S. The finest shell I ever wept on. I could see my own face in it.','I looked well. Grief is slimming. The sandwiches are not.'],
+ ['There is no grade after this one, they tell me. So this is the last funeral.','I do not know what I shall do with my evenings. Or my bag.'],
+ ['I kept a small piece of each of you.','Not here. I do not want to talk about where.'],
+ ['I never told you my name. Nobody asks. They ask where the toilet is.','It is behind the wood.'],
+ 'You turned out well. All of you.'
+]][i];
+const ARRIVES=[['Oh no. Oh NO. So young.','Is there a buffet?'],['Not again. I have only just washed the bag.'],['I came as soon as I smelled it.'],['The usual, please.']];
 // What people mutter when you pass at a distance
 const MUTTER={
  cress:['Do stand up straight, darling.','Is that what we are wearing?','I said hello. Nobody was there.','Somebody smells of Tuesday.','In my day we had gravel. Proper gravel.','Who invited the snails?'],
@@ -1664,7 +1686,7 @@ const MUTTER={
  cri:['Crackle.','Mind the radiator. Or do not. I am lonely.','Is it raining? No. It never is.','I was soft once.'],
  barry:['And how did that make you feel? Dry. Good.','Thank you for sharing, Linda. Linda?','Circle time! We are mostly a line.','It works if you work it. It did not work.'],
  sheila:['Cover? Cover? You look uncovered.','Ask me about death. I am very reasonable.','I am not waiting for you to die. I am available.','Act now! Or lie very still now!'],
- mourn:['So young. So crunchy.','Sob.','I shall never love again. Is it lunch?','They would have hated this weather.'],
+ mourn:['So young. So crunchy.','Sob.','I shall never love again. Is it lunch?','They would have hated this weather.','Somebody has to. It might as well be me.','Ashes to ashes. Crust to crust.','Is anybody finishing that?','I did not know them. I feel I do now. From the inside.'],
  dolores:['Click. Click. That one was me.','Mind the drop. Mind the other drop.','I glow when I am frightened. I am always a little lit.','Somebody is eating in the dark. Rude.'],
  pip:['Do not look down. Do not look down. I looked down.','Up is safe. Down is family.','Wheee. No. Not wheee.','I can see my house from here. It is on fire. Metaphorically.'],
  phil:['Denise? Denise?','Who turned the water green? Was it you? Was it Denise?','Lovely day. Probably.','I smell a shrimp. Or a radiator.']
@@ -1750,6 +1772,16 @@ const SNOB=[
  ['S-grade! I have told everyone we are related. In this tank, that is less a boast than a diagnosis.'],
  ['SS. I shall tell everyone I taught you all I know. It was a short lesson.']
 ];
+// The Mourner stands by every shell you have left, wherever there is room beside it
+let wept={i:-1,t:0};const plots={};
+function plot(s){
+ const k=s.x+','+s.y;if(plots[k]!==undefined)return plots[k];const c=s.x+44,free=x=>[-24,0,24].every(d=>solids.some(r=>r.t!=='void'&&Math.abs(r.y-s.y)<3&&x+d>r.x&&x+d<r.x+r.w))&&!solids.some(r=>hit(x-30,s.y-44,60,40,r.x,r.y,r.w,r.h))&&!PEOPLE.some(p=>p.id!=='mourn'&&Math.abs(p.x-x)<85&&Math.abs(p.y-s.y)<120);
+ return plots[k]=c+([-135,135,-175,175,-215,215,-260,260,-108,108,-310,310].find(d=>free(c+d))??-80);
+}
+const MOURNERS=[0,1,2,3].map(i=>({id:'mourn',name:'Mourner',verb:'Talk',i,
+ get shell(){return S?.shells.find(s=>s.stage===i)},get x(){const s=this.shell;return s?plot(s):-1e5},get y(){return this.shell?.y??1300},when(){return!!this.shell},
+ draw(p){const k=wept.i===i?clamp((time-wept.t)/1.6,0,1):1,d=sgn(p.x-p.shell.x),x=p.x+d*(1-k)*90;shrimp(g,x,p.y,.85,k<1?-d:P.x<p.x?-1:1,1,time+p.x,{walk:k<1?time*9:Math.sin(time*.7)*.4,alpha:Math.min(1,k*2),coat:{base:'#5a4a5c',dark:'#2c2233',band:'#5a4a5c',a:0,bands:[]}})},
+ go(){talk(tale('mourn'+i,'Mourning cherry shrimp',MOURN(i)))}}));
 const PEOPLE=[
  {id:'cress',name:'Cressida, grade A',x:330,y:1300,verb:'Talk',go(){const n='Cressida, grade A',k='cress'+S.stage;if(!S.met[k]){S.met[k]=1;return talk(SNOB[S.stage].map(t=>[n,t]))}talk(tale('cress',n,CRESS()))}},
  ...SAVES.filter(v=>!v[1]).map(([x])=>[x,1300]).map(([x,y],i)=>({id:'oto'+i,name:'Otto, otocinclus',x,y,get verb(){return ready()?'Rest and molt':'Rest'},oto:true,go(){
@@ -1793,7 +1825,7 @@ const PEOPLE=[
  {id:'phil',name:'Phil',x:55900,y:1300,verb:'Talk',draw:p=>shrimp(g,p.x,p.y,.8,Math.sin(time*.4)>0?1:-1,1,time,{coat:{base:'#9fae7a',dark:'#5e6b3e',band:'#dfe8c0',a:.5,bands:[[2,4],[-15,4]]},walk:Math.sin(time*.5)*.3}),go(){talk(tale('phil','Phil, mostly cataracts',PHIL))}},
  {id:'cressB',name:'Cressida, grade A',x:SHOWX+400,y:1300,verb:'Talk',draw:p=>shrimp(g,p.x,p.y,.95,P.x<p.x?-1:1,2,time+p.x,{walk:Math.sin(time*.7)*.4,coat:COAT[2]}),go(){talk(tale('cressB','Cressida, grade A',[['Darling! They moved all of us in here when the filter died. \u201cJust for the weekend,\u201d the Keeper said.','You cannot simply walk about, by the way. At each rope you must dazzle somebody. Jump, flick, pinch. NEVER the same thing twice. They have seen the same thing. They were bred by it.'],'I still pop back to the old tank now and then. One has standards to lower.','I am judging tonight. I shall be entirely fair, and I shall tell everyone that we are related.',['See the SSS, at the back, on its pedestal? Never moves. Never speaks. The breeding!','I asked it for advice once. I have been thinking about the answer ever since.'],'Under the sofa you had to be dull. In here, dull is how you get rehomed.']))}},
  {id:'nut',name:'The coconut',x:SHOWX+790,y:1300,verb:'Look inside',draw:crowdNut,go(){talk(tale('nut','Everybody, from inside the coconut',['It is quite cosy. There are eleven of us. There were twelve.',['We may come out when we are pretty.','Phil says he can feel himself getting prettier. That is a leg. That is my leg.'],'Is it true that there is velvet? Describe the velvet. Slowly.','We are not hiding. We are waiting to be discovered. By nobody in particular. Please go.']))}},
- {id:'mourn',name:'Mourner',x:3735,y:1300,verb:'Talk',when:()=>S.shells.some(s=>s.h===0),go(){talk(tale('mourn','Mourning cherry shrimp',MOURN()))}}
+ ...MOURNERS
 ];
 const OTTOMOLT=['Go on, molt. I will hold the glass and look away. I will still hear it.','Molt here. If anything comes, I will scream. That is the whole plan.','A molt! How lovely. Last time I watched one, they ate the leftovers. I mean the shell. I hope.','Change in peace. I will guard you with everything I have, which is a slightly firm grip.'];
 const CRIMOLT=['Molt here. I will keep watch. I have nothing else to keep.','A fresh shell. I remember those. Mine is now mostly crackling.','Go ahead. If you dry out halfway, I will have company.'];
@@ -1911,6 +1943,7 @@ function stepPlayer(dt){
   if(P.molt<=0){
    for(const q of PL)if(q!==P)q.hp=maxHp(); // the partner grows too, and heals
    const hi=hides.findIndex(q=>q.x===P.x);S.shells=S.shells.filter(s=>s.h!==hi);S.shells.push({x:P.x-44,y:P.y,stage:S.stage,h:hi});
+   {const i=S.stage,m=MOURNERS[i];if(m){wept={i,t:time+.6};murmur(m,ARRIVES[i],2.4)}}
    S.stage++;S.xp=0;S.since=S.steps;P.hp=maxHp();for(const q of PL)q.hp=maxHp();P.soft=owns('molting')?4:5;flash=.9;ring(P.x,P.y-16,160,'#fff6c8');ring(P.x,P.y-16,100,'#ff8a7a');
    foes=foes.map(f=>f.id!=null&&Math.abs(f.x-P.x)>500?hatch(f.id):f); // the neighbourhood grows up too
    shake=6;puff(P.x,P.y-16,30,'#f3f7e6',160);P.ki=100;S.crumbs+=5;give(sleeve());word(P.x,P.y-90,'+5 crumbs, a card, full spirit','#ffd98a',3);save();hud();
@@ -2550,7 +2583,7 @@ const FLOOR={
 function edgeTurn(f){if(f.x<f.a){f.x=f.a;f.dir=1}if(f.x>f.b){f.x=f.b;f.dir=-1}}
 let gabAt=0,mutter=null,mutterAt=5;
 // Said out loud, in a bubble: no need to stop for it. Several lines follow one another
-function murmur(p,lines,wait=0){const q=[lines].flat(),go=()=>{const t=q.shift();mutter={x:p.x,y:p.y-(p.oto?112:78),t,q,go,near:1,end:time+1.5+t.length*.05};babble(t,p.oto?'Otto':p.cri?'Crispin':'Takeshi')};mutterAt=time+16;wait?setTimeout(go,wait*1000):go()}
+function murmur(p,lines,wait=0){const q=[lines].flat(),go=()=>{const t=q.shift();mutter={x:p.x,y:p.y-(p.oto?112:78),t,q,go,near:1,end:time+1.5+t.length*.05};babble(t,p.oto?'Otto':p.cri?'Crispin':p.id==='mourn'?'Mourner':'Takeshi')};mutterAt=time+16;wait?setTimeout(go,wait*1000):go()}
 function chatter(){ // people mutter to themselves while you are still some way off
  if(baron||lab||time<mutterAt)return;const p=PEOPLE.find(p=>(!p.when||p.when())&&Math.abs(p.x-P.x)>95&&Math.abs(p.x-P.x)<300&&Math.abs(p.y-P.y)<170);if(!p)return;
  const k=p.id.replace(/\d+$/,'');if(!MUTTER[k])return;mutterAt=time+13+Math.random()*9;mutter={x:p.x,y:p.y-74,t:deal('mutter-'+k,MUTTER[k]),end:time+3.2};
@@ -4112,7 +4145,7 @@ const CARDS=[
  ['otto','residents','B',1,'Otto','Resident: Window Cleaner','Licked the same window for six years. Asked for a raise. Got a second window.','Shop: tanks get dirty 10% slower','Seen through a clean bit','Rest with him once.'],
  ['gary','residents','B',1,'Gary','Resident: Snail, Regrettably','Sold his own mother. Then sold her the receipt.','Shop: 15% off at his counter','Portrait for sale','Get to know him. Then do him a favour. You will regret it.'],
  ['amano','residents','S',1,'Takeshi','Resident: Sensei','Has never lost a staring contest. Shrimp have no eyelids. He has not mentioned this.','Shop: 10% higher show scores','Portrait by Takeshi','Talk to him once you are a B.'],
- ['mourn','residents','C',1,'The Mourner','Resident: Professional','Goes to every funeral for the sandwiches. Has started bringing a bag.','Lose a few less crumbs when you die','Portrait in mayonnaise','Molt in the first coconut and see who turns up.'],
+ ['mourn','residents','C',1,'The Mourner','Resident: Professional','Goes to every funeral for the sandwiches. Has started bringing a bag.','Lose a few less crumbs when you die','Portrait in mayonnaise','Molt, and see who turns up.'],
  ['steven','residents','C',1,'Steven','Resident: Moss','Employee of the Month, eleven years running. Does not work here.','Steven believes in you','He sat very still','Sitting on a rock where the forest ends.'],
  ['hiroshi','residents','B',1,'Hiroshi (Deceased)','Resident: Former','Came back from the dead to do one last thing. Cannot remember what. Has checked the oven.','Safe a little longer after a hit','Did not show up on film','On top of a trunk, not far from his dearest friend.'],
  ['baron','management','S',2,'Baron Flourish','Management: Fish, Titled','Lost a duel to a mirror. Demanded a rematch. Lost that too.','Tail-flick recovers 5% faster','Portrait by the mirror','Win an argument in the Parlour.'],
